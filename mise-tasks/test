@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#MISE description="Run the bats tests (they only touch temp dirs)"
+#USAGE arg "[paths]..." help="Test files (default: tests/)"
+set -euo pipefail
+if (($# == 0)); then set -- tests; fi
+bats "$@"
