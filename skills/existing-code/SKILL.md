@@ -3,6 +3,8 @@ name: existing-code
 description: Use when working in code you did not write or that predates the standards (legacy modules, other people's or agents' code), especially when it is messy, untested or inconsistent.
 ---
 
+<!-- Managed in jeottesen/claude-workspace: change it by PR, not here. -->
+
 # Working in existing code
 
 Real codebases are imperfect, and so were the people and agents who wrote them. Work within the project's tools, conventions and structure; don't force the standards on it wholesale.

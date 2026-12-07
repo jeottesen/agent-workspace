@@ -3,6 +3,8 @@ name: code-quality
 description: Use when writing new code, reviewing code (yours or an agent's), or deciding how to structure, name, type or comment it, in any language.
 ---
 
+<!-- Managed in jeottesen/claude-workspace: change it by PR, not here. -->
+
 # Code quality
 
 ## Shape

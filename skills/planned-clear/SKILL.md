@@ -3,6 +3,8 @@ name: planned-clear
 description: Use when a long-lived session should be cleared on purpose (context past about 300k tokens, a phase or task stop, or the owner asks), when reviving a session after such a clear, or when a fresh session finds a logged planned clear or handover note.
 ---
 
+<!-- Managed in jeottesen/claude-workspace: change it by PR, not here. -->
+
 # Planned clear: hand over, clear, revive
 
 A planned clear resets a session on purpose so its context stops growing. It is not an outage: everything is pushed first, so nothing is lost and no recovery is needed.

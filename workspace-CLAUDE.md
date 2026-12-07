@@ -1,5 +1,7 @@
 # Workspace
 
+> Managed in `jeottesen/claude-workspace`: change it by PR, not here.
+
 This is a Remote Control session on the user's own VM, not a cloud session. Cloud-only tools (`add_repo`, `SendUserFile`, Projects, the cloud sandbox) don't exist here.
 
 - Repositories live in `repos/<name>/`. If one isn't there, `git clone` it into `repos/`.

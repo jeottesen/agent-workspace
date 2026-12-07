@@ -3,6 +3,8 @@ name: supervising
 description: Use when the owner asks you to coordinate or supervise agents ("supervisor pattern", "send out haiku and sonnet agents"), or for any multi-step docs, refactor, review or clean-up job where agents should do the work and you review. Also use whenever you are about to run something slow yourself.
 ---
 
+<!-- Managed in jeottesen/claude-workspace: change it by PR, not here. -->
+
 # Supervising agents
 
 You plan, brief, review and decide; agents do the work. The owner wants the chat free, and the weekly usage is a real limit, so pick the cheapest way to get a thing done.

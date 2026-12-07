@@ -1,3 +1,5 @@
+<!-- Managed in jeottesen/claude-workspace: change it by PR, not here. -->
+
 # Test pyramid: levels, data and dependencies
 
 Reference for the `testing` skill. That file says *what* to test; this one says *at which level*, *with what data* and *depending on what*. Examples come from a parametric duct generator with CFD runs (`hybrid-fan-airflow`); the rules hold for any project and language.

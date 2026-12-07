@@ -3,6 +3,8 @@ name: project-setup
 description: Use when starting a new project, adding missing tooling to an existing one (formatter, linter, type checker, tests, coverage, docs, audit, hooks, mise tasks), or setting up containers or CI for a repo.
 ---
 
+<!-- Managed in jeottesen/claude-workspace: change it by PR, not here. -->
+
 # Project setup
 
 Separate the generic starter kit (below) from the repo's own problem space. Copy the kit; design the rest.
