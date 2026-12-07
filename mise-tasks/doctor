@@ -39,10 +39,12 @@ fi
 # The live files are symlinks into the main checkout, so an edit to a live path
 # lands there uncommitted; flag it instead of letting it ride along unreviewed.
 main_checkout=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
-if [[ -z $(git -C "$main_checkout" status --porcelain) ]]; then
+if ! stray=$(git -C "$main_checkout" status --porcelain 2>&1); then
+  report PROBLEM "could not read git status of the main checkout '$main_checkout': $stray"
+elif [[ -z $stray ]]; then
   report ok "main checkout has no stray edits"
 else
-  report PROBLEM "main checkout $main_checkout has uncommitted edits (stray edits to live files?): move them to a worktree and a PR"
+  report PROBLEM "main checkout $main_checkout has uncommitted edits (stray edits to live files?): move them to a worktree and a PR: $(echo "$stray" | tr '\n' ' ')"
 fi
 
 ((problems == 0)) || echo "$problems problem(s); run: mise run doctor --fix"
