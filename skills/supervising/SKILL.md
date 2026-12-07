@@ -11,7 +11,7 @@ You plan, brief, review and decide; agents do the work. The owner wants the chat
 
 - **Slow commands** (commit hooks, check runs, builds, exports, big greps): run them as a background shell (Bash `run_in_background`) and wait for the notification. This costs almost nothing. Never claim a result before it arrives.
 - **An agent** only when the work needs judgment or a lot of reading. Starting one costs about 65k tokens, so a 10-second command is never worth it.
-- **Within a task, resume the same agent** (`SendMessage` with its id or name) for rework and after a usage-limit stop: it keeps its context and skips the start-up cost. **For a new task, start a fresh agent** from its card (if it has one) and the task brief: a continued agent's context only grows, and long contexts cost more than start-ups (the 664k and 529k contexts in the Draft Horses' Phase 3, 2026-12-07). Replace an agent with a fresh one once its context passes about 300k tokens, at a pushed point.
+- **Within a task, resume the same agent** (`SendMessage` with its id or name) for rework and after a usage-limit stop: it keeps its context and skips the start-up cost. **For a new task, start a fresh agent** from its card (if it has one) and the task brief: a continued agent's context only grows, and long contexts cost more than start-ups (the 664k and 529k contexts in the Draft Horses' Phase 3, 2026-12-07). Replace an agent with a fresh one once its context passes the clear size in the `planned-clear` skill, at a pushed point.
 
 ## Who does what
 
