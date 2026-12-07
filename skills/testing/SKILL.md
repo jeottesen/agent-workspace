@@ -3,6 +3,8 @@ name: testing
 description: Use when adding or changing behaviour, fixing a bug, writing or reviewing tests, or deciding what tests a change needs, at which pyramid level, and with what test data and dependencies.
 ---
 
+<!-- Managed in jeottesen/claude-workspace (repos/claude-workspace); ~/.claude/skills links here. Edit in a worktree and open a PR, which the owner approves; never edit the live copy. -->
+
 # Testing
 
 - Test first where practical. Every behaviour change gets tests; every bug fix gets a regression test FIRST, which fails before the fix.

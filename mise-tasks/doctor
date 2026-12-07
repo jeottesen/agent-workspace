@@ -36,5 +36,14 @@ else
   report PROBLEM "live files are not all linked here (see: mise run link --dry-run; then mise run link)"
 fi
 
+# The live files are symlinks into the main checkout, so an edit to a live path
+# lands there uncommitted; flag it instead of letting it ride along unreviewed.
+main_checkout=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
+if [[ -z $(git -C "$main_checkout" status --porcelain) ]]; then
+  report ok "main checkout has no stray edits"
+else
+  report PROBLEM "main checkout $main_checkout has uncommitted edits (stray edits to live files?): move them to a worktree and a PR"
+fi
+
 ((problems == 0)) || echo "$problems problem(s); run: mise run doctor --fix"
 exit $((problems > 0))
