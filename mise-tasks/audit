@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Secret scan (gitleaks) over the working tree and the git history"
+set -euo pipefail
+gitleaks dir --no-banner --redact .
+gitleaks git --no-banner --redact .

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#MISE description="Fast offline gate: format check, lint, tests"
+set -euo pipefail
+mise run fmt --check
+mise run lint
+mise run test

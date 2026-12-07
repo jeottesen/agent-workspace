@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+#MISE description="Check tools, git hooks and live links; --fix installs tools and sets hooks (never links)"
+#USAGE flag "--fix" help="Install missing tools and set the git hooks; does NOT run the link"
+set -uo pipefail
+
+fix=0
+[[ ${1:-} == --fix ]] && fix=1
+problems=0
+
+# report <ok|FIXED|PROBLEM> <what>; PROBLEM counts against the exit code
+report() {
+  [[ $1 == PROBLEM ]] && problems=$((problems + 1))
+  printf '%-8s %s\n' "$1" "$2"
+}
+
+# step <what> <check command> <fix command>: run the check; on failure fix (if asked) and re-check
+step() {
+  local what=$1 check=$2 repair=$3
+  if eval "$check" >/dev/null 2>&1; then
+    report ok "$what"
+  elif ((fix)) && eval "$repair" >/dev/null 2>&1 && eval "$check" >/dev/null 2>&1; then
+    report FIXED "$what"
+  else
+    report PROBLEM "$what (fix: $repair)"
+  fi
+}
+
+step "mise tools installed" "[[ -z \$(mise ls --missing) ]]" "mise install"
+step "git hooks path is .githooks" "[[ \$(git config core.hooksPath) == .githooks ]]" "mise run hooks"
+
+# Deliberately no fix command: linking replaces live files, which the owner approves
+# and runs by hand (mise run link).
+if scripts/link.sh --check >/dev/null 2>&1; then
+  report ok "live files are linked to this checkout"
+else
+  report PROBLEM "live files are not all linked here (see: mise run link --dry-run; then mise run link)"
+fi
+
+((problems == 0)) || echo "$problems problem(s); run: mise run doctor --fix"
+exit $((problems > 0))

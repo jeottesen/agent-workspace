@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Point git at .githooks (once per clone; doctor --fix does it too)"
+set -euo pipefail
+git config core.hooksPath .githooks
+echo "git hooks: .githooks"

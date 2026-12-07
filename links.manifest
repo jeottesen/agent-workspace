@@ -1,0 +1,12 @@
+# What links where: <path in this repo> <live root> <path under that root>
+# Live roots: workspace = $CLAUDE_WORKSPACE_DIR (default /home/claude/workspace),
+#             claude    = $CLAUDE_HOME (default ~/.claude).
+# One line per live path. Skills are linked one directory each so that
+# ~/.claude/skills/synced (synced from claude.ai) and anything else stays untouched.
+workspace-CLAUDE.md workspace CLAUDE.md
+skills/claude-docs claude skills/claude-docs
+skills/code-quality claude skills/code-quality
+skills/existing-code claude skills/existing-code
+skills/project-setup claude skills/project-setup
+skills/supervising claude skills/supervising
+skills/testing claude skills/testing

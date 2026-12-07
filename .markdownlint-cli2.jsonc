@@ -1,0 +1,16 @@
+{
+  "config": {
+    "default": true,
+    // MD013: every file writes one paragraph or list item per line, often
+    // hundreds of characters; wrapping at 80 would rewrite all of them.
+    "MD013": false,
+    // MD025: workspace-CLAUDE.md is a set of top-level sections, each an H1
+    // (it is loaded as instructions, not read as one titled document).
+    "MD025": false,
+    // MD060: tables use compact delimiter rows (`|---|---|`), as in every
+    // file here; padding them to match the lint style would rewrite each table.
+    "MD060": false
+  },
+  "globs": ["**/*.md"],
+  "ignores": ["node_modules/**"]
+}

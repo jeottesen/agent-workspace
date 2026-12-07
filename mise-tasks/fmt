@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+#MISE description="Format files (all if none given); exits 0 on file types it does not handle"
+#USAGE flag "--check" help="Report unformatted files instead of rewriting them"
+#USAGE arg "[paths]..." help="Files to format"
+set -euo pipefail
+source scripts/files.sh
+
+check=0
+if [[ ${1:-} == --check ]]; then
+  check=1
+  shift
+fi
+classify_files "$@"
+
+status=0
+if ((${#SH_FILES[@]})); then
+  if ((check)); then
+    shfmt -d -i 2 -ci "${SH_FILES[@]}" || status=1
+  else
+    shfmt -w -i 2 -ci "${SH_FILES[@]}"
+  fi
+fi
+# markdownlint --fix only inserts blank lines; it is the Markdown formatter here.
+if ((${#MD_FILES[@]})) && ((! check)); then
+  markdownlint-cli2 --fix "${MD_FILES[@]}" >/dev/null || true # lint reports what is left
+fi
+exit "$status"

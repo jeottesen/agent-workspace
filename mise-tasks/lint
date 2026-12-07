@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+#MISE description="Lint shell scripts and Markdown (all files if none given)"
+#USAGE arg "[paths]..." help="Files to check; other file types are skipped"
+set -euo pipefail
+source scripts/files.sh
+classify_files "$@"
+
+status=0
+if ((${#SH_FILES[@]})); then
+  shellcheck --enable=add-default-case,avoid-nullary-conditions,check-unassigned-uppercase,deprecate-which,quote-safe-variables "${SH_FILES[@]}" || status=1
+fi
+if ((${#MD_FILES[@]})); then
+  markdownlint-cli2 --no-globs "${MD_FILES[@]}" || status=1
+fi
+exit "$status"
