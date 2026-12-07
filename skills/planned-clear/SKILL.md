@@ -38,7 +38,7 @@ If no kickoff was written (a crash, or a session that forgot), paste this and fi
 You were cleared on purpose: a planned clear, not an outage. Load the planned-clear skill and follow "After the revive".
 Who you are: [name and role, or "the session for <project>"]. Work in [repo or worktree path].
 Read, in order: your handover notes in [state file, tracking issue, or memory], the project's rules, then only what the task needs.
-Task: [what to do next], budget about [n] % of the week, stop at [limit]. Waits for me: [anything].
+Task: [what to do next, or "ask me"], budget about [n] % of the week, stop at [limit]. Waits for me: [anything].
 Expected model: [model]. Confirm your model before anything else.
 ```
 
