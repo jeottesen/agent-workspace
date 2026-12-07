@@ -3,7 +3,7 @@ name: claude-docs
 description: Use before creating, filling or editing a Claude Doc (mcp__claude_ai_Claude_Docs__* tools), when the user asks for a doc, and before putting an image in a doc. Load alongside the `docs` skill; this adds the image-upload steps and the closing comment for this workspace.
 ---
 
-<!-- Managed in jeottesen/claude-workspace (repos/claude-workspace); ~/.claude/skills links here. Edit in a worktree and open a PR, which the owner approves; never edit the live copy. -->
+<!-- Managed in jeottesen/claude-workspace: change it by PR, not here. -->
 
 # Claude Docs in this workspace
 

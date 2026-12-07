@@ -3,7 +3,7 @@ name: planned-clear
 description: Use when a long-lived session should be cleared on purpose (context past about 300k tokens, a phase or task stop, or the owner asks), when reviving a session after such a clear, or when a fresh session finds a logged planned clear or handover note.
 ---
 
-<!-- Managed in jeottesen/claude-workspace (repos/claude-workspace); ~/.claude/skills links here. Edit in a worktree and open a PR, which the owner approves; never edit the live copy. -->
+<!-- Managed in jeottesen/claude-workspace: change it by PR, not here. -->
 
 # Planned clear: hand over, clear, revive
 

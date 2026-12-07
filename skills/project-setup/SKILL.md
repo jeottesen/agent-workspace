@@ -3,7 +3,7 @@ name: project-setup
 description: Use when starting a new project, adding missing tooling to an existing one (formatter, linter, type checker, tests, coverage, docs, audit, hooks, mise tasks), or setting up containers or CI for a repo.
 ---
 
-<!-- Managed in jeottesen/claude-workspace (repos/claude-workspace); ~/.claude/skills links here. Edit in a worktree and open a PR, which the owner approves; never edit the live copy. -->
+<!-- Managed in jeottesen/claude-workspace: change it by PR, not here. -->
 
 # Project setup
 

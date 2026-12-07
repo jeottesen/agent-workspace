@@ -3,7 +3,7 @@ name: code-quality
 description: Use when writing new code, reviewing code (yours or an agent's), or deciding how to structure, name, type or comment it, in any language.
 ---
 
-<!-- Managed in jeottesen/claude-workspace (repos/claude-workspace); ~/.claude/skills links here. Edit in a worktree and open a PR, which the owner approves; never edit the live copy. -->
+<!-- Managed in jeottesen/claude-workspace: change it by PR, not here. -->
 
 # Code quality
 

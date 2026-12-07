@@ -1,6 +1,6 @@
 # Workspace
 
-> **Managed in `jeottesen/claude-workspace`** (`repos/claude-workspace`): this file is a symlink into that repo's main checkout. Don't edit it here; change it in a worktree and open a PR, which the owner approves.
+> Managed in `jeottesen/claude-workspace`: change it by PR, not here.
 
 This is a Remote Control session on the user's own VM, not a cloud session. Cloud-only tools (`add_repo`, `SendUserFile`, Projects, the cloud sandbox) don't exist here.
 

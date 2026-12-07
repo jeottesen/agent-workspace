@@ -3,7 +3,7 @@ name: supervising
 description: Use when the owner asks you to coordinate or supervise agents ("supervisor pattern", "send out haiku and sonnet agents"), or for any multi-step docs, refactor, review or clean-up job where agents should do the work and you review. Also use whenever you are about to run something slow yourself.
 ---
 
-<!-- Managed in jeottesen/claude-workspace (repos/claude-workspace); ~/.claude/skills links here. Edit in a worktree and open a PR, which the owner approves; never edit the live copy. -->
+<!-- Managed in jeottesen/claude-workspace: change it by PR, not here. -->
 
 # Supervising agents
 
