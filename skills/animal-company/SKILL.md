@@ -50,8 +50,8 @@ Add a role when a phase needs it, and reuse an existing role before adding a sec
 
 Agents copy each other. When one agent sees the others' names, its own name comes out as a variation on them, and a whole team ends up with the same joke. So every member picks its own animal and name, alone, in this order:
 
-1. **Start each member as a fresh agent**, one at a time, with only its role, its job description and the company's tone. Do **not** show it the roster, the team page or any other member's name or animal. Do not suggest animals or names, and don't give examples that are real candidates.
-2. **It picks one animal emoji first** (🦉, 🐙, 🦡 …) and writes it down, with one line on why the animal suits the role, before it does anything else.
+1. **Start each member as a fresh agent**, one at a time, with only its role, its job description and the company's tone, somewhere that holds no team files and loads no project instructions (a fresh empty folder, no file or tool access if you can), because a team's instruction files often name its members. If that isn't possible, tell it to read nothing before it has written its emoji and name. Only then hand it its card and the repository. Do not suggest animals or names, and don't give examples that are real candidates.
+2. **It picks one animal emoji first** and writes it down, with one line on why the animal suits the role, before it does anything else.
 3. **Then it picks its name**, inspired by its animal and role, still without seeing anyone else's. Puns are welcome. It writes the name next to the emoji.
 4. **Only then compare.** Whoever runs the naming (usually HR) checks the pick against the roster. Emoji and names must be unique. On a clash, the newer member picks again, shown only the taken emoji (not the names), and the name step repeats if needed.
 5. **Record the pick as made**, with the emoji, the animal, the name and the one-line reason, on its card (step 4). Nobody renames a member but the member itself.
