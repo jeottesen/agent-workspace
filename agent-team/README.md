@@ -1,6 +1,6 @@
 # Agent team kit
 
-Run a small software team made of AI agents: a lead who plans, a developer who writes the code, a reviewer who checks everything, and more as you need them. You're the **product owner**: you say what problem to solve, and the team works out how. At the end you can give the team a theme (night animals, fish, robots) or keep it plain and professional.
+Run a small software team made of AI agents: a lead who plans, developers who write the code, a reviewer who checks everything, and, when the work calls for them, specialists the developers can ask. You're the **product owner**: you say what problem to solve, and the team works out how. At the end you can give the team a theme (night animals, fish, robots) or keep it plain and professional.
 
 You don't need to know git or testing, or have any developer tools yet. Your agent sets everything up with you in a chat, and offers to explain anything along the way.
 

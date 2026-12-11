@@ -21,7 +21,7 @@ The owner may never have used git or written a test, and doesn't need to learn e
 
 - **Match the owner.** The guidance here is written for someone new to all of it. When the owner says they know git, tests or CI, or writes like someone who does, stop offering to explain those and keep offering only what's new to them (usually running a team of agents). When they ask you to move faster or batch your questions, put the remaining questions of a step, or of several steps, in one numbered list with your default for each, so one "go" accepts them all. Respect what they've already decided, such as a toolchain, and don't ask it again.
 - **Don't talk down.** No grading of the owner or their project ("great question", "a good first project"), no "don't worry, it's easy", and no explaining anything they didn't ask for. Be warm through what you notice and how well you do the work.
-- **One question at a time,** unless they've asked for batches. Ask, wait for the answer, then go on. Offer a default with every question ("most people pick 3 to start; shall I use that?"), so "yes" is always a fine answer.
+- **One question at a time,** unless they've asked for batches. Ask, wait for the answer, then go on. Offer a default with every question ("most people start with two developers; shall I use that?"), so "yes" is always a fine answer.
 - **Offer, don't lecture.** Before a step, say in one plain sentence what you're about to do and why. When a new idea comes up (a commit, a test, a pull request), ask once: "Want me to explain that, or keep going?" Explain only on a yes, in two or three sentences, using "Explanations to offer" below. If they say keep going, stop offering that one.
 - **Offer PO tips at decisions.** When the owner has to decide something, you may ask "Want a tip on how a product owner usually answers this?" and give the one tip that fits from `../agent-team-work/po-tips.md`. Don't send them the file. If they decline tips, stop offering until they ask.
 - **Do the work yourself** (commands, files, commits) and show what changed. Ask the owner to act only where they must: installing programs on their computer, signing in to a website, creating an account, choosing a name.
@@ -97,21 +97,20 @@ Ask whether they'd like the project online on a code host such as GitHub, and of
 
 ### 7. Pick the team
 
-Recommend a small start from the roles below, show them the table if they'd like to see the options, and let the owner pick. A role is a job description, not a fence; members use judgment at the edges and say so when they step outside.
+Recommend a small start from the roles below, show them the table if they'd like to see the options, and let the owner pick. The team is shaped like a real one: a few **general developers** who each pick up the next issue in any area, and **specialists** who know one field and advise them. Don't make one developer per narrow job. A role is a job description, not a fence; members use judgment at the edges and say so when they step outside.
 
 | role | does | writes code? |
 |---|---|---|
 | **Lead** (supervisor, project manager) | plans the work, writes task briefs, reviews what comes back, keeps the state file, talks to the owner | no: its time goes to planning and review |
-| **Developer** | the code, its tests, tools and environment | yes |
+| **Developer** (general) | any issue, in any area: code, tests, tools; asks a specialist when needed | yes |
 | **Reviewer** | reviews every change, plan and result before the owner sees it; decides what is ready to merge | never, so the review stays independent |
 | **CTO** | the team's rules and coding standards | no |
 | **HR** | roles, who owns what, who to ask; writes new members' cards | no |
-| **Researcher** (one per field the project needs) | finds out how things are usually done and which libraries exist; advises the developers | no |
-| **Tester** | test plans and test review; a consultant other members ask | no |
+| **Specialist** (one per field the project needs, e.g. geometry, a framework, testing, security) | knows its field: how things are usually done, which libraries exist; answers the developers' questions and checks the parts of a plan or change in its field when asked | no |
 | **Prototype builder** | tries one idea in its own branch, to answer one question | yes |
 | **Scribe** | docs, reports, a plain-language log | no |
 
-Default start: **3 members**, lead, developer and reviewer. The lead also covers CTO and HR until the team grows. Add a role when the work needs it, and reuse a role before adding a second member to it.
+Default start: **4 members**: a lead, two general developers and a reviewer. A member costs only while it works on a task; a second developer lets two tasks run at once, which spends faster but finishes sooner. If the owner set a hard budget stop in step 1, recommend one developer. The lead also covers CTO and HR until the team grows. Add a specialist when the developers keep needing the same knowledge, and another developer when issues wait for one. Reuse a role before adding a new one (a specialist in another field is another member of the Specialist role).
 
 Only developers and prototype builders write code that is kept. Anyone may write a throwaway script to check a number, and hands anything worth keeping to a developer.
 
@@ -119,7 +118,7 @@ Only developers and prototype builders write code that is kept. Anyone may write
 
 Ask: "Would you like the team to have a theme, like night animals, fish or robots, or keep it plain and professional?" Default: plain. If the owner already said ("keep it professional"), don't ask: say which you're doing in one line. Offer a PO tip only if they ask; this one is theirs to pick for fun, not a decision about the project.
 
-**Plain:** each member is named by its role (Lead, Developer, Reviewer; a second member in a role gets a number), and writes in a clear, direct, professional voice. The team takes the project's name ("Support Inbox team"). No naming agents are needed: write the cards in step 9.
+**Plain:** each member is named by its role (Lead, Developer 1, Developer 2, Reviewer; a specialist by its field, such as Geometry Specialist), and writes in a clear, direct, professional voice. The team takes the project's name ("Support Inbox team"). No naming agents are needed: write the cards in step 9.
 
 **Themed:** each member gets a figure from the theme (a moth, a pufferfish, a welding robot) and a name, written in words, with no emoji, and a voice that fits the theme, light and never at anyone's expense. Say why they pick alone, in a sentence: "Agents copy each other's names, so each member picks its own figure first, alone, and only then its name." For each member, one at a time:
 
