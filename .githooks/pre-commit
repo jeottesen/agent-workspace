@@ -5,4 +5,4 @@ cd "$(git rev-parse --show-toplevel)"
 mise run check
 mise run audit
 # The examples need the network for their packages, so only when a commit touches them.
-git diff --cached --quiet -- animal-company/skills/animal-company-setup/examples || mise run examples
+git diff --cached --quiet -- agent-team/skills/agent-team-setup/examples || mise run examples

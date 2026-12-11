@@ -1,23 +1,23 @@
 ---
-name: animal-company-work
-description: Use when working in a project run by an "animal company" (a team of AI agents with animal names and roles, set up with animal-company-setup), as any member or as the person guiding them: planning a phase, briefing or starting a member, doing a task, reviewing, merging, picking a tool for a task, handing over or recovering after a stop.
+name: agent-team-work
+description: Use when working in a project run by an agent team (a team of AI agents with roles, plain or themed, set up with agent-team-setup), as any member or as the person guiding them: planning a phase, briefing or starting a member, doing a task, reviewing, merging, picking a tool for a task, handing over or recovering after a stop.
 ---
 
 <!-- Change this file where it came from (its repository), not in an installed copy. -->
 
-# Working in an animal company project
+# Working in an agent team project
 
-The team, its rules and its tools were set up with `animal-company-setup`. This skill is the everyday loop. The project's own rule card (`team/rules.md`) comes first: where it and this skill differ, the rule card wins, because the team owns its rules and changes them as it learns.
+The team, its rules and its tools were set up with `agent-team-setup`. This skill is the everyday loop. The project's own rule card (`team/rules.md`) comes first: where it and this skill differ, the rule card wins, because the team owns its rules and changes them as it learns.
 
-It works with any coding agent that can read and write files and run commands. "Start a fresh agent" means whatever your agent offers: a subagent, a new session, or a new chat with the card and the task pasted in.
+It works with any coding agent that can read and write files and run commands. "Start a fresh agent" means whatever your agent offers: a subagent or a new session. Don't ask the owner to open chats. If your agent can't start one, do that part yourself as a separate pass, and say so: a review done that way isn't independent, so tell the owner before they rely on it.
 
 ## Talking with the owner
 
-The owner may be new to git, tests and running a team, and learns by doing, not reading. Keep it a conversation: when a new idea comes up, ask once whether they'd like it explained or want to keep going. When they have to decide something, you may offer a tip on how a product owner usually answers, from `po-tips.md` next to this file, one tip at a time. Stop offering whatever they decline, until they ask. "Explanations to offer" in `../animal-company-setup/SKILL.md` has short plain explanations of the usual terms.
+The owner may be new to git, tests and running a team, and learns by doing, not reading. Keep it a conversation: when a new idea comes up, ask once whether they'd like it explained or want to keep going. When they have to decide something, you may offer a tip on how a product owner usually answers, from `po-tips.md` next to this file, one tip at a time. Stop offering whatever they decline, until they ask. "Explanations to offer" in `../agent-team-setup/SKILL.md` has short plain explanations of the usual terms.
 
 ## Where things live
 
-Code lives on `main`, and each change on its own branch. The team's documents live on the `team` branch, checked out as the `team/` folder (the setup skill's "Where the team's documents live" in `../animal-company-setup/SKILL.md`). Commit them from inside `team/`, and tell the owner which branch a change went to when it matters.
+Code lives on `main`, and each change on its own branch. The team's documents live on the `team` branch, checked out as the `team/` folder (the setup skill's "Where the team's documents live" in `../agent-team-setup/SKILL.md`). Commit them from inside `team/`, and tell the owner which branch a change went to when it matters.
 
 ## The loop, for one piece of work
 

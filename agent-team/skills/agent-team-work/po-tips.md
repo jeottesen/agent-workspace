@@ -10,7 +10,7 @@ The owner decides **what** to build and **when it's good enough**; the team deci
 
 ## When the owner is asked to decide
 
-- **The goal:** say what it is, who it's for and what a good result looks like, in their own words. The team writes it into its rules as the owner's decision.
+- **The problem:** say what problem it solves and for whom, how they'll know it worked, and the smallest version they'd use, in their own words. Describe the problem and the result, and leave the solution to the team: "I lose track of which plants I watered" gives the team more room than "an app with a database". The team writes it into its rules as the owner's decision.
 - **A plan:** read it, ask anything, then say "Go", or say what to change. A plan reaches them only after the reviewer has passed it.
 - **Design intent:** how it should look, feel or behave is theirs ("big enough to tap on a phone"); which framework draws it is the team's.
 - **What's finished:** what gets kept, shipped or shown, and what gets dropped.

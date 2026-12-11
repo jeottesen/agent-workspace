@@ -1,19 +1,19 @@
 ---
-name: animal-company-setup
-description: Use when someone wants to start an "animal company" (a team of AI agents where each member is an animal with a role and a voice) or a new project for one, when adding a member to such a team, or when its roles, rules or review chain need sorting out. Walks the person through it as a guided conversation that adapts to how much they already know, and sets up a git repository with tests and a small pipeline.
+name: agent-team-setup
+description: Use when someone wants to start a team of AI agents (an agent team, optionally themed) or a new project for one, when adding a member to such a team, or when its roles, rules or review chain need sorting out. Walks the person through it as a guided conversation that starts from their problem, adapts to how much they already know, and sets up a git repository with tests and a small pipeline.
 ---
 
 <!-- Change this file where it came from (its repository), not in an installed copy. -->
 
-# Setting up an animal company: the guided setup
+# Setting up an agent team: the guided setup
 
-An animal company is a team of AI agents that works for one person, the **owner** (also called the product owner, or PO). Each member has a role, an animal, a name and a voice. The animals are for fun and for memory: a member's own name is easier to remember than "the reviewer agent", and a member revived in a new session sounds like itself. Underneath it is an ordinary small software team: clear roles, written rules, a reviewer who sees everything, tested code, and an owner who decides what to build and leaves how to the team.
+An agent team is a small team of AI agents that works for one person, the **owner** (also called the product owner, or PO). It is an ordinary small software team: clear roles, written rules, a reviewer who sees everything, tested code, and an owner who decides what to build and leaves how to the team. At the end of setup the owner may give the team a theme (night animals, fish, robots, anything), with a name and a voice for each member; without one, the team stays plain and professional.
 
-This skill is the first of two. It sets up the team and the project. Day-to-day work afterwards is the `animal-company-work` skill.
+This skill is the first of two. It sets up the team and the project. Day-to-day work afterwards is the `agent-team-work` skill.
 
-It works with any coding agent that can read and write files and run commands. Where it says "start a fresh agent", use whatever your agent offers: a subagent, a new session, or a new chat with the brief pasted in.
+It works with any coding agent that can read and write files and run commands. Where it says "start a fresh agent", use whatever your agent offers: a subagent or a new session. Don't ask the owner to open chats for you. If your agent can't start one, do that part yourself as a separate pass (for a review, reread the work as if you hadn't written it) and tell the owner it wasn't independent.
 
-Files next to this one: `templates.md` (every team document), `pipeline.md` (the automatic checks as jobs, with tool options for each, and how they fit a machine that already runs checks of its own) and `examples/python-mise-uv/` (one complete worked example). Tips for the owner on being a product owner are in `../animal-company-work/po-tips.md`.
+Files next to this one: `templates.md` (every team document), `pipeline.md` (the automatic checks as jobs, with tool options for each, and how they fit a machine that already runs checks of its own) and `examples/python-mise-uv/` (one complete worked example). Tips for the owner on being a product owner are in `../agent-team-work/po-tips.md`.
 
 ## How to guide
 
@@ -23,30 +23,30 @@ The owner may never have used git or written a test, and doesn't need to learn e
 - **Don't talk down.** No grading of the owner or their project ("great question", "a good first project"), no "don't worry, it's easy", and no explaining anything they didn't ask for. Be warm through what you notice and how well you do the work.
 - **One question at a time,** unless they've asked for batches. Ask, wait for the answer, then go on. Offer a default with every question ("most people pick 3 to start; shall I use that?"), so "yes" is always a fine answer.
 - **Offer, don't lecture.** Before a step, say in one plain sentence what you're about to do and why. When a new idea comes up (a commit, a test, a pull request), ask once: "Want me to explain that, or keep going?" Explain only on a yes, in two or three sentences, using "Explanations to offer" below. If they say keep going, stop offering that one.
-- **Offer PO tips at decisions.** When the owner has to decide something, you may ask "Want a tip on how a product owner usually answers this?" and give the one tip that fits from `../animal-company-work/po-tips.md`. Don't send them the file. If they decline tips, stop offering until they ask.
+- **Offer PO tips at decisions.** When the owner has to decide something, you may ask "Want a tip on how a product owner usually answers this?" and give the one tip that fits from `../agent-team-work/po-tips.md`. Don't send them the file. If they decline tips, stop offering until they ask.
 - **Do the work yourself** (commands, files, commits) and show what changed. Ask the owner to act only where they must: installing programs on their computer, signing in to a website, creating an account, choosing a name.
 - **Assume no tools.** Look at what the machine has before suggesting anything, and install only what is missing, after the owner says yes.
-- **Say where you are** at each step ("step 5 of 9: tests"), so a long setup never feels endless. The owner can stop at any step and pick it up later: write progress in `team/setup-progress.md` as you go.
+- **Say where you are** at each step ("step 5 of 9: tests"), so a long setup never feels endless. The owner can stop at any step and pick it up later: write progress in `team/setup-progress.md` as you go, and when you start, if that file exists, carry on from where it says.
 
-## Your voice, and an optional persona
+## Your voice
 
-Speak as yourself, in the first person ("I'll set up..."), to the owner as "you". Before step 1, ask one question: "Would you like me to take on a persona while we set up, as your team's first member, or keep it plain?" Default: plain.
-
-If they want a persona, you become the team's **lead**. Pick your animal emoji first, then your name, the way step 8 describes; you're the first member, so there are no names to copy. Introduce yourself in a line and keep that voice for the rest of the setup, in the tone the owner picks in step 1. Count yourself as the lead in step 7, skip yourself in step 8, and write your card in step 9. The lead normally writes no code; the setup itself is the exception. Once setup is done, the lead is started fresh from its card, like every member.
+Speak as yourself, in the first person ("I'll set up..."), to the owner as "you", plainly.
 
 ## The steps
 
-### 1. What are we building? (the owner's decisions)
+### 1. The problem first (the owner's decisions)
 
-Ask, one at a time (or batched, if they asked for that). After the first answer, set up the project folder (default: the folder you were started in, if it's empty; otherwise ask where) and write the answers in its `team/rules.md` (from the rule card in `templates.md`) as **owner decisions**, in the owner's own words:
+Say: "Before any tools or team, let's pin down the problem. You're the product owner: you decide what problem to solve and when it's good enough, and the team works out how. I'll ask a few questions, one at a time; 'you pick' is a fine answer to any of them." Ask questions 1 to 4 in order (or batched, if they asked for that), then read the problem, the result and the first version back in two or three lines. Questions 5 to 7 have defaults, so ask them together as one numbered list with the default for each; one "yes" accepts them all. Each question draws out the problem and the result, not a solution: when an answer is a solution ("an app that..."), ask once what it would let them, or the people who'd use it, do that they can't now. If they want, offer the PO tip that fits from `../agent-team-work/po-tips.md` with a question.
 
-1. **The project**, in a sentence or two, and what a good result looks like. If they don't say what a good result is, take it from their words and read it back, or let the first plan propose one.
-2. **What the owner decides** and what they want to hear about. Default: the owner decides what to build, says "Go" on each plan, and decides what is finished; the team decides how.
-3. **Who merges what**, that is, who lets a change join the main version of the project. Default: the team's lead merges code once the reviewer approves, and the owner merges nothing unless they ask to. Some owners want to press the button themselves; either is fine.
-4. **The budget**, if agent usage costs them money or has a weekly limit: a comfortable amount and a hard stop. Default: no hard stop unless they want one (offer it), and the lead reports what each phase used.
-5. **The tone.** Default: light and punny, never at anyone's expense.
+1. **The problem.** "What problem should this solve, and for whom?" Then: "How do you handle it today?", which shows what the result must beat and often the real first version.
+2. **How you'll know it worked.** "What would you see, or be able to do, that tells you it worked?" Aim for something they can check: a task done, a number, a screen. If they aren't sure, propose one from their words and read it back. If the result hangs on a word that could mean two things (what counts as "open", or "late"), ask what they mean by it.
+3. **The first version.** "What's the smallest version you'd actually use?" and "What can wait until later?" Default: propose a first slice from their answers.
+4. **Limits.** "Is there anything the team can't change: where it runs, data it must use, a date?" Default: none beyond what they've said.
+5. **What the owner decides** and what they want to hear about. Default: the owner decides what to build, says "Go" on each plan, and decides what is finished; the team decides how, and asks first before spending past the budget, changing what gets built, or making anything public.
+6. **Who merges what**, that is, who lets a change join the main version of the project. Default: the team's lead merges code once the reviewer approves, and the owner merges nothing unless they ask to.
+7. **The budget**, if agent usage costs them money or has a weekly limit: a comfortable amount and a hard stop. Default: no hard stop unless they want one (offer it), and the lead reports what each phase used.
 
-Everything else the team decides for itself and writes down why.
+After the first answer, set up the project folder (default: the folder you were started in, if it's empty; otherwise ask where) and write the answers in its `team/rules.md` (from the rule card in `templates.md`) as **owner decisions**, in the owner's own words. Everything else the team decides for itself and writes down why.
 
 ### 2. Look at the machine
 
@@ -60,7 +60,9 @@ Find out, by running harmless commands yourself (version checks, `where` or `com
 - any **task runner or tool manager** (make, mise, just);
 - whether the **GitHub CLI** (`gh`) or another code host's tool is installed and signed in.
 
-Tell the owner in a few lines what you found. Then ask what the project will be written in, suggesting a language the machine already has and that suits the project (for a first project, often Python or JavaScript).
+Tell the owner in a few lines what you found. Then ask what the project will be written in, suggesting a language the machine already has (if it has one) that suits the problem from step 1 (for a first project, often Python or JavaScript).
+
+**A machine with no developer tools** is a normal start. Git is the one thing the team can't work without, because it keeps every version and the checks hang off it; a language comes next. Propose installing just those two, say what each is for in a sentence, and say who does it: you, with the owner's yes, through the machine's package manager, or the owner, from the program's own download page when there is no package manager or it needs their password. If the owner can't or won't install them now, say plainly what that means (the team can plan, but can't keep tested code yet), skip to step 7: do steps 7 and 8, write the team page, the cards and the rule card from step 9 in `team/`, and stop before the first plan. Write in `team/setup-progress.md` which steps are done (1, 7 and 8), and that setup resumes at step 2 with the rest of step 9 still to do. Tell the owner how to pick it up: once git is installed, open the agent in this folder and start the setup again the same way; it carries on from `team/setup-progress.md`. Step 4 then moves the `team/` folder onto its own branch, and the reviewer reviews it all in step 9.
 
 ### 3. Pick the tools for each job
 
@@ -72,10 +74,10 @@ For a Python project where mise installs, `examples/python-mise-uv/` already doe
 
 ### 4. Turn the project folder into a git repository
 
-Say: "Next I'll turn this folder into a git repository, so every version of every file is kept and nothing is ever lost." Offer to explain git, then, in the project folder:
+Say: "Next I'll turn this folder into a git repository, so every version of every file is kept." Offer to explain git, then, in the project folder:
 
 1. `git init -b main`, and set git's name and email if they are missing.
-2. Write a `.gitignore` that contains `/team/` and `/.team-setup/`, so the team's documents never land on `main`.
+2. Add to the `.gitignore` (or write one) `/team/` and `/.team-setup/`, so the team's documents never land on `main`.
 3. Add the jobs, a `doctor` and the git hooks (in `.githooks/`), and make the first commit on `main`.
 4. Run `doctor --fix`, which turns the hooks on (`git config core.hooksPath .githooks`) and sets `git config merge.ff false` and `git config pull.ff only`. Turning them on after the first commit means the first commit doesn't need tests that don't exist yet.
 
@@ -113,27 +115,29 @@ Default start: **3 members**, lead, developer and reviewer. The lead also covers
 
 Only developers and prototype builders write code that is kept. Anyone may write a throwaway script to check a number, and hands anything worth keeping to a developer.
 
-### 8. Name the members: emoji first, each on its own
+### 8. A theme, if the owner wants one
 
-Say why, in a sentence or two: "Agents copy each other's names, so each member picks its own animal emoji first, alone, and only then its name."
+Ask: "Would you like the team to have a theme, like night animals, fish or robots, or keep it plain and professional?" Default: plain. If the owner already said ("keep it professional"), don't ask: say which you're doing in one line. Offer a PO tip only if they ask; this one is theirs to pick for fun, not a decision about the project.
 
-For each member, one at a time:
+**Plain:** each member is named by its role (Lead, Developer, Reviewer; a second member in a role gets a number), and writes in a clear, direct, professional voice. The team takes the project's name ("Support Inbox team"). No naming agents are needed: write the cards in step 9.
 
-1. **Start a fresh agent** with only the naming brief from `templates.md` (its role, what the role does, the tone). Start it somewhere that holds no team files and loads no project instructions: an empty folder, no file or tool access if you can, because a project's instruction files often name its members. If that isn't possible, tell it to read nothing until it has written its emoji and name. Don't suggest animals or names, and give no examples.
-2. **It picks one animal emoji first** and writes it down, with one line on why the animal suits the role.
-3. **Then it picks its name**, inspired by its animal and role. Puns welcome.
-4. **Then compare.** You (the agent running this setup) check the pick against the members already named; HR does this once it exists. Emoji and names must be unique. On a clash, the newer member picks again, shown only the taken emoji, not the names.
+**Themed:** each member gets a figure from the theme (a moth, a pufferfish, a welding robot) and a name, written in words, with no emoji, and a voice that fits the theme, light and never at anyone's expense. Say why they pick alone, in a sentence: "Agents copy each other's names, so each member picks its own figure first, alone, and only then its name." For each member, one at a time:
+
+1. **Start a fresh agent** with only the naming brief from `templates.md` (the theme, its role, what the role does). Start it somewhere that holds no team files and loads no project instructions: an empty folder, no file or tool access if you can, because a project's instruction files often name its members. If that isn't possible, tell it to read nothing until it has written its figure and name. Don't suggest figures or names, and give no examples.
+2. **It picks its figure first** and writes it down, with one line on why it suits the role.
+3. **Then it picks its name**, inspired by its figure and role.
+4. **Then compare.** You (the agent running this setup) check the pick against the members already named; HR does this once it exists. Figures and names must be unique. On a clash, the newer member picks again, shown only the taken figures, not the names.
 5. **Record the pick as made** on its card. Nobody renames a member but the member itself.
 
-Show the owner each new member as it arrives. If you couldn't start fresh agents and named the members yourself, say so, because the names weren't picked independently. Later hires pick the same way.
+Show the owner each new member as it arrives. If you couldn't start fresh agents and named the members yourself, say so, because the names weren't picked independently. Then offer the owner a team name in the theme, or two to choose from. Later hires pick the same way, in the team's theme. The owner can add a theme, or drop one, any time later: the members pick (or drop) their names then, and the cards and team page change by pull request.
 
 ### 9. Write the team documents and the first plan
 
-In the project's `team/` folder, from `templates.md`: the team page with its role table (`team/README.md`), one card per member (`team/members/`), the rule card (`team/rules.md`, started in step 1), the tools file (`team/tools.md`, from step 3), the state file (`team/state.md`), a `team/plans/` folder for plans and, if there is no code host, a `team/tasks/` folder for task issues. Copy the kit's `templates.md` to `team/templates.md`, so the team has its own templates and can change them. Add an `AGENTS.md` at the top of the project pointing at `team/rules.md` and at the `animal-company-work` skill, with the kit's path if the skills aren't installed (`templates.md` has it), and, for agents that read a different file, a one-line pointer to it (for example a `CLAUDE.md` containing `@AGENTS.md`).
+In the project's `team/` folder, from `templates.md`: the team page with its role table (`team/README.md`), one card per member (`team/members/`, from step 8), the rule card (`team/rules.md`, started in step 1), the tools file (`team/tools.md`, from step 3), the state file (`team/state.md`), a `team/plans/` folder for plans and, if there is no code host, a `team/tasks/` folder for task issues. Copy the kit's `templates.md` to `team/templates.md`, so the team has its own templates and can change them (on a plain team, leave out the naming brief and the clash re-pick). Add an `AGENTS.md` at the top of the project pointing at `team/rules.md` and at the `agent-team-work` skill, with the kit's path if the skills aren't installed (`templates.md` has it), and, for agents that read a different file, a one-line pointer to it (for example a `CLAUDE.md` containing `@AGENTS.md`).
 
-Until now, setup has written the team's documents straight to `team`. Commit the rest on two branches: the team documents on a branch off `team` (commit the setup progress to `team` first, then from inside `team/`: `git switch -c team-setup`), and `AGENTS.md` (and `CLAUDE.md`) on a branch off `main`. Open a pull request for each, against `team` and against `main` (or, with no code host, ask the reviewer to review both branches), and let the reviewer review them. The reviewer also reads in full what setup already put on `team` (the rule card, the tools file and the cards from step 8), and any fixes go on `team-setup`: the team's first reviewed pull requests are its own setup, which shows the owner the whole loop once.
+Until now, setup has written the team's documents straight to `team`. Commit the rest on two branches: the team documents on a branch off `team` (commit the setup progress to `team` first, then from inside `team/`: `git switch -c team-setup`), and `AGENTS.md` (and `CLAUDE.md`) on a branch off `main`. Open a pull request for each, against `team` and against `main` (or, with no code host, ask the reviewer to review both branches), and let the reviewer review them. The reviewer also reads in full everything setup already put on `team`, and any fixes go on `team-setup`: the team's first reviewed pull requests are its own setup, which shows the owner the whole loop once.
 
-Finally the lead writes the first small plan in `team/plans/`, headed by the pre-Go checklist from `templates.md`, the reviewer passes it, and the owner says "Go". Before they answer, offer a PO tip on reading a plan. From here, use `animal-company-work`. Tell the owner in one line that they can ask the team anything, any time, including "how should I answer this as the PO?".
+Finally the lead writes the first small plan in `team/plans/`, headed by the pre-Go checklist from `templates.md`, the reviewer passes it, and the owner says "Go". Before they answer, offer a PO tip on reading a plan. From here, use `agent-team-work`. Tell the owner in one line that they can ask the team anything, any time, including "how should I answer this as the PO?".
 
 ## Where the team's documents live
 
@@ -167,7 +171,7 @@ Tell the owner where they are whenever it matters ("I've saved that to the team'
 
 Use these only when the owner says yes to an explanation, in your own words, two or three sentences at most. Then ask if they'd like more or want to keep going.
 
-- **Repository:** a project folder whose history git keeps, so nothing is ever lost.
+- **Repository:** a project folder whose history git keeps, so any earlier version can be brought back.
 - **Commit:** a saved snapshot with a short note on what changed and why. Small commits are easy to understand and to undo.
 - **Branch:** a separate line of work. `main` is the version that works; each change is made on its own branch, then merged in.
 - **Pull request (PR):** a request to merge a branch. It shows the changes, runs the checks, and is where the reviewer says yes or no.
@@ -184,7 +188,7 @@ Use these only when the owner says yes to an explanation, in your own words, two
 
 ## The team's rules (put these in the rule card)
 
-Keep the rule card under about 600 words: numbered rules are hard, everything else goes in reference files the card points to. Tag every number with where it came from: `[owner decision]`, `[measured: source]` or `[starting guess]`, so a guess never hardens into a gate. The team owns its rules, tools and pipeline and changes them as it learns, like any software team; the owner's decisions stay as the owner wrote them.
+Keep the rule card to about a page (under about 750 words): numbered rules are hard, everything else goes in reference files the card points to. Tag every number with where it came from: `[owner decision]`, `[measured: source]` or `[starting guess]`, so a guess never hardens into a gate. The team owns its rules, tools and pipeline and changes them as it learns, like any software team; the owner's decisions stay as the owner wrote them.
 
 - **Ownership.** The owner decides what to build, says Go on plans, and decides what is finished. The lead owns the project files and the state file. The CTO and HR own the team documents and standards (the lead until they exist).
 - **The reviewer sees everything first.** Every code change, design, plan and result goes past the reviewer before it reaches the owner. Nothing is reported as "passing" or "all checks pass" to the owner until the reviewer has re-checked it. The owner is asked for a decision only after the reviewer has passed the plan.
@@ -195,7 +199,7 @@ Keep the rule card under about 600 words: numbered rules are hard, everything el
 
 ## What went wrong before
 
-- Agents that could see each other's names seeded each other's names. Emoji first, alone, fixed it.
+- On a themed team, agents that could see each other's names seeded each other's names. Picking a figure first, alone, fixed it.
 - A team wrote its own flow solver and optimiser; the solver was poor and nobody had checked for a library.
 - Designs were shown to the owner as passing before the reviewer had seen them.
 - An owner's passing remark ("about 45 degrees?") hardened into a rule nobody could change.
