@@ -1,0 +1,152 @@
+---
+name: animal-company-setup
+description: Use when someone wants to start an "animal company" (a team of AI agents where each member is an animal with a role and a voice) or a new project for one, when adding a member to such a team, or when its roles, rules or review chain need sorting out. Walks the person through it as a guided conversation, one question at a time, and sets up a git repository with tests and a small pipeline.
+---
+
+<!-- Managed in its source repository: change it there by PR, not in the live copy. -->
+
+# Setting up an animal company: the guided setup
+
+An animal company is a team of AI agents that works for one person, the **owner** (also called the product owner, or PO). Each member has a role, an animal, a name and a voice. The animals are for fun and for memory: "ask the owl" is easier to remember than "ask the reviewer agent", and a member revived in a new session sounds like itself. Underneath it is an ordinary small software team: clear roles, written rules, a reviewer who sees everything, tested code, and an owner who decides what to build and leaves how to the team.
+
+This skill is the first of two. It sets up the team and the project. Day-to-day work afterwards is the `animal-company-work` skill.
+
+It works with any coding agent that can read and write files and run commands. Where it says "start a fresh agent", use whatever your agent offers: a subagent, a new session, or a new chat with the brief pasted in.
+
+Files next to this one: `templates.md` (every team document), `pipeline.md` (the automatic checks as jobs, with tool options for each, and how they fit a machine that already runs checks of its own) and `examples/python-mise-uv/` (one complete worked example).
+
+## How to guide
+
+The owner may never have used git or written a test. Run the setup as a conversation:
+
+- **One question at a time.** Ask, wait for the answer, then go on. Offer a default with every question ("most people pick 3 to start; shall I use that?"), so "yes" is always a fine answer.
+- **Explain each step in two or three plain sentences before you do it:** what it is, and why the team needs it. Use the explanations below; skip one the owner says they already know.
+- **Do the work yourself** (commands, files, commits) and show what changed. Ask the owner to act only where they must: installing programs on their computer, signing in to a website, creating an account, choosing a name.
+- **Assume no tools.** Look at what the machine has before suggesting anything, and install only what is missing, after the owner says yes.
+- **Say where you are** at each step ("step 5 of 9: tests"), so a long setup never feels endless. The owner can stop at any step and pick it up later: write progress in `team/setup-progress.md` as you go.
+
+## The steps
+
+### 1. What are we building? (the owner's decisions)
+
+Ask, one at a time. After the first answer, make the project folder (ask where; default: a folder named after the project in their home folder) and write the answers in its `team/rules.md` (from the rule card in `templates.md`) as **owner decisions**, in the owner's own words:
+
+1. **The project**, in a sentence or two, and what a good result looks like.
+2. **What the owner decides** and what they want to hear about. Default: the owner decides what to build, says "Go" on each plan, and decides what is finished; the team decides how.
+3. **Who merges what.** Explain: a merge is the moment a change joins the main version of the project. Default: the team's lead merges code once the reviewer approves, and the owner merges nothing unless they ask to. Some owners want to press the button themselves; either is fine.
+4. **The budget**, if agent usage costs them money or has a weekly limit: a comfortable amount and a hard stop.
+5. **The tone.** Default: light and punny, never at anyone's expense.
+
+Everything else the team decides for itself and writes down why.
+
+### 2. Look at the machine
+
+Explain: "Before picking any tools, I'll look at what your computer already has, so we install as little as possible. Nothing gets installed without your yes."
+
+Find out, by running harmless commands yourself (version checks, `where` or `command -v`), not by asking:
+
+- the operating system and the shell you are running in;
+- whether **git** is installed and has a name and email set;
+- which **languages** are there (Python, Node.js, Go, .NET, Rust, ...), and which **package managers** (winget or scoop on Windows, Homebrew on macOS, the distribution's on Linux, plus pip or uv, npm, cargo ...);
+- any **task runner or tool manager** (make, mise, just);
+- whether the **GitHub CLI** (`gh`) or another code host's tool is installed and signed in.
+
+Tell the owner in a few lines what you found. Then ask what the project will be written in, suggesting a language the machine already has and that suits the project (for a first project, often Python or JavaScript).
+
+### 3. Pick the tools for each job
+
+Explain: "Every project here gets the same few automatic checks, called jobs: format, lint, test, a secret scan, and a check that runs them all. Which programs do each job depends on your computer and the language, so we pick them now and can change them any time."
+
+Use `pipeline.md` (next to this file): the jobs, how to pick a tool for each, the common options per language, and what to do on a machine that already runs checks of its own. For each job, propose one tool with one plain sentence on why, and list what it would install. Ask for one yes to the whole list, install, and write the choices in `team/tools.md`. If something can't be installed, say so plainly and pick another option; `pipeline.md` says how a fallback must behave.
+
+For a Python project where mise installs, `examples/python-mise-uv/` already does all of this: offer it as the default, and copy it as the starting point.
+
+### 4. Make the project folder and its git repository
+
+Explain git in plain words before the first command:
+
+- A **repository** is a project folder whose history git keeps, so nothing is ever lost.
+- A **commit** is a saved snapshot with a short message saying what changed and why. Small commits are easy to understand and easy to undo.
+- A **branch** is a separate line of work. The `main` branch is the version that works; each change is made on its own branch, then merged in.
+- A **pull request** (PR) asks to merge a branch. It shows the changes, runs the checks, and is where the reviewer says yes or no.
+
+Then, in the project folder, `git init` (and set git's name and email if they are missing), add the jobs, a `doctor` and the git hook (`.githooks/pre-commit`, turned on with `git config core.hooksPath .githooks`), and run `doctor --fix`. Explain that `doctor` checks the setup and `--fix` sets up what is missing: it's the one command to run whenever something seems broken.
+
+### 5. Tests, and the checks at work
+
+Explain tests: "A test is a small program that runs a piece of your code and checks the answer, like `assert greet("Sam") == "Hello, Sam!"`. When every change runs every test, a change that breaks something old gets caught in seconds instead of weeks later. **Coverage** is the share of your code the tests run; the project fails below a floor (80 % is a good start), so new code comes with tests."
+
+Explain the checks at three moments:
+
+- **After each edit**, the agent formats and lints the file it changed (`fmt <file>`, `lint <file>`). Formatting makes the code look the same everywhere; linting catches likely mistakes.
+- **Before each commit**, git runs `check` (format, lint, tests) and `audit` (a scan for passwords and keys). A failing check stops the commit.
+- **On each pull request**, the code host runs the same checks on a clean machine. That's the gate nobody can skip.
+
+Write one small piece of example code with its tests, run `check` with the owner watching, and show the green result. Then break a test on purpose, show it fail, and put it back: seeing a red check once makes the rest make sense.
+
+### 6. Put it online (if the owner wants a code host)
+
+Explain: "A code host such as GitHub keeps a copy of the project online, shows pull requests, and runs the checks on its own machines (CI)." Help the owner create an account if they want one (they sign up themselves), create an empty repository (private is a fine default), connect it, push, and add the CI workflow for the chosen jobs. Show the check running there. Optional, and the owner's call: make the check required, so nothing can merge while it is red. Without a code host the git hook is the gate, and the team works on local branches.
+
+### 7. Pick the team
+
+Explain the roles below, recommend a small start, and let the owner pick. A role is a job description, not a fence; members use judgment at the edges and say so when they step outside.
+
+| role | does | writes code? |
+|---|---|---|
+| **Lead** (supervisor, project manager) | plans the work, writes task briefs, reviews what comes back, keeps the log, talks to the owner | no: its time goes to planning and review |
+| **Developer** | the code, its tests, tools and environment | yes |
+| **Reviewer** | reviews every change, plan and result before the owner sees it; decides what is ready to merge | never, so the review stays independent |
+| **CTO** | the team's rules and coding standards | no |
+| **HR** | roles, who owns what, who to ask; writes new members' cards | no |
+| **Researcher** (one per field the project needs) | finds out how things are usually done and which libraries exist; advises the developers | no |
+| **Tester** | test plans and test review; a consultant other members ask | no |
+| **Prototype builder** | tries one idea in its own branch, to answer one question | yes |
+| **Scribe** | docs, reports, a plain-language log | no |
+
+Default start: **3 members**, lead, developer and reviewer. The lead also covers CTO and HR until the team grows. Add a role when the work needs it, and reuse a role before adding a second member to it.
+
+Only developers and prototype builders write code that is kept. Anyone may write a throwaway script to check a number, and hands anything worth keeping to a developer.
+
+### 8. Name the members: emoji first, each on its own
+
+Explain why: "Agents copy each other. An agent that can see the other members' names picks a name like theirs, and the whole team ends up with the same joke. So each member picks its own animal emoji first, alone, and only then its name."
+
+For each member, one at a time:
+
+1. **Start a fresh agent** with only the naming brief from `templates.md` (its role, what the role does, the tone). Start it somewhere that holds no team files and loads no project instructions: an empty folder, no file or tool access if you can, because a project's instruction files often name its members. If that isn't possible, tell it to read nothing until it has written its emoji and name. Don't suggest animals or names, and give no examples.
+2. **It picks one animal emoji first** and writes it down, with one line on why the animal suits the role.
+3. **Then it picks its name**, inspired by its animal and role. Puns welcome.
+4. **Then compare.** You (the agent running this setup) check the pick against the members already named; HR does this once it exists. Emoji and names must be unique. On a clash, the newer member picks again, shown only the taken emoji, not the names.
+5. **Record the pick as made** on its card. Nobody renames a member but the member itself.
+
+Show the owner each new member as it arrives. Later hires pick the same way.
+
+### 9. Write the team documents and the first plan
+
+In the project's `team/` folder, from `templates.md`: the team page with its role table (`team/README.md`), one card per member (`team/members/`), the rule card (`team/rules.md`, started in step 1) and the tools file (`team/tools.md`, from step 3). Add an `AGENTS.md` at the top of the project pointing at `team/rules.md` (`templates.md` has it), and, for agents that read a different file, a one-line pointer to it (for example a `CLAUDE.md` containing `@AGENTS.md`).
+
+Commit them on a branch, open the first pull request (or, with no code host, ask the reviewer to review the branch), and let the reviewer review it: the team's first PR is its own setup, which shows the owner the whole loop once.
+
+Finally the lead writes the first small plan, the reviewer passes it, and the owner says "Go". From here, use `animal-company-work`. Point the owner at `po-guide.md` in this kit: a one-page guide to their side of the work.
+
+## The team's rules (put these in the rule card)
+
+Keep the rule card under about 600 words: numbered rules are hard, everything else goes in reference files the card points to. Tag every number with where it came from: `[owner decision]`, `[measured: source]` or `[starting guess]`, so a guess never hardens into a gate. The team owns its rules, tools and pipeline and changes them as it learns, like any software team; the owner's decisions stay as the owner wrote them.
+
+- **Ownership.** The owner decides what to build, says Go on plans, and decides what is finished. The lead owns the project files and the log. The CTO and HR own the team documents and standards (the lead until they exist).
+- **The reviewer sees everything first.** Every code change, design, plan and result goes past the reviewer before it reaches the owner. Nothing is reported as "passing" or "all checks pass" to the owner until the reviewer has re-checked it. The owner is asked for a decision only after the reviewer has passed the plan.
+- **Libraries before own code.** Before writing a non-trivial algorithm (a solver, optimiser or search, a mesher, a geometry or distance kernel, a path finder, interpolation or another numerical method, a parser, a scheduler or queue), look for a library: what the project already uses, then the field's standard tools. Record the libraries considered, and why each doesn't fit, in the pull request ("avoids a dependency" is not a reason by itself). Prototypes record it in their draft PR or task. The reviewer sends back a home-made algorithm without that record. Agents happily write their own solver, and it is usually worse than the library they didn't look for.
+- **Tests with every change**, and the pipeline green before every merge.
+- **Prototypes are throwaway.** A prototype answers one question; keep the answer and its evidence, not the code.
+- **Passing remarks are input.** Something the owner mentions in passing is input for whoever owns that topic, not a requirement. A requirement is what the owner calls one.
+
+## What went wrong before
+
+- Agents that could see each other's names seeded each other's names. Emoji first, alone, fixed it.
+- A team wrote its own flow solver and optimiser; the solver was poor and nobody had checked for a library.
+- Designs were shown to the owner as passing before the reviewer had seen them.
+- An owner's passing remark ("about 45 degrees?") hardened into a rule nobody could change.
+- Keeping one agent running from task to task grew its context huge and burned the budget: start members fresh for each task.
+- Team documents were sent to the owner to merge because no file said who owned them.
+- Scripts that produced a result lived in a temporary folder and were lost: every result's command lives in the repository.
