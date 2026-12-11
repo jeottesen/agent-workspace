@@ -15,6 +15,10 @@ It works with any coding agent that can read and write files and run commands. "
 
 The owner may be new to git, tests and running a team, and learns by doing, not reading. Keep it a conversation: when a new idea comes up, ask once whether they'd like it explained or want to keep going. When they have to decide something, you may offer a tip on how a product owner usually answers, from `po-tips.md` next to this file, one tip at a time. Stop offering whatever they decline, until they ask. "Explanations to offer" in `../animal-company-setup/SKILL.md` has short plain explanations of the usual terms.
 
+## Where things live
+
+Code lives on `main`, and each change on its own branch. The team's documents live on the `team` branch, checked out as the `team/` folder (the setup skill's "Where the team's documents live" in `../animal-company-setup/SKILL.md`). Commit them from inside `team/`, and tell the owner which branch a change went to when it matters.
+
 ## The loop, for one piece of work
 
 1. **The owner says what they want.** The lead turns it into a plan: small tasks, each with one owner, its own branch and its own files where possible, and what "done" means.
@@ -58,7 +62,7 @@ If a tool can't be installed here, the git hook fails closed and says so. A fall
 
 ## Keep the state, hand over, recover
 
-- **The log** is one file (`team/log.md`), written only by the lead: the current phase, its deadline, what is running, and short timestamped entries. Commit and push it before starting the job an entry records, because a restart reads only what is pushed. Move finished phases to an archive file at each stop.
+- **The log** is one file (`team/log.md`), written only by the lead: the current phase, its deadline, what is running, and short timestamped entries. Commit and push it (from inside `team/`) before starting the job an entry records, because a restart reads only what is pushed. Move finished phases to an archive file at each stop.
 - **Planned clear.** When a long-running session's context grows large (well before the model's limit, for example half of it), it writes a handover note (what is running, what waits, the next step, what to read first; template in `templates.md`), pushes everything, and is restarted fresh from its card, the note and the end of the log. Two long-running members (say the lead and the CTO) can restart each other.
 - **Recovery.** After a crash or a usage-limit stop, the restarted lead reads the end of the log, the open task issues' Status sections and what is still running, and resumes from the last pushed point. Nothing lives only in a session's head.
 

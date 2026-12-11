@@ -112,6 +112,7 @@ Read in every session. Only numbered rules are hard; reference files are guidanc
 # <Project name>
 
 Run by an animal company: read `team/rules.md` before anything else, then your card in `team/members/` and your task.
+The `team/` folder is the `team` branch, checked out here and ignored by `main`. If it's missing: `git fetch origin team` (with a code host), then `git worktree add team team`. Commit team documents from inside `team/`.
 How the team works day to day: the `animal-company-work` skill (`<path to the kit>/skills/animal-company-work/SKILL.md` if it isn't installed).
 
 - After editing a file: `<fmt command> <file>` and `<lint command> <file>`.

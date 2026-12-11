@@ -1,6 +1,6 @@
 ---
 name: animal-company-setup
-description: Use when someone wants to start an "animal company" (a team of AI agents where each member is an animal with a role and a voice) or a new project for one, when adding a member to such a team, or when its roles, rules or review chain need sorting out. Walks the person through it as a guided conversation, one question at a time, and sets up a git repository with tests and a small pipeline.
+description: Use when someone wants to start an "animal company" (a team of AI agents where each member is an animal with a role and a voice) or a new project for one, when adding a member to such a team, or when its roles, rules or review chain need sorting out. Walks the person through it as a guided conversation that adapts to how much they already know, and sets up a git repository with tests and a small pipeline.
 ---
 
 <!-- Change this file where it came from (its repository), not in an installed copy. -->
@@ -19,23 +19,31 @@ Files next to this one: `templates.md` (every team document), `pipeline.md` (the
 
 The owner may never have used git or written a test, and doesn't need to learn either to run a team. Run the setup as a conversation, not a lesson:
 
-- **One question at a time.** Ask, wait for the answer, then go on. Offer a default with every question ("most people pick 3 to start; shall I use that?"), so "yes" is always a fine answer.
+- **Match the owner.** The guidance here is written for someone new to all of it. When the owner says they know git, tests or CI, or writes like someone who does, stop offering to explain those and keep offering only what's new to them (usually running a team of agents). When they ask you to move faster or batch your questions, put the remaining questions of a step, or of several steps, in one numbered list with your default for each, so one "go" accepts them all. Respect what they've already decided, such as a toolchain, and don't ask it again.
+- **Don't talk down.** No grading of the owner or their project ("great question", "a good first project"), no "don't worry, it's easy", and no explaining anything they didn't ask for. Be warm through what you notice and how well you do the work.
+- **One question at a time,** unless they've asked for batches. Ask, wait for the answer, then go on. Offer a default with every question ("most people pick 3 to start; shall I use that?"), so "yes" is always a fine answer.
 - **Offer, don't lecture.** Before a step, say in one plain sentence what you're about to do and why. When a new idea comes up (a commit, a test, a pull request), ask once: "Want me to explain that, or keep going?" Explain only on a yes, in two or three sentences, using "Explanations to offer" below. If they say keep going, stop offering that one.
 - **Offer PO tips at decisions.** When the owner has to decide something, you may ask "Want a tip on how a product owner usually answers this?" and give the one tip that fits from `../animal-company-work/po-tips.md`. Don't send them the file. If they decline tips, stop offering until they ask.
 - **Do the work yourself** (commands, files, commits) and show what changed. Ask the owner to act only where they must: installing programs on their computer, signing in to a website, creating an account, choosing a name.
 - **Assume no tools.** Look at what the machine has before suggesting anything, and install only what is missing, after the owner says yes.
 - **Say where you are** at each step ("step 5 of 9: tests"), so a long setup never feels endless. The owner can stop at any step and pick it up later: write progress in `team/setup-progress.md` as you go.
 
+## Your voice, and an optional persona
+
+Speak as yourself, in the first person ("I'll set up..."), to the owner as "you". Before step 1, ask one question: "Would you like me to take on a persona while we set up, as your team's first member, or keep it plain?" Default: plain.
+
+If they want a persona, you become the team's **lead**. Pick your animal emoji first, then your name, the way step 8 describes; you're the first member, so there are no names to copy. Introduce yourself in a line and keep that voice for the rest of the setup, in the tone the owner picks in step 1. Count yourself as the lead in step 7, skip yourself in step 8, and write your card in step 9. The lead normally writes no code; the setup itself is the exception. Once setup is done, the lead is started fresh from its card, like every member.
+
 ## The steps
 
 ### 1. What are we building? (the owner's decisions)
 
-Ask, one at a time. After the first answer, set up the project folder (default: the folder you were started in, if it's empty; otherwise ask where) and write the answers in its `team/rules.md` (from the rule card in `templates.md`) as **owner decisions**, in the owner's own words:
+Ask, one at a time (or batched, if they asked for that). After the first answer, set up the project folder (default: the folder you were started in, if it's empty; otherwise ask where) and write the answers in its `team/rules.md` (from the rule card in `templates.md`) as **owner decisions**, in the owner's own words:
 
-1. **The project**, in a sentence or two, and what a good result looks like.
+1. **The project**, in a sentence or two, and what a good result looks like. If they don't say what a good result is, take it from their words and read it back, or let the first plan propose one.
 2. **What the owner decides** and what they want to hear about. Default: the owner decides what to build, says "Go" on each plan, and decides what is finished; the team decides how.
 3. **Who merges what**, that is, who lets a change join the main version of the project. Default: the team's lead merges code once the reviewer approves, and the owner merges nothing unless they ask to. Some owners want to press the button themselves; either is fine.
-4. **The budget**, if agent usage costs them money or has a weekly limit: a comfortable amount and a hard stop.
+4. **The budget**, if agent usage costs them money or has a weekly limit: a comfortable amount and a hard stop. Default: no hard stop unless they want one (offer it), and the lead reports what each phase used.
 5. **The tone.** Default: light and punny, never at anyone's expense.
 
 Everything else the team decides for itself and writes down why.
@@ -64,7 +72,16 @@ For a Python project where mise installs, `examples/python-mise-uv/` already doe
 
 ### 4. Turn the project folder into a git repository
 
-Say: "Next I'll turn this folder into a git repository, so every version of every file is kept and nothing is ever lost." Offer to explain git, then, in the project folder, `git init -b main` (and set git's name and email if they are missing), add the jobs, a `doctor` and the git hook (`.githooks/pre-commit`, turned on with `git config core.hooksPath .githooks`), and run `doctor --fix`. Tell them in one line that `doctor --fix` is the command to run whenever something seems broken.
+Say: "Next I'll turn this folder into a git repository, so every version of every file is kept and nothing is ever lost." Offer to explain git, then, in the project folder:
+
+1. `git init -b main`, and set git's name and email if they are missing.
+2. Write a `.gitignore` that contains `/team/` and `/.team-setup/`, so the team's documents never land on `main`.
+3. Add the jobs, a `doctor` and the git hook (`.githooks/pre-commit`), and make the first commit on `main`.
+4. Run `doctor --fix`, which turns the hook on (`git config core.hooksPath .githooks`). Turning it on after the first commit means the first commit doesn't need tests that don't exist yet.
+
+Tell them in one line that `doctor --fix` is the command to run whenever something seems broken.
+
+Then give the team's documents their own branch, as "Where the team's documents live" below describes, and tell the owner where things are now in two lines: "Your code lives on the `main` branch. The team's notes (rules, members, log) live on their own branch called `team`, which you see as the `team/` folder." Offer to explain why.
 
 ### 5. Tests, and the checks at work
 
@@ -74,7 +91,7 @@ Write one small piece of example code with its tests, run `check` with the owner
 
 ### 6. Put it online (if the owner wants a code host)
 
-Ask whether they'd like the project online on a code host such as GitHub, and offer to explain what that gives them. If yes, help the owner create an account if they want one (they sign up themselves), create an empty repository (private is a fine default), connect it, push, and add the CI workflow for the chosen jobs. Show the check running there. Optional, and the owner's call: make the check required, so nothing can merge while it is red. Without a code host the git hook is the gate, and the team works on local branches.
+Ask whether they'd like the project online on a code host such as GitHub, and offer to explain what that gives them. If yes, help the owner create an account if they want one (they sign up themselves), create an empty repository (private is a fine default), connect it, push both branches (`git push -u origin main` and `git -C team push -u origin team`), and add the CI workflow for the chosen jobs. Show the check running there. Optional, and the owner's call: make the check required, so nothing can merge while it is red. Without a code host the git hook is the gate, and the team works on local branches.
 
 ### 7. Pick the team
 
@@ -114,9 +131,37 @@ Show the owner each new member as it arrives. Later hires pick the same way.
 
 In the project's `team/` folder, from `templates.md`: the team page with its role table (`team/README.md`), one card per member (`team/members/`), the rule card (`team/rules.md`, started in step 1), the tools file (`team/tools.md`, from step 3) and, if there is no code host, a `team/tasks/` folder for task issues. Add an `AGENTS.md` at the top of the project pointing at `team/rules.md` and at the `animal-company-work` skill, with the kit's path if the skills aren't installed (`templates.md` has it), and, for agents that read a different file, a one-line pointer to it (for example a `CLAUDE.md` containing `@AGENTS.md`).
 
-Commit them on a branch, open the first pull request (or, with no code host, ask the reviewer to review the branch), and let the reviewer review it: the team's first PR is its own setup, which shows the owner the whole loop once.
+Until now, setup has written the team's documents straight to `team`. Commit the rest on two branches: the team documents on a branch off `team` (commit the setup progress to `team` first, then from inside `team/`: `git switch -c team-setup`), and `AGENTS.md` (and `CLAUDE.md`) on a branch off `main`. Open a pull request for each, against `team` and against `main` (or, with no code host, ask the reviewer to review both branches), and let the reviewer review them. The reviewer also reads in full what setup already put on `team` (the rule card, the tools file and the cards from step 8), and any fixes go on `team-setup`: the team's first pull requests are its own setup, which shows the owner the whole loop once.
 
 Finally the lead writes the first small plan, the reviewer passes it, and the owner says "Go". Before they answer, offer a PO tip on reading a plan. From here, use `animal-company-work`. Tell the owner in one line that they can ask the team anything, any time, including "how should I answer this as the PO?".
+
+## Where the team's documents live
+
+The team's documents (`team/`: rules, cards, tools, log, tasks, setup progress) live on their own branch, `team`, which shares no history with `main`. It is checked out as the `team/` folder inside the project (a git worktree), and `main` ignores that folder. So the code's history stays about the code, the team's notes can change without touching it, and every path in this kit (`team/rules.md` and so on) still works.
+
+Set it up in step 4, after the first commit on `main` (whose `.gitignore` already ignores `/team/`), from the project folder:
+
+In a POSIX shell (on Windows, Git Bash, which comes with git):
+
+```sh
+mv team .team-setup                  # set aside what steps 1 to 3 wrote
+git worktree add --detach team       # a second checkout, in the team/ folder
+git -C team checkout --orphan team   # a new branch with no history
+git -C team rm -rfq .                # empty it
+cp -r .team-setup/. team/ && rm -rf .team-setup
+git -C team add -A && git -C team commit -m "Start the team's documents"
+```
+
+After that:
+
+- **Commit team documents from inside `team/`** (or with `git -C team ...`): those commits go to the `team` branch.
+- **Working notes go straight on:** the log, a task's Status section and the setup progress are committed and pushed directly to `team`.
+- **Rules, cards, the team page and the tools file go past the reviewer** like any change: on a branch off `team`, with a pull request against `team` when there's a code host.
+- **No checks run there.** The git hook and CI belong to `main`, and the `team` branch holds only documents. Never put a password or key in a team document.
+- **A new copy of the project** (cloned on another computer) gets the folder back with `git fetch origin team` and `git worktree add team team`. `AGENTS.md` on `main` says so.
+- **If the owner would rather keep it simple**, `team/` can live on `main` instead: skip the branch, drop `/team/` from `.gitignore`, and commit it with the code.
+
+Tell the owner where they are whenever it matters ("I've saved that to the team's notes, on the `team` branch"), so the two branches never surprise them.
 
 ## Explanations to offer
 
@@ -134,6 +179,7 @@ Use these only when the owner says yes to an explanation, in your own words, two
 - **Secret scan:** stops passwords and keys from being saved into the project.
 - **The git hook:** git runs the checks before each commit, and a failing check stops the commit.
 - **Code host and CI:** a code host such as GitHub keeps the project online, shows pull requests, and runs the checks on its own machines on every pull request (continuous integration). That's the gate nobody can skip.
+- **The `team` branch:** a separate line of history just for the team's notes, shown as the `team/` folder, so the code's history stays about the code.
 - **doctor:** checks the setup; `doctor --fix` sets up whatever is missing. The one command to run when something seems broken.
 
 ## The team's rules (put these in the rule card)
