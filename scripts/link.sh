@@ -79,14 +79,21 @@ load_plan() {
     live=$(root_dir "$root")/$rel
     SOURCES+=("$REPO/$source")
     LIVES+=("$live")
-    # A tool's own root (claude, codex) is linked only where that tool is
-    # installed: the line's root must already exist, as must the root named in
-    # its optional fourth field. The shared roots (workspace, agents) are created.
-    local needed=${only_if:-}
-    [[ -z $needed && ($root == claude || $root == codex) ]] && needed=$root
-    if [[ -n $needed && ! -d $(root_dir "$needed") ]]; then
+    # A line is linked only where each tool it is for is installed: its own
+    # root if that is a tool's (claude, codex), and the root named in its
+    # optional fourth field, must already exist. The shared roots (workspace,
+    # agents) are created as needed.
+    local -a needed=()
+    [[ $root == claude || $root == codex ]] && needed+=("$root")
+    [[ -n $only_if ]] && needed+=("$only_if")
+    local name dir missing=""
+    for name in "${needed[@]}"; do
+      dir=$(root_dir "$name") # a plain assignment, so an unknown name stops the run
+      [[ -d $dir ]] || missing=$dir
+    done
+    if [[ -n $missing ]]; then
       ACTIONS+=(skip)
-      SKIP_REASONS+=("$(root_dir "$needed") does not exist")
+      SKIP_REASONS+=("$missing does not exist")
     else
       ACTIONS+=("$(classify "$REPO/$source" "$live")")
       SKIP_REASONS+=("")

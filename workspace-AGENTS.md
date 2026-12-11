@@ -4,19 +4,19 @@
 
 This is a session on the owner's own VM, not a hosted cloud session, so tools that only hosted sessions have (adding repos, sending files to the chat, the cloud sandbox) don't exist here.
 
-- `<workspace>` below is the folder holding this file (the workspace root); paths without a leading `/` are relative to it.
+- `<workspace>` below is the workspace root, `~/workspace` unless `AGENT_WORKSPACE_DIR` says otherwise (the folder that holds `repos/` and `worktrees/`); paths without a leading `/` are relative to it.
 - Repositories live in `repos/<name>/`. If one isn't there, `git clone` it into `repos/`.
 - Don't edit `repos/<name>/` directly. For each task, work in a worktree named after it: `git -C repos/<name> worktree add ../../worktrees/<name>-<branch> -b <branch>`. Reuse an existing worktree to continue earlier work, and remove it when the user says the task is finished.
 - Keep repos current with `git -C repos/<name> pull --ff-only`: the first time you touch a repo in a session, and again whenever the user says something changed upstream (pushed, merged, a PR landed). New worktrees branch from the updated default branch. If it can't fast-forward, say so.
 - Push to a branch and open a pull request with `gh pr create`. Never push to the default branch.
 - Code you only want to read or try (third-party repos, untrusted downloads) goes in your scratchpad directory, never in `repos/` or `worktrees/`. Only `worktrees/` is trusted for `mise` tasks and the quality hooks, and the scratchpad is cleared when the container resets.
-- **Scratchpad vs `.scratch/`:** your scratchpad (a temp dir such as `/tmp/<agent>-*`) lives inside the agent's container, so the host's podman can't see it: `podman run -v <scratchpad path>` fails with `statfs ... no such file or directory`. `<workspace>` is a host bind mount at the same path, so containers can mount anything under it. Use the scratchpad by default (throwaway clones, extracted files, probes). Things the podman client sends or fetches itself also work from it: `podman build` contexts and `podman cp`. Only what a container must mount with `-v` goes in the shared `<workspace>/.scratch/`, and only inside a folder named after your session ID, the UUID segment of your scratchpad path (`.scratch/<session-id>/`), so that sessions never collide. Remove that folder when the task is done and leave other sessions' folders alone. Never put scratch files in `repos/`, `worktrees/` or the workspace root.
+- **Scratchpad vs `.scratch/`:** your scratchpad (your tool's temp dir) lives inside the agent's container, so the host's podman can't see it: `podman run -v <scratchpad path>` fails with `statfs ... no such file or directory`. `<workspace>` is a host bind mount at the same path, so containers can mount anything under it. Use the scratchpad by default (throwaway clones, extracted files, probes). Things the podman client sends or fetches itself also work from it: `podman build` contexts and `podman cp`. Only what a container must mount with `-v` goes in the shared `<workspace>/.scratch/`, and only inside a folder named after your session ID, or a fresh UUID if your tool shows none (`.scratch/<session-id>/`), so that sessions never collide. Remove that folder when the task is done and leave other sessions' folders alone. Never put scratch files in `repos/`, `worktrees/` or the workspace root.
 
 # Installing tools
 
 - A missing CLI tool or runtime: install it to user space yourself before asking (no `brew`, `apt` or `sudo`). Prefer `mise` (`github:`, `aqua:`, `ubi:` backends), then `uv` or `npm` inside the project (venv, `node_modules`), not globally.
-- Only the workspace and the agent's config dir (`~/.agents`, `~/.claude`) survive a container restart. Record tools in the project's `mise.toml` with `mise use <tool>` in the project directory (not `-g`). If a tool you expect is missing, run `mise install` there first.
-- Heavy native, CAD/CFD or CUDA stacks go in sibling Podman containers (limits and recipes: the machine admin's rules file).
+- Only the workspace and `~/.claude` survive a container restart. Record tools in the project's `mise.toml` with `mise use <tool>` in the project directory (not `-g`). If a tool you expect is missing, run `mise install` there first.
+- Heavy native, CAD/CFD or CUDA stacks go in sibling Podman containers (limits and recipes: the machine admin's rules file, on this VM `/etc/claude-code/CLAUDE.md`).
 - If an install fails on a blocked host, stop and name the host.
 
 # Heavy jobs: run gate and job log

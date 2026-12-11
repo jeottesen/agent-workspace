@@ -23,7 +23,8 @@ starter-kit/skills/agent-team agents skills/agent-team
 starter-kit/skills/agent-team claude skills/agent-team
 starter-kit/skills/team-work agents skills/team-work
 starter-kit/skills/team-work claude skills/team-work
-# claude-docs is for the Claude apps' Docs connector only, so it goes to Claude Code alone.
+# claude-docs is for the Claude apps' Docs connector only, so it isn't put in ~/.agents
+# (OpenCode still sees it, and every skill twice, as it reads ~/.claude/skills too).
 skills/claude-docs claude skills/claude-docs
 skills/code-quality agents skills/code-quality
 skills/code-quality claude skills/code-quality

@@ -66,6 +66,23 @@ assert_links_to() { # <live path> <repo path>
   [ "$status" -eq 0 ]
 }
 
+@test "an unknown root in the fourth field is an error, reported once" {
+  echo "doc.md workspace X.md claud" >>"$AGENT_WORKSPACE_REPO/links.manifest"
+  run "$LINK"
+  [ "$status" -eq 2 ]
+  [ "$(grep -c "unknown live root 'claud'" <<<"$output")" -eq 1 ]
+  [ ! -e "$AGENT_WORKSPACE_DIR/AGENTS.md" ]
+}
+
+@test "backups default to XDG_STATE_HOME" {
+  unset AGENT_WORKSPACE_BACKUPS
+  export XDG_STATE_HOME="$BATS_TEST_TMPDIR/state"
+  cp "$AGENT_WORKSPACE_REPO/doc.md" "$AGENT_WORKSPACE_DIR/AGENTS.md"
+  run "$LINK"
+  [ "$status" -eq 0 ]
+  [ -f "$(find "$XDG_STATE_HOME/agent-workspace/backups" -name AGENTS.md)" ]
+}
+
 @test "a manifest line with a fifth field is an error" {
   echo "doc.md workspace X.md claude extra" >>"$AGENT_WORKSPACE_REPO/links.manifest"
   run "$LINK"

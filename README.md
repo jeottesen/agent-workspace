@@ -33,7 +33,11 @@ scripts/link.sh             # link
 scripts/link.sh --check     # exit 1 unless every link is in place
 ```
 
-With [mise](https://mise.jdx.dev), `mise run link` does the same. The script links the workspace instructions to `~/workspace/AGENTS.md` and each skill to `~/.agents/skills/<name>`; where `~/.claude` exists it also links `~/workspace/CLAUDE.md` and `~/.claude/skills/<name>`, and where `~/.codex` exists, `~/.codex/AGENTS.md`. Set `AGENT_WORKSPACE_DIR`, `AGENTS_HOME`, `CLAUDE_HOME` or `CODEX_HOME` to use other folders. It never overwrites: a live file that differs from the repo stops the whole run and shows the difference, and an identical copy is moved to `~/.local/state/agent-workspace/backups/` before it is replaced by a link.
+With [mise](https://mise.jdx.dev), `mise run link` does the same. The script links the workspace instructions to `~/workspace/AGENTS.md` and each skill to `~/.agents/skills/<name>`; where `~/.claude` exists it also links `~/workspace/CLAUDE.md` and `~/.claude/skills/<name>`, and where `~/.codex` exists, `~/.codex/AGENTS.md`. Set `AGENT_WORKSPACE_DIR`, `AGENTS_HOME`, `CLAUDE_HOME` or `CODEX_HOME` to use other folders.
+
+**Before you link, edit `links.manifest`:** drop or replace the `workspace-AGENTS.md` lines, or my VM's instructions become yours (with `~/.codex`, for every Codex session). Keep the skill lines you want.
+
+The script never overwrites: a live file that differs from the repo, or a link that points somewhere else, stops the whole run and shows why, and an identical copy is moved to `~/.local/state/agent-workspace/backups/` before it is replaced by a link.
 
 ## Working on this repo
 
