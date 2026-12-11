@@ -11,11 +11,11 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-PYTHON_SUFFIXES = (".py", ".pyi")
+PYTHON_SUFFIXES = (".py", ".pyi", ".ipynb")  # ruff handles notebooks too
 
 
 def python_paths(paths: Sequence[str]) -> list[str]:
-    """Keep the folders and the Python files among `paths`."""
+    """Keep the folders and the Python files (notebooks included) among `paths`."""
     return [path for path in paths if path.endswith(PYTHON_SUFFIXES) or Path(path).is_dir()]
 
 

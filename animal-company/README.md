@@ -19,7 +19,7 @@ That's it. You don't install anything else up front: the setup checks what your 
 
 ## Get the kit
 
-Download it to your computer: on the kit's page on GitHub, press **Code**, then **Download ZIP**, and unzip it somewhere you'll find again (or, if you have git, `git clone` it). Everything the kit needs is in this folder.
+Download it to your computer: on the kit's page on GitHub, press **Code**, then **Download ZIP**, and unzip it somewhere you'll find again (or, if you have git, `git clone` it). Everything the kit needs is in the folder that holds this README.
 
 The kit's skills are the two folders in `skills/`. A skill is a set of instructions your agent loads when it needs them.
 

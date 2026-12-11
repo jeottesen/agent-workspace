@@ -4,4 +4,5 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 mise run check
 mise run audit
-mise run examples
+# The examples need the network for their packages, so only when a commit touches them.
+git diff --cached --quiet -- animal-company/skills/animal-company-setup/examples || mise run examples

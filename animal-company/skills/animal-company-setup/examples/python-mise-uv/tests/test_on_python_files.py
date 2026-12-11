@@ -9,11 +9,8 @@ COUNT_ARGS = [sys.executable, "-c", "import sys; sys.exit(len(sys.argv) - 1)"]
 
 
 def test_keeps_python_files_and_folders(tmp_path):
-    assert python_paths(["a.py", "b.pyi", "c.md", ".githooks/pre-commit", str(tmp_path)]) == [
-        "a.py",
-        "b.pyi",
-        str(tmp_path),
-    ]
+    paths = ["a.py", "b.pyi", "n.ipynb", "c.md", ".githooks/pre-commit", str(tmp_path)]
+    assert python_paths(paths) == ["a.py", "b.pyi", "n.ipynb", str(tmp_path)]
 
 
 def test_runs_on_the_whole_project_when_no_paths_are_given():

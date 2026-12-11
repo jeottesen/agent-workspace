@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-#MISE description="Run each kit example's own checks in a temp copy (needs network for its packages)"
+#MISE description="Run each kit example's own checks in a temp copy (needs network for its packages); Python examples only for now"
 set -euo pipefail
 
 status=0
 for example in animal-company/skills/animal-company-setup/examples/*/; do
   work=$(mktemp -d)
+  trap 'rm -rf "$work"' EXIT
   # The copy keeps the example's own .venv and caches out of this repo.
   cp -r "$example". "$work"
   echo "== $example"
@@ -13,5 +14,6 @@ for example in animal-company/skills/animal-company-setup/examples/*/; do
     status=1
   fi
   rm -rf "$work"
+  trap - EXIT
 done
 exit "$status"
