@@ -1,6 +1,6 @@
 ---
 name: new-repo
-description: Use when someone wants a new code project set up properly, or existing code (their own, or a kit's or board's sketches) turned into one, with git, tests and automatic checks (format, lint, tests with coverage, secret scan), picked to suit their machine and language, and optionally put on a code host such as GitHub with CI.
+description: Use when someone wants a new code project set up properly, or existing code (their own, or example code that came with a board or library) turned into one, with git, tests and automatic checks (format, lint, tests with coverage, secret scan), picked to suit their machine and language, and optionally put on a code host such as GitHub with CI.
 ---
 
 <!-- Change this file where it came from (its repository), not in an installed copy. -->
@@ -23,7 +23,7 @@ For a Python project where mise installs, `examples/python-mise-uv/` already doe
 
 ## Turn the folder into a git repository
 
-Say: "Next I'll turn this folder into a git repository, so every version of every file is kept," name the folder, and wait for their yes. Use the folder you were started in if it's empty or holds the owner's code; otherwise ask where. If their code lives somewhere else (a kit's download, an IDE's sketch folder), copy it in and leave the original alone. Then:
+Say: "Next I'll turn this folder into a git repository, so every version of every file is kept," name the folder, and wait for their yes. Use the folder you were started in if it's empty or holds the owner's code; otherwise ask where. If their code lives somewhere else (a download, an IDE's project folder), copy it in and leave the original alone. Then:
 
 1. `git init -b main`, and if git's name and email are missing, ask what to use and set them for this repository only (any name and email work locally; before the first push to a code host, offer the host's private no-reply address).
 2. Write a `.gitignore` for the language, with `/team/` in it, so a team's notes never land on `main`.

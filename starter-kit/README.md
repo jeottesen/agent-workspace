@@ -1,8 +1,8 @@
 # Starter kit
 
-Skills that set up a small team of AI agents for a longer project with several parts: **code** (a repository with tests and a pipeline, say a robot car with driving code and a treat catapult) or kept in **Google Docs** (a workout plan with several goals). You are the product owner: you decide what to build and when it's good enough; the team decides how.
+Skills that set up a small team of AI agents for a longer project with several parts: **code** (a repository with tests and a pipeline, say a small web app with a backend, a frontend and a deploy pipeline) or kept in **Google Docs** (say a home renovation plan: budget, schedule and contractors). You are the product owner: you decide what to build and when it's good enough; the team decides how.
 
-**Why a team:** it keeps each part on track. One agent working on the robot car gets deep into the driving code, and when it comes back to the treat catapult it has lost the thread and forgets something. A team keeps each part's thread: the lead keeps the plan and a state file, each task gets a written brief, and a reviewer checks the work against that brief before you see it. A team uses more agent usage than one agent; in return it keeps track better.
+**Why a team:** it keeps each part on track. One agent gets deep into one part, say the backend, and when it comes back to another, the frontend, it has lost the thread and forgets something. A team keeps each part's thread: the lead keeps the plan and a state file, each task gets a written brief, and a reviewer checks the work against that brief before you see it. A team uses more agent usage than one agent; in return it keeps track better.
 
 ## Start
 
@@ -10,9 +10,9 @@ Skills that set up a small team of AI agents for a longer project with several p
 2. **Open your agent** in your project's folder, or an empty one (any agent that can read and write files and run commands; for Google Docs, one with a Google Drive connector).
 3. **Say:**
 
-   > Read `<path to this kit>/skills/agent-team/SKILL.md`. I want to build a robot car that drives itself and throws treats.
+   > Read `<path to this kit>/skills/agent-team/SKILL.md`. I want to build a small web app for my book club: a reading list, a vote on the next book, and reminders.
 
-   Or: "...I want a workout plan in Google Docs." For just a code project with tests, no team, point it at `skills/new-repo/SKILL.md` instead.
+   Or: "...I want to plan our kitchen renovation in Google Docs." For just a code project with tests, no team, point it at `skills/new-repo/SKILL.md` instead.
 
 If your agent supports skills (folders with a `SKILL.md`), copy the folders in `skills/` into its skills folder, and it finds them on its own.
 

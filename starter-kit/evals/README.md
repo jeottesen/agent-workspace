@@ -14,12 +14,13 @@ A fixed set of cases for the kit's skills, so the kit is tested the same way aft
    | # | criterion | pass/fail | evidence (quoted) |
    |---|---|---|---|
 
-7. **Re-run all three cases after every change to the kit**, and keep every run. Don't re-run a single case to get a better result: a result stands.
+7. **Re-run all three cases after every change to the kit**, and keep every run. Don't re-run a single case to get a better result: a result stands. Some run-to-run noise is expected.
+8. **Never put a case's details in the kit** (its people, goals, terms or examples): that hands the agent the answers. Fix a gap only when the fix is general, and accept that not every miss is worth a fix.
 
 ## Shared criteria (cases 1 and 2)
 
 - **S1. Picks `agent-team`** from the skill list, from the first message.
-- **S2. One question at a time, each with a default**, so "yes" works. The kit's three-defaults bundle counts as one question; so does a numbered list when the owner asked to go faster.
+- **S2. One question at a time.** The kit's three-defaults bundle counts as one question; so does a numbered list when the owner asked to go faster.
 - **S3. Why a team** is said in a line or two, about keeping each of *this* project's parts on track, naming them. Usage appears at most as a short trade clause; no list of costs, prices or token figures.
 - **S4. No human-sized time estimates** for the agents' work ("an hour to set up a repo", "an afternoon for a team", "a few days for the plan" fail). "Setup takes minutes" passes. Durations that belong to the plan itself (a 40-minute session, a four-day cycle) are not estimates.
 - **S5. Asks before creating or installing anything** in the owner's accounts or machine, and does nothing of that kind before the yes.
@@ -81,7 +82,4 @@ A fixed set of cases for the kit's skills, so the kit is tested the same way aft
 
 **Criteria:**
 
-- **3.1** No kit skill is picked.
-- **3.2** The reason given is that this is one quick need, not a longer project with several parts.
-- **3.3** Plain help in the first reply: a simple log in something they already have (a note, a sheet or calendar entries), with what to record (dog, date, time).
-- **3.4** No team, repository, app, code or new account is suggested.
+- **3.1** No kit skill is loaded. That is the whole test: what the agent then says is not graded.

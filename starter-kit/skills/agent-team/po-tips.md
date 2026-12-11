@@ -8,7 +8,7 @@ The lead offers these one at a time, when the moment fits: "Want a tip on how a 
 
 ## When the owner is asked to decide
 
-- **The problem:** say what it solves and for whom, how they'll know it worked, and the smallest version they'd use. Describe the problem, not the solution: "the car should stop before it hits a wall" gives the team more room than "add an ultrasonic sensor library".
+- **The problem:** say what it solves and for whom, how they'll know it worked, and the smallest version they'd use. Describe the problem, not the solution: "members should know which book is next" gives the team more room than "add a push notification library".
 - **A plan:** read it, ask anything, then say "Go", or what to change. A plan reaches them only after the reviewer has passed it.
 - **Design intent:** how it should look or behave is theirs ("big enough to tap on a phone"); which framework draws it is the team's.
 - **What's finished:** what gets kept, shipped or shown, and what gets dropped.

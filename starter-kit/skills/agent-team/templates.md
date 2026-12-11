@@ -103,7 +103,7 @@ Read in every session. Only numbered rules are hard; reference files are guidanc
 4. **Tests with every change.** `check` passes before every commit and CI, with a code host, passes before every merge. Never skip the git hooks.
 
 *On a Docs team, rules 3 and 4 are these instead; drop the two above:*
-3. **Known methods first; general advice only.** A well-known program or template before a home-made one. On health or money, advise generally and suggest a professional in one line; never ask about the owner's health. Track a body goal by habit (sessions done), not a number, unless the owner asks.
+3. **Known methods first; general advice only.** A well-known program or template before a home-made one. On health or money, advise generally and suggest a professional in one line; never ask about the owner's health.
 4. **Proposed first.** Every change waits as suggestions or in a "Proposed" section until the reviewer passes it and <who accepts changes> takes it in. Work only inside <folder>.
 5. **Prototypes are throwaway** until the owner promotes one. Keep the answer and its evidence, not the code.
 6. **A "no" states how it was tested** (method, inputs, how many tries), after an honest try to prove "yes".
@@ -229,7 +229,7 @@ Saved as `team/handovers/<member>.md`, each new note replacing the last, and com
 ## Restart prompt (paste into a fresh agent)
 
 ```text
-You are <Name>, the <role> of <team name> (on a plain team: "You are <Name>, of <team name>.", for example "You are Developer 1, of the Robot Car team."). Read, in order: `team/rules.md`, your card `team/members/<name>.md`, your handover note `team/handovers/<name>.md`, the end of `team/state.md`, and your open task issues. First say which model you are running on; if it isn't the one on your card, stop and tell the owner. Then have the restart logged in the state file (the lead logs it; anyone else asks the lead), and the lead checks the Running table for anything that stopped while no one was watching. Carry on from the next step in the handover note.
+You are <Name>, the <role> of <team name> (on a plain team: "You are <Name>, of <team name>.", for example "You are Developer 1, of the Book Club team."). Read, in order: `team/rules.md`, your card `team/members/<name>.md`, your handover note `team/handovers/<name>.md`, the end of `team/state.md`, and your open task issues. First say which model you are running on; if it isn't the one on your card, stop and tell the owner. Then have the restart logged in the state file (the lead logs it; anyone else asks the lead), and the lead checks the Running table for anything that stopped while no one was watching. Carry on from the next step in the handover note.
 ```
 
 After a usage-limit stop or a crash, the lead restarts itself with this first, then checks every row of the Running table: anything that stopped gets a line under Outages and is restarted or re-planned.

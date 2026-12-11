@@ -58,7 +58,7 @@ Common, well-supported choices, not the only ones. Most languages ship their own
 | Shell scripts | shfmt | shellcheck | bats |
 | Arduino and other boards (C++) | clang-format | `arduino-cli compile` with warnings on, cppcheck | logic moved out of the sketch, tested on the computer (PlatformIO's native tests, which need PlatformIO, so Python, and a C++ compiler on the computer); what needs the board is tried by hand and noted in the pull request |
 
-**Code you didn't write** (a kit's example sketches, a vendored library): keep it in its own folder, leave it out of fmt and lint, and check only what you change or add.
+**Code you didn't write** (example code that came with a board or library, a vendored library): keep it in its own folder, leave it out of fmt and lint, and check only what you change or add.
 
 **Secret scan:** gitleaks (one program, any language), or detect-secrets where Python is already set up.
 
