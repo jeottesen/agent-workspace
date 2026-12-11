@@ -89,7 +89,9 @@ def test_finishing_a_conflicted_merge_on_main_is_allowed(tmp_path):
     git(tmp_path, *IDENTITY, "commit", "-q", "-am", "other")
     git(tmp_path, "switch", "-q", "main")
     git(tmp_path, *IDENTITY, "merge", "-q", "--no-edit", "work")
-    assert git(tmp_path, *IDENTITY, "merge", "-q", "--no-edit", "other").returncode != 0, "a conflict"
+    assert git(tmp_path, *IDENTITY, "merge", "-q", "--no-edit", "other").returncode != 0, (
+        "a conflict"
+    )
 
     note.write_text("both\n", encoding="utf-8")
     git(tmp_path, "add", "note.txt")
