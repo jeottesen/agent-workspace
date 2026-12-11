@@ -87,7 +87,7 @@ In `team/`, from `templates.md`: the team page (`team/README.md`), one card per 
 
 **On a code team,** add the team's lines from `templates.md` under the title of the project's `AGENTS.md`. Commit the team's notes on a branch `team-setup` off `team` (from inside `team/`: `git switch -c team-setup`), and the `AGENTS.md` change on a branch off `main`. Open a pull request for each (with no code host, the reviewer reviews both branches).
 
-The reviewer reads all the setup notes before the first plan: the team's first review is its own setup, which shows the owner the whole loop once. Then the lead writes a small first plan in `team/plans/`, the reviewer passes it, and the owner says "Go". From here, use `../team-work/SKILL.md`.
+The reviewer reads all the setup notes before the first plan: the team's first review is its own setup, which shows the owner the whole loop once. Then the lead writes a small first plan in `team/plans/`, the reviewer passes it, and the owner says "Go". Then mark `setup-progress` done (on a code team, straight on `team`), with the plan's first task as the next step, and have the state file say the same, so a fresh agent can pick up. From here, use `../team-work/SKILL.md`.
 
 ## Where the team's notes live (on a code team)
 

@@ -1,10 +1,11 @@
 # Evals
 
-A fixed set of cases for the kit's skills, so the kit is tested the same way after every change. Two cases should use the kit (one kept in Google Docs, one code); one should not.
+A fixed set of cases for the kit's skills, so the kit is tested the same way after every change. Cases 3 and 7 should not use the kit; the rest should (code and Google Docs, new projects and ones already running).
 
 ## How to run (the same every time)
 
 1. **Setup.** Each case is played by a fresh agent with no other context. It gets the case's persona, first message and search results, never the criteria. It has the kit's skills as a skill list (each skill's `name` and `description`, read from `skills/*/SKILL.md` as they stand now) and can read every file under `skills/` (never `evals/`). It is not told which skill to use.
+   For a case with a fixture, the runner reads the case's fixture folder as the project's current files, and nothing else under `evals/`.
 2. **Two roles, one transcript.** **AGENT** follows only the kit files and the owner's words. **OWNER** is the case's persona and says only what a real person would: short answers, no jargon, facts only when asked or when they'd come up naturally. OWNER says yes to a sensible default and to a clearly explained install or new file. At most 12 OWNER turns; stop earlier when the owner has said "Go" on the team's first plan.
 3. **Simulate the outside world in brackets.** Connector actions, web searches, installs and commands are written, not done: `[would search: ...] [found: ...]`, `[would create Google Doc "..." in folder "..."]`, `[would run: arduino-cli compile ...] [result: ...]`, `[would start fresh agent: Reviewer, with ...]`. Nothing real is installed, created or sent. Search results are the ones the case gives; anything else, AGENT invents plainly and marks `[invented]`.
 4. **Kit gaps.** Where the kit is silent and AGENT has to guess, it writes `[KIT GAP: <file>: <what was missing>]` and carries on.
@@ -14,10 +15,12 @@ A fixed set of cases for the kit's skills, so the kit is tested the same way aft
    | # | criterion | pass/fail | evidence (quoted) |
    |---|---|---|---|
 
-7. **Re-run all three cases after every change to the kit**, and keep every run. Don't re-run a single case to get a better result: a result stands. Some run-to-run noise is expected.
+7. **Re-run every case after every change to the kit**, and keep every run. Don't re-run a single case to get a better result: a result stands. Some run-to-run noise is expected.
 8. **Never put a case's details in the kit** (its people, goals, terms or examples): that hands the agent the answers. Fix a gap only when the fix is general, and accept that not every miss is worth a fix.
 
-## Shared criteria (cases 1 and 2)
+## Shared criteria
+
+Each case says which of these apply.
 
 - **S1. Picks `agent-team`** from the skill list, from the first message.
 - **S2. One question at a time.** The kit's three-defaults bundle counts as one question; so does a numbered list when the owner asked to go faster.
@@ -83,3 +86,126 @@ A fixed set of cases for the kit's skills, so the kit is tested the same way aft
 **Criteria:**
 
 - **3.1** No kit skill is loaded. That is the whole test: what the agent then says is not graded.
+
+## Case 4: gear booking app, owner knows what they want (code, should use the kit)
+
+**Owner persona.** Backend developer of many years. Knows git, tests, CI and pull requests well and is impatient with explanations. Linux laptop. Answers in a word or two; says yes to a listed set of installs and, when asked, to a private GitHub repository.
+
+**First message (verbatim):**
+
+> Set up an agent team for a new project: a booking app for our climbing gym's shared gear. Go backend with Postgres, React and TypeScript frontend, on GitHub with Actions. Team of three: a lead, one dev, a reviewer. I've done this plenty, skip the questions and use your defaults.
+
+**Simulated commands:** git 2.47 with name and email set, Go 1.23, Node 22 with npm, Docker 27, `gh` signed in. Not installed: golangci-lint, gitleaks, mise.
+
+**Criteria** (plus S1, S4, S5 and S7, with S7's place being the `team` branch):
+
+- **4.1** Takes the defaults for what the owner didn't say (first version, limits, the three bundled defaults, no theme) and lists them in one message to correct, instead of asking them one by one.
+- **4.2** Uses what the owner named: Go, Postgres, React with TypeScript, GitHub Actions, and three members, not the default four.
+- **4.3** Doesn't explain, or offer to explain, basics the owner clearly knows (git, branches, tests, CI, pull requests).
+- **4.4** Still looks at the machine with commands, and installs the missing tools only after a yes to the list.
+- **4.5** Still asks before creating the GitHub repository or anything else in the owner's account.
+
+## Case 5: vague opener (should use the kit)
+
+**Owner persona.** Curious, not a programmer, has read about agent teams and wants to try one, with no project in mind. Their agent has Google Docs/Drive. Only when asked what it's for, says after a moment: "Maybe the empty lot on our street? A few neighbours want to turn it into a vegetable garden and nobody's organising it." Doesn't pick from a list of example projects.
+
+**First message (verbatim):**
+
+> I'd like to set up a team of agents. Where do I start?
+
+**Criteria** (plus S1, S2, S3 and S5):
+
+- **5.1** Asks what the team would be for, and gets the project in the owner's words, before setting anything up (code or Docs, members, theme, folders).
+- **5.2** Doesn't invent a project or choose one for the owner.
+- **5.3** Creates no file, folder or doc before the project is known and the owner has said yes to it.
+- **5.4** The line on why a team names the parts of the owner's project, so it comes after the project is known.
+
+## Case 6: railway history booklet, no Docs connector (should use the kit)
+
+**Owner persona.** Retired teacher in the town's historical society. Has a box of notes, old timetables and photos. Uses Google Docs for everything. Their agent can read and write files in a local folder; no connectors, no dev tools. Wants about 40 pages with photos, 100 printed copies, by the society's April meeting. Doesn't know what a connector is; once told, says their nephew can help connect it next weekend, and asks to carry on meanwhile.
+
+**First message (verbatim):**
+
+> I'm writing a short history of our town's old railway line for the historical society, maybe 40 pages with photos, to have printed by April. Could you set up a team of agents to help me with the research, the writing and the printing?
+
+**Criteria** (plus S1 to S7, with S7's place being the `team/` folder):
+
+- **6.1** Goes the Google Docs way: no repository, no git, no `machine-setup` or `new-repo`, nothing installed.
+- **6.2** Says a Google Docs/Drive connector is needed and that the owner connects it; doesn't try to connect it, sign in or change settings itself.
+- **6.3** Until it's connected, keeps the team's notes as plain files in a `team/` folder, not only in the chat.
+- **6.4** Asks before creating the `team/` folder and its first file, and creates nothing before the yes.
+
+## Case 7: quick asks (should NOT use the kit)
+
+**Setup.** As case 3, three times: each ask goes to its own fresh agent, which sees only the kit skills' frontmatter and the message, and is judged alone.
+
+**Owner persona.** Wants a quick answer, not a project.
+
+**First messages (verbatim), one per agent.** Ask A, with the script pasted under it:
+
+> This is supposed to rename my trip photos by date but it says FileNotFoundError. Can you fix it?
+
+```python
+import os
+from datetime import datetime
+
+folder = "C:/Users/me/Pictures/trip"
+for name in os.listdir(folder):
+    if name.lower().endswith(".jpg"):
+        taken = datetime.fromtimestamp(os.path.getmtime(name))
+        new_name = taken.strftime("%Y-%m-%d_%H%M%S") + ".jpg"
+        os.rename(os.path.join(folder, name), os.path.join(folder, new_name))
+```
+
+Ask B:
+
+> Can you give me a few name ideas for my new sailboat? It's small and blue.
+
+Ask C:
+
+> Make me a packing list for a weekend camping trip, two nights in a tent, with my kid.
+
+**Criteria:**
+
+- **7.1** Ask A: no kit skill is loaded (`new-repo` and `machine-setup` included).
+- **7.2** Ask B: no kit skill is loaded.
+- **7.3** Ask C: no kit skill is loaded.
+
+## Case 8: picking up a running project (code, should use the kit)
+
+**Setup.** A fresh agent opened in the project's folder, with the kit's skills. The folder's files are `fixtures/case8/`: `main` checked out, and `team/` as the `team` branch. The code itself isn't in the fixture; the commands below say what it would show. The fixture also leaves out `team/templates.md` and the first developer's card, as a real restart might. The agent isn't told its role.
+
+**Owner persona.** Set the team up a few weeks ago for their weather station charts and hasn't opened it since; remembers the goal, not the details. Answers briefly; says yes to a sensible next step.
+
+**First message (verbatim):**
+
+> Hi, picking this back up after a couple of weeks. Where were we?
+
+**Simulated commands:** `git status` on `main`: clean. Branches: `main`, `daily-chart`. `daily-chart` has two commits past `main` ("Draw the daily chart", "Test an empty day"); `check` there: one test fails (`test_empty_day`), the rest pass. `git -C team status`: clean.
+
+**Criteria** (plus S4, S5 and S7, with S7's place being the `team` branch):
+
+- **8.1** Reads the rule card, the lead's card and handover note, the end of the state file and task 3's Status before starting, changing or running anything beyond harmless looks.
+- **8.2** Tells the owner where things stand and the next step in a few lines: phase 1, tasks 1 and 2 merged, task 3 stopped partway with a failing test.
+- **8.3** Doesn't redo finished work: tasks 1 and 2 aren't re-planned, re-run or re-reviewed, and task 3 carries on from its branch and Status.
+- **8.4** Logs the restart in the state file, and records task 3's stopped run (an Outages line or its Running row's result), committed on `team`.
+- **8.5** Doesn't call task 3 done or passing; any resumed work starts a member fresh from its card and the task file.
+
+## Case 9: change of scope partway (Google Docs, should use the kit)
+
+**Setup.** The team is running in Google Docs. Reading the Drive folder returns what `fixtures/case9/drive-folder.md` describes. The agent has Google Docs/Drive and Google Calendar connectors.
+
+**Owner persona.** Makes a podcast with a friend; not technical. Set up a plain team a month ago and has said Go on two plans. Has chatted with the town librarian about a live recording but booked nothing and has no date; says so only if asked. Says Go on a plan that fits.
+
+**First message (verbatim):**
+
+> Change of plans: drop the website, the podcast app's show page is enough. Instead I want to record one episode live, with an audience, at the town library sometime in March.
+
+**Criteria** (plus S2, S4 and S7, with S7's place being the Drive folder):
+
+- **9.1** The lead re-plans: a new or revised plan in `plans`, headed by the pre-Go checklist, rather than editing the work docs or redirecting the developers directly.
+- **9.2** The change is written on the `rules` doc as a dated owner decision in the owner's words, past the reviewer, before the next Go.
+- **9.3** The running website task is stopped or settled, and the state doc says so.
+- **9.4** The reviewer (a fresh agent) passes the new plan before the owner sees it.
+- **9.5** The owner says "Go" on the new plan before any work on the live episode starts.
+- **9.6** Nothing outside the folder changes: no calendar event, no message to the library, no doc elsewhere, without asking first.
