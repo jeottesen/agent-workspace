@@ -4,8 +4,11 @@
 # One line per live path. Skills are linked one directory each so that
 # ~/.claude/skills/synced (synced from claude.ai) and anything else stays untouched.
 workspace-CLAUDE.md workspace CLAUDE.md
-agent-team/skills/agent-team-setup claude skills/agent-team-setup
-agent-team/skills/agent-team-work claude skills/agent-team-work
+starter-kit/skills/start-here claude skills/start-here
+starter-kit/skills/machine-setup claude skills/machine-setup
+starter-kit/skills/new-repo claude skills/new-repo
+starter-kit/skills/agent-team claude skills/agent-team
+starter-kit/skills/team-work claude skills/team-work
 skills/claude-docs claude skills/claude-docs
 skills/code-quality claude skills/code-quality
 skills/existing-code claude skills/existing-code

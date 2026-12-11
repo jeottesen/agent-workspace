@@ -3,7 +3,7 @@
 set -euo pipefail
 
 status=0
-for example in agent-team/skills/agent-team-setup/examples/*/; do
+for example in starter-kit/skills/new-repo/examples/*/; do
   work=$(mktemp -d)
   trap 'rm -rf "$work"' EXIT
   # The copy keeps the example's own .venv and caches out of this repo.

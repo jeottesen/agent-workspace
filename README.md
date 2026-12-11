@@ -6,7 +6,7 @@ The project-agnostic Claude Code files for the owner's devbox: the instructions 
 |---|---|---|
 | `workspace-CLAUDE.md` | `/home/claude/workspace/CLAUDE.md` | workspace instructions: repos and worktrees, tools, the heavy-job gate, sharing, owner preferences |
 | `skills/<name>/` | `~/.claude/skills/<name>/` | personal skills: `claude-docs`, `code-quality`, `existing-code`, `planned-clear`, `project-setup`, `supervising`, `testing` |
-| `agent-team/` | its two skills link to `~/.claude/skills/` | the agent team kit: a public-ready, generic kit for setting up a team of agents (plain, or with a theme the owner picks) and working in its projects, with a beginner README. Publish this folder on its own, not this repo's history |
+| `starter-kit/` | its five skills link to `~/.claude/skills/` | the starter kit: a public-ready, generic kit that asks what someone needs, offers the options that fit, easiest first, and sets up only that, from an app to a tested project or an agent team, with a beginner README. Publish this folder on its own, not this repo's history |
 
 Not here: `/etc/claude-code/CLAUDE.md` (the devbox admin's rules, the owner's), `~/.claude/settings.json` (permissions), `~/.claude/skills/synced/` (synced from claude.ai), and session memory.
 

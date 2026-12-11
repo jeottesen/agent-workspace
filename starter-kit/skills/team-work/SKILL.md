@@ -1,23 +1,23 @@
 ---
-name: agent-team-work
-description: Use when working in a project run by an agent team (a team of AI agents with roles, plain or themed, set up with agent-team-setup), as any member or as the person guiding them: planning a phase, briefing or starting a member, doing a task, reviewing, merging, picking a tool for a task, handing over or recovering after a stop.
+name: team-work
+description: Use when working in a project run by an agent team (a team of AI agents with roles, plain or themed, set up with the agent-team skill), as any member or as the person guiding them: planning a phase, briefing or starting a member, doing a task, reviewing, merging, picking a tool for a task, handing over or recovering after a stop.
 ---
 
 <!-- Change this file where it came from (its repository), not in an installed copy. -->
 
 # Working in an agent team project
 
-The team, its rules and its tools were set up with `agent-team-setup`. This skill is the everyday loop. The project's own rule card (`team/rules.md`) comes first: where it and this skill differ, the rule card wins, because the team owns its rules and changes them as it learns.
+The team and its rules were set up with `../agent-team/SKILL.md`, and the project's tools with `../new-repo/SKILL.md`. This skill is the everyday loop. The project's own rule card (`team/rules.md`) comes first: where it and this skill differ, the rule card wins, because the team owns its rules and changes them as it learns.
 
-It works with any coding agent that can read and write files and run commands. "Start a fresh agent" means whatever your agent offers: a subagent or a new session. Don't ask the owner to open chats. If your agent can't start one, do that part yourself as a separate pass, and say so: a review done that way isn't independent, so tell the owner before they rely on it.
+It works with any coding agent that can read and write files and run commands. "Start a fresh agent" is as `../start-here/guiding.md` says: a review done without one isn't independent, so tell the owner before they rely on it.
 
 ## Talking with the owner
 
-The owner may be new to git, tests and running a team, and learns by doing, not reading. Keep it a conversation: when a new idea comes up, ask once whether they'd like it explained or want to keep going. When they have to decide something, you may offer a tip on how a product owner usually answers, from `po-tips.md` next to this file, one tip at a time. Stop offering whatever they decline, until they ask. "Explanations to offer" in `../agent-team-setup/SKILL.md` has short plain explanations of the usual terms.
+The owner may be new to git, tests and running a team, and learns by doing, not reading. Guide them as `../start-here/guiding.md` says: offer to explain a new idea once, offer a product owner tip from `../start-here/po-tips.md` when they have to decide something, and stop offering whatever they decline, until they ask.
 
 ## Where things live
 
-Code lives on `main`, and each change on its own branch. The team's documents live on the `team` branch, checked out as the `team/` folder (the setup skill's "Where the team's documents live" in `../agent-team-setup/SKILL.md`). Commit them from inside `team/`, and tell the owner which branch a change went to when it matters.
+Code lives on `main`, and each change on its own branch. The team's documents live on the `team` branch, checked out as the `team/` folder ("Where the team's documents live" in `../agent-team/SKILL.md`). Commit them from inside `team/`, and tell the owner which branch a change went to when it matters.
 
 ## The loop, for one piece of work
 
@@ -43,12 +43,12 @@ Code lives on `main`, and each change on its own branch. The team's documents li
 
 ## Tools are picked per task too
 
-The tools chosen at setup are a start, written in `team/tools.md`. When a task needs something new (a library, a test tool, a database) or a tool fails on this machine:
+The tools chosen at setup are a start, written in `TOOLS.md` at the top of the project. When a task needs something new (a library, a test tool, a database) or a tool fails on this machine:
 
-1. Check what the project and the machine already have, then the language's standard choice (the setup skill's `pipeline.md` lists common options per job).
+1. Check what the project and the machine already have, then the language's standard choice (`../new-repo/pipeline.md` lists common options per job).
 2. Prefer a well-known tool over writing your own; that's the library rule again.
 3. Ask the owner before installing anything on their machine. Adding a package to the project's own dependencies goes through the pull request like any change.
-4. Record the choice and its reason in `team/tools.md` and in the pull request.
+4. Record the choice and its reason in `TOOLS.md` and in the pull request.
 
 If a tool can't be installed here, the git hooks fail closed and say so. A fallback that skips a check must be asked for and prints DEGRADED, and CI must still pass before merging.
 

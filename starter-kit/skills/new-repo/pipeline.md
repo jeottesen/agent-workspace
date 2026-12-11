@@ -1,6 +1,6 @@
 # The pipeline: jobs, not one fixed set of tools
 
-A pipeline is the few automatic checks that keep a project's code tidy, tested and free of leaked passwords. Which programs do each job depends on the machine and the language, so the team picks them at setup, by looking at what the machine already has, and picks again whenever a task needs something new or a tool won't work on that machine. What stays the same everywhere is the **jobs** and their **names**.
+A pipeline is the few automatic checks that keep a project's code tidy, tested and free of leaked passwords. Which programs do each job depends on the machine and the language, so they're picked at setup, by looking at what the machine already has, and picks again whenever a task needs something new or a tool won't work on that machine. What stays the same everywhere is the **jobs** and their **names**.
 
 ## The jobs
 
@@ -29,7 +29,20 @@ At setup, and again whenever a task needs something new or a tool breaks:
 1. **Look at the machine:** the operating system and shell, which language runtimes and package managers are there, and whether git and a code host account are set up.
 2. **Prefer, in order:** what the project already uses; the language's own standard tool; what is already installed; the fewest new installs. Any installs need the owner's yes.
 3. **Use a well-known tool for each job,** not a home-made script that does the same thing. Glue that only calls tools (a hook, a `doctor`) is fine.
-4. **Write the choice down** in `team/tools.md`: the job, the tool and its version, the machine it was picked on, and one line on why. A choice made during a task goes in that task's pull request too.
+4. **Write the choice down** in `TOOLS.md`, at the top of the project: the job, the tool and its version, the machine it was picked on, and one line on why. A later change goes through a pull request like any other, with the reason in it.
+
+```markdown
+# Tools
+
+| job | tool and version | picked on | why |
+|---|---|---|---|
+| fmt | <tool> | <date, machine> | <one line> |
+| lint | | | |
+| test and coverage (floor <n> %) | | | |
+| secret scan | | | |
+| task runner | | | |
+| CI | | | |
+```
 
 ## Options by language
 
@@ -49,7 +62,7 @@ Common, well-supported choices, not the only ones. Most languages ship their own
 **Where the jobs live (the task runner):** whatever fits the project and machine. A few options:
 
 - **The language's own scripts:** `package.json` scripts (`npm run check`), a `Makefile` (`make check`; needs make, which Windows lacks by default).
-- **A tool manager with tasks**, such as mise (`mise run check`): it also installs the right tool versions on Linux, macOS and Windows, which helps when the team works on more than one machine.
+- **A tool manager with tasks**, such as mise (`mise run check`): it also installs the right tool versions on Linux, macOS and Windows, which helps when the project is worked on from more than one machine.
 - **A `scripts/` folder** with one small script per job, when nothing else is wanted.
 
 **Installing tools:** the system's package manager (winget or scoop on Windows, Homebrew on macOS, the distribution's on Linux), the language's own (pip or uv, npm, cargo, go install), or a tool manager such as mise. Pin versions somewhere in the project (a lockfile or a tools file), so every machine and CI run the same ones.
@@ -69,7 +82,7 @@ Some machines run these jobs by themselves, for example an agent setup whose own
 Sometimes a machine can't install a tool (a blocked download site, no admin rights). A missing task runner isn't this case: pick another runner from the options above (a `scripts/` folder needs nothing installed). For a tool that does a job:
 
 - **Fail closed by default:** the git hooks stop the commit and say what is missing and how to fix it.
-- **An opt-in fallback** may run what it can with tools that are available, but only when asked for (for example an environment variable set for that session), it prints **DEGRADED** for everything it skipped, and a degraded run never counts as green: CI must pass before merging. With no code host there's no CI to fall back on, so the gap stays open: the lead records it under Outages in the state file, tells the owner what isn't being checked, and the owner decides whether to keep working until the tool can be installed.
+- **An opt-in fallback** may run what it can with tools that are available, but only when asked for (for example an environment variable set for that session), it prints **DEGRADED** for everything it skipped, and a degraded run never counts as green: CI must pass before merging. With no code host there's no CI to fall back on, so the gap stays open: say what isn't being checked (an agent team logs it under Outages in its state file), and the owner decides whether to keep working until the tool can be installed.
 
 ## Worked example: Python with mise and uv
 

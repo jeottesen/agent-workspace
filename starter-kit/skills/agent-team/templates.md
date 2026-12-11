@@ -112,35 +112,12 @@ Read in every session. Only numbered rules are hard; reference files are guidanc
 14. **Keep this card current.** When the owner changes direction, update this card by pull request before the next Go.
 ```
 
-## Agent instructions file (`AGENTS.md`, at the top of the project)
+## Team lines for `AGENTS.md` (add under its title; `new-repo` wrote the rest)
 
 ```markdown
-# <Project name>
-
 Run by an agent team: read `team/rules.md` before anything else, then your card in `team/members/` and your task.
 The `team/` folder is the `team` branch, checked out here and ignored by `main`. If it's missing: `git fetch origin team` (with a code host), then `git worktree add team team`. Commit team documents from inside `team/`.
-How the team works day to day: the `agent-team-work` skill (`<path to the kit>/skills/agent-team-work/SKILL.md` if it isn't installed).
-
-- After editing a file: `<fmt command> <file>` and `<lint command> <file>`.
-- Before committing: `<check command>` (the git hooks run it too). Never use `--no-verify`.
-- Tools and why we picked them: `team/tools.md`.
-```
-
-Agents that read a different file name get a one-line pointer to this one (for example a `CLAUDE.md` containing `@AGENTS.md`).
-
-## Tools file (`team/tools.md`)
-
-```markdown
-# Tools
-
-| job | tool and version | picked on | why |
-|---|---|---|---|
-| fmt | <tool> | <date, machine> | <one line> |
-| lint | | | |
-| test and coverage (floor <n> %) | | | |
-| secret scan | | | |
-| task runner | | | |
-| CI | | | |
+How the team works day to day: the `team-work` skill (`<path to the kit>/skills/team-work/SKILL.md` if it isn't installed).
 ```
 
 ## Task issue (on the code host, or `team/tasks/<number>-<short-name>.md` without one)
