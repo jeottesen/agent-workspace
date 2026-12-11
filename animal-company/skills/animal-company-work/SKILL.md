@@ -11,6 +11,10 @@ The team, its rules and its tools were set up with `animal-company-setup`. This 
 
 It works with any coding agent that can read and write files and run commands. "Start a fresh agent" means whatever your agent offers: a subagent, a new session, or a new chat with the card and the task pasted in.
 
+## Talking with the owner
+
+The owner may be new to git, tests and running a team, and learns by doing, not reading. Keep it a conversation: when a new idea comes up, ask once whether they'd like it explained or want to keep going. When they have to decide something, you may offer a tip on how a product owner usually answers, from `po-tips.md` next to this file, one tip at a time. Stop offering whatever they decline, until they ask. "Explanations to offer" in `../animal-company-setup/SKILL.md` has short plain explanations of the usual terms.
+
 ## The loop, for one piece of work
 
 1. **The owner says what they want.** The lead turns it into a plan: small tasks, each with one owner, its own branch and its own files where possible, and what "done" means.

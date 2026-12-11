@@ -13,14 +13,15 @@ This skill is the first of two. It sets up the team and the project. Day-to-day 
 
 It works with any coding agent that can read and write files and run commands. Where it says "start a fresh agent", use whatever your agent offers: a subagent, a new session, or a new chat with the brief pasted in.
 
-Files next to this one: `templates.md` (every team document), `pipeline.md` (the automatic checks as jobs, with tool options for each, and how they fit a machine that already runs checks of its own) and `examples/python-mise-uv/` (one complete worked example).
+Files next to this one: `templates.md` (every team document), `pipeline.md` (the automatic checks as jobs, with tool options for each, and how they fit a machine that already runs checks of its own) and `examples/python-mise-uv/` (one complete worked example). Tips for the owner on being a product owner are in `../animal-company-work/po-tips.md`.
 
 ## How to guide
 
-The owner may never have used git or written a test. Run the setup as a conversation:
+The owner may never have used git or written a test, and doesn't need to learn either to run a team. Run the setup as a conversation, not a lesson:
 
 - **One question at a time.** Ask, wait for the answer, then go on. Offer a default with every question ("most people pick 3 to start; shall I use that?"), so "yes" is always a fine answer.
-- **Explain each step in two or three plain sentences before you do it:** what it is, and why the team needs it. Use the explanations below; skip one the owner says they already know.
+- **Offer, don't lecture.** Before a step, say in one plain sentence what you're about to do and why. When a new idea comes up (a commit, a test, a pull request), ask once: "Want me to explain that, or keep going?" Explain only on a yes, in two or three sentences, using "Explanations to offer" below. If they say keep going, stop offering that one.
+- **Offer PO tips at decisions.** When the owner has to decide something, you may ask "Want a tip on how a product owner usually answers this?" and give the one tip that fits from `../animal-company-work/po-tips.md`. Don't send them the file. If they decline tips, stop offering until they ask.
 - **Do the work yourself** (commands, files, commits) and show what changed. Ask the owner to act only where they must: installing programs on their computer, signing in to a website, creating an account, choosing a name.
 - **Assume no tools.** Look at what the machine has before suggesting anything, and install only what is missing, after the owner says yes.
 - **Say where you are** at each step ("step 5 of 9: tests"), so a long setup never feels endless. The owner can stop at any step and pick it up later: write progress in `team/setup-progress.md` as you go.
@@ -33,7 +34,7 @@ Ask, one at a time. After the first answer, set up the project folder (default: 
 
 1. **The project**, in a sentence or two, and what a good result looks like.
 2. **What the owner decides** and what they want to hear about. Default: the owner decides what to build, says "Go" on each plan, and decides what is finished; the team decides how.
-3. **Who merges what.** Explain: a merge is the moment a change joins the main version of the project. Default: the team's lead merges code once the reviewer approves, and the owner merges nothing unless they ask to. Some owners want to press the button themselves; either is fine.
+3. **Who merges what**, that is, who lets a change join the main version of the project. Default: the team's lead merges code once the reviewer approves, and the owner merges nothing unless they ask to. Some owners want to press the button themselves; either is fine.
 4. **The budget**, if agent usage costs them money or has a weekly limit: a comfortable amount and a hard stop.
 5. **The tone.** Default: light and punny, never at anyone's expense.
 
@@ -41,7 +42,7 @@ Everything else the team decides for itself and writes down why.
 
 ### 2. Look at the machine
 
-Explain: "Before picking any tools, I'll look at what your computer already has, so we install as little as possible. Nothing gets installed without your yes."
+Say: "Before picking any tools, I'll look at what your computer already has, so we install as little as possible. Nothing gets installed without your yes."
 
 Find out, by running harmless commands yourself (version checks, `where` or `command -v`), not by asking:
 
@@ -55,7 +56,7 @@ Tell the owner in a few lines what you found. Then ask what the project will be 
 
 ### 3. Pick the tools for each job
 
-Explain: "Every project here gets the same few automatic checks, called jobs: format, lint, test, a secret scan, and a check that runs them all. Which programs do each job depends on your computer and the language, so we pick them now and can change them any time."
+Say: "Every project gets a few automatic checks that catch mistakes. I'll pick programs for them that suit your computer." Offer to explain the checks.
 
 Use `pipeline.md` (next to this file): the jobs, how to pick a tool for each, the common options per language, and what to do on a machine that already runs checks of its own. For each job, propose one tool with one plain sentence on why, and list what it would install. Ask for one yes to the whole list, install, and write the choices in `team/tools.md`. If something can't be installed, say so plainly and pick another option; `pipeline.md` says how a fallback must behave.
 
@@ -63,34 +64,21 @@ For a Python project where mise installs, `examples/python-mise-uv/` already doe
 
 ### 4. Turn the project folder into a git repository
 
-Explain git in plain words before the first command:
-
-- A **repository** is a project folder whose history git keeps, so nothing is ever lost.
-- A **commit** is a saved snapshot with a short message saying what changed and why. Small commits are easy to understand and easy to undo.
-- A **branch** is a separate line of work. The `main` branch is the version that works; each change is made on its own branch, then merged in.
-- A **pull request** (PR) asks to merge a branch. It shows the changes, runs the checks, and is where the reviewer says yes or no.
-
-Then, in the project folder, `git init -b main` (and set git's name and email if they are missing), add the jobs, a `doctor` and the git hook (`.githooks/pre-commit`, turned on with `git config core.hooksPath .githooks`), and run `doctor --fix`. Explain that `doctor` checks the setup and `--fix` sets up what is missing: it's the one command to run whenever something seems broken.
+Say: "Next I'll turn this folder into a git repository, so every version of every file is kept and nothing is ever lost." Offer to explain git, then, in the project folder, `git init -b main` (and set git's name and email if they are missing), add the jobs, a `doctor` and the git hook (`.githooks/pre-commit`, turned on with `git config core.hooksPath .githooks`), and run `doctor --fix`. Tell them in one line that `doctor --fix` is the command to run whenever something seems broken.
 
 ### 5. Tests, and the checks at work
 
-Explain tests: "A test is a small program that runs a piece of your code and checks the answer, like `assert greet("Sam") == "Hello, Sam!"`. When every change runs every test, a change that breaks something old gets caught in seconds instead of weeks later. **Coverage** is the share of your code the tests run; the project fails below a floor (80 % is a good start), so new code comes with tests."
-
-Explain the checks at three moments:
-
-- **After each edit**, the agent formats and lints the file it changed (`fmt <file>`, `lint <file>`). Formatting makes the code look the same everywhere; linting catches likely mistakes.
-- **Before each commit**, git runs `check` (format, lint, tests) and `audit` (a scan for passwords and keys). A failing check stops the commit.
-- **On each pull request**, the code host runs the same checks on a clean machine. That's the gate nobody can skip.
+Say: "Now a tiny piece of code with tests, so you can see the checks catch a mistake." Offer to explain tests and the checks. Set the checks to run at three moments: after each edit the agent runs `fmt <file>` and `lint <file>`; before each commit git runs `check` and `audit`, and a failure stops the commit; on each pull request the code host runs the same checks.
 
 Write one small piece of example code with its tests, run `check` with the owner watching, and show the green result. Then break a test on purpose, show it fail, and put it back: seeing a red check once makes the rest make sense.
 
 ### 6. Put it online (if the owner wants a code host)
 
-Explain: "A code host such as GitHub keeps a copy of the project online, shows pull requests, and runs the checks on its own machines (CI)." Help the owner create an account if they want one (they sign up themselves), create an empty repository (private is a fine default), connect it, push, and add the CI workflow for the chosen jobs. Show the check running there. Optional, and the owner's call: make the check required, so nothing can merge while it is red. Without a code host the git hook is the gate, and the team works on local branches.
+Ask whether they'd like the project online on a code host such as GitHub, and offer to explain what that gives them. If yes, help the owner create an account if they want one (they sign up themselves), create an empty repository (private is a fine default), connect it, push, and add the CI workflow for the chosen jobs. Show the check running there. Optional, and the owner's call: make the check required, so nothing can merge while it is red. Without a code host the git hook is the gate, and the team works on local branches.
 
 ### 7. Pick the team
 
-Explain the roles below, recommend a small start, and let the owner pick. A role is a job description, not a fence; members use judgment at the edges and say so when they step outside.
+Recommend a small start from the roles below, show them the table if they'd like to see the options, and let the owner pick. A role is a job description, not a fence; members use judgment at the edges and say so when they step outside.
 
 | role | does | writes code? |
 |---|---|---|
@@ -110,7 +98,7 @@ Only developers and prototype builders write code that is kept. Anyone may write
 
 ### 8. Name the members: emoji first, each on its own
 
-Explain why: "Agents copy each other. An agent that can see the other members' names picks a name like theirs, and the whole team ends up with the same joke. So each member picks its own animal emoji first, alone, and only then its name."
+Say why, in a sentence or two: "Agents copy each other's names, so each member picks its own animal emoji first, alone, and only then its name."
 
 For each member, one at a time:
 
@@ -124,11 +112,29 @@ Show the owner each new member as it arrives. Later hires pick the same way.
 
 ### 9. Write the team documents and the first plan
 
-In the project's `team/` folder, from `templates.md`: the team page with its role table (`team/README.md`), one card per member (`team/members/`), the rule card (`team/rules.md`, started in step 1), the tools file (`team/tools.md`, from step 3) and, if there is no code host, a `team/tasks/` folder for task issues. Add an `AGENTS.md` at the top of the project pointing at `team/rules.md` (`templates.md` has it), and, for agents that read a different file, a one-line pointer to it (for example a `CLAUDE.md` containing `@AGENTS.md`).
+In the project's `team/` folder, from `templates.md`: the team page with its role table (`team/README.md`), one card per member (`team/members/`), the rule card (`team/rules.md`, started in step 1), the tools file (`team/tools.md`, from step 3) and, if there is no code host, a `team/tasks/` folder for task issues. Add an `AGENTS.md` at the top of the project pointing at `team/rules.md` and at the `animal-company-work` skill, with the kit's path if the skills aren't installed (`templates.md` has it), and, for agents that read a different file, a one-line pointer to it (for example a `CLAUDE.md` containing `@AGENTS.md`).
 
 Commit them on a branch, open the first pull request (or, with no code host, ask the reviewer to review the branch), and let the reviewer review it: the team's first PR is its own setup, which shows the owner the whole loop once.
 
-Finally the lead writes the first small plan, the reviewer passes it, and the owner says "Go". From here, use `animal-company-work`. Point the owner at `po-guide.md` in the kit's top folder: a one-page guide to their side of the work.
+Finally the lead writes the first small plan, the reviewer passes it, and the owner says "Go". Before they answer, offer a PO tip on reading a plan. From here, use `animal-company-work`. Tell the owner in one line that they can ask the team anything, any time, including "how should I answer this as the PO?".
+
+## Explanations to offer
+
+Use these only when the owner says yes to an explanation, in your own words, two or three sentences at most. Then ask if they'd like more or want to keep going.
+
+- **Repository:** a project folder whose history git keeps, so nothing is ever lost.
+- **Commit:** a saved snapshot with a short note on what changed and why. Small commits are easy to understand and to undo.
+- **Branch:** a separate line of work. `main` is the version that works; each change is made on its own branch, then merged in.
+- **Pull request (PR):** a request to merge a branch. It shows the changes, runs the checks, and is where the reviewer says yes or no.
+- **Merge:** the moment a change joins the main version.
+- **Push and pull:** sending your commits to the code host, and fetching other people's.
+- **Test:** a small program that runs a piece of your code and checks the answer, like `assert greet("Sam") == "Hello, Sam!"`. A change that breaks something old gets caught in seconds instead of weeks later.
+- **Coverage:** the share of the code the tests run. The project fails below a floor (80 % is a good start), so new code comes with tests.
+- **Format and lint:** formatting makes the code look the same everywhere; linting spots likely mistakes without running the code.
+- **Secret scan:** stops passwords and keys from being saved into the project.
+- **The git hook:** git runs the checks before each commit, and a failing check stops the commit.
+- **Code host and CI:** a code host such as GitHub keeps the project online, shows pull requests, and runs the checks on its own machines on every pull request (continuous integration). That's the gate nobody can skip.
+- **doctor:** checks the setup; `doctor --fix` sets up whatever is missing. The one command to run when something seems broken.
 
 ## The team's rules (put these in the rule card)
 
