@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Symlink the live Claude files to this checkout (see links.manifest)"
+#MISE description="Symlink the live agent files (instructions, skills) to this checkout (see links.manifest)"
 #USAGE flag "--dry-run" help="Print the plan, change nothing"
 #USAGE flag "--check" help="Exit non-zero unless every live path is the right symlink"
 set -euo pipefail

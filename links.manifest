@@ -1,17 +1,39 @@
-# What links where: <path in this repo> <live root> <path under that root>
-# Live roots: workspace = $CLAUDE_WORKSPACE_DIR (default /home/claude/workspace),
-#             claude    = $CLAUDE_HOME (default ~/.claude).
-# One line per live path. Skills are linked one directory each so that
-# ~/.claude/skills/synced (synced from claude.ai) and anything else stays untouched.
-workspace-CLAUDE.md workspace CLAUDE.md
+# What links where: <path in this repo> <live root> <path under that root> [<root that must exist>]
+# Live roots: workspace = $AGENT_WORKSPACE_DIR (default ~/workspace),
+#             agents    = $AGENTS_HOME (default ~/.agents; OpenCode and Codex read skills there),
+#             claude    = $CLAUDE_HOME (default ~/.claude; Claude Code reads only its own folder),
+#             codex     = $CODEX_HOME (default ~/.codex).
+# A line under a tool's own root (claude, codex), or naming one in its fourth
+# field, is skipped where that tool isn't installed (its folder doesn't exist).
+# One line per live path. Skills are linked one directory each so that anything
+# else in a skills folder (skills synced from elsewhere, your own) stays untouched.
+#
+# The workspace instructions: OpenCode reads AGENTS.md in every folder up from where
+# it works; Claude Code reads CLAUDE.md there first and ignores AGENTS.md next to it,
+# so it gets the same file under its name; Codex reads only the repo's own folders,
+# so it gets the file as its global instructions.
+workspace-AGENTS.md workspace AGENTS.md
+workspace-AGENTS.md workspace CLAUDE.md claude
+workspace-AGENTS.md codex AGENTS.md
+starter-kit/skills/machine-setup agents skills/machine-setup
 starter-kit/skills/machine-setup claude skills/machine-setup
+starter-kit/skills/new-repo agents skills/new-repo
 starter-kit/skills/new-repo claude skills/new-repo
+starter-kit/skills/agent-team agents skills/agent-team
 starter-kit/skills/agent-team claude skills/agent-team
+starter-kit/skills/team-work agents skills/team-work
 starter-kit/skills/team-work claude skills/team-work
+# claude-docs is for the Claude apps' Docs connector only, so it goes to Claude Code alone.
 skills/claude-docs claude skills/claude-docs
+skills/code-quality agents skills/code-quality
 skills/code-quality claude skills/code-quality
+skills/existing-code agents skills/existing-code
 skills/existing-code claude skills/existing-code
+skills/planned-clear agents skills/planned-clear
 skills/planned-clear claude skills/planned-clear
+skills/project-setup agents skills/project-setup
 skills/project-setup claude skills/project-setup
+skills/supervising agents skills/supervising
 skills/supervising claude skills/supervising
+skills/testing agents skills/testing
 skills/testing claude skills/testing

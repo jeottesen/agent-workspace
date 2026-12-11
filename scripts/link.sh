@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 #
-# Make each live Claude file a symlink into this repo (see links.manifest).
+# Make each live agent file a symlink into this repo (see links.manifest).
 #
 # Bash, not Python: the job is ln/mv/diff on a handful of paths, the repo has no
 # other code, and bash needs no environment (no venv, no lockfile) on a fresh
-# devbox. shellcheck + shfmt + bats keep it honest.
+# machine. shellcheck + shfmt + bats keep it honest.
 #
 # Usage: link.sh [--dry-run | --check]
 #   (none)     plan every path first; if none drifted, apply the plan
@@ -12,21 +12,26 @@
 #   --check    exit 1 unless every live path is already the right symlink
 #
 # Environment (all optional; tests point these at temp dirs):
-#   CLAUDE_WORKSPACE_REPO  checkout to link to (default: parent of this script's dir)
-#   CLAUDE_WORKSPACE_DIR   live workspace dir (default /home/claude/workspace)
-#   CLAUDE_HOME            live Claude config dir (default ~/.claude)
+#   AGENT_WORKSPACE_REPO  checkout to link to (default: parent of this script's dir)
+#   AGENT_WORKSPACE_DIR   live workspace dir (default ~/workspace)
+#   AGENTS_HOME           shared agent config dir, read by OpenCode and Codex (default ~/.agents)
+#   CLAUDE_HOME           Claude Code's config dir (default ~/.claude)
+#   CODEX_HOME            Codex's config dir (default ~/.codex)
+#   AGENT_WORKSPACE_BACKUPS  where replaced copies go (default ~/.local/state/agent-workspace/backups)
 set -euo pipefail
 
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-REPO=${CLAUDE_WORKSPACE_REPO:-$(dirname "$SCRIPT_DIR")}
-WORKSPACE_DIR=${CLAUDE_WORKSPACE_DIR:-/home/claude/workspace}
+REPO=${AGENT_WORKSPACE_REPO:-$(dirname "$SCRIPT_DIR")}
+WORKSPACE_DIR=${AGENT_WORKSPACE_DIR:-$HOME/workspace}
+AGENTS_HOME=${AGENTS_HOME:-$HOME/.agents}
 CLAUDE_HOME=${CLAUDE_HOME:-$HOME/.claude}
+CODEX_HOME=${CODEX_HOME:-$HOME/.codex}
 MANIFEST=$REPO/links.manifest
-BACKUP_ROOT=$CLAUDE_HOME/backups/claude-workspace
+BACKUP_ROOT=${AGENT_WORKSPACE_BACKUPS:-${XDG_STATE_HOME:-$HOME/.local/state}/agent-workspace/backups}
 
 # The plan: parallel arrays, one entry per manifest line.
-# ACTIONS: ok | link | backup | wronglink | drift
-ACTIONS=() SOURCES=() LIVES=()
+# ACTIONS: ok | link | backup | wronglink | drift | skip
+ACTIONS=() SOURCES=() LIVES=() SKIP_REASONS=()
 
 die() {
   echo "link.sh: $*" >&2
@@ -37,7 +42,9 @@ die() {
 root_dir() {
   case $1 in
     workspace) echo "$WORKSPACE_DIR" ;;
+    agents) echo "$AGENTS_HOME" ;;
     claude) echo "$CLAUDE_HOME" ;;
+    codex) echo "$CODEX_HOME" ;;
     *) die "unknown live root '$1' in $MANIFEST" ;;
   esac
 }
@@ -63,16 +70,27 @@ classify() {
 
 load_plan() {
   [[ -f $MANIFEST ]] || die "manifest not found: $MANIFEST"
-  local source root rel
-  while read -r source root rel; do
+  local source root rel only_if extra
+  while read -r source root rel only_if extra; do
     [[ -z $source || $source == \#* ]] && continue
-    [[ -n $root && -n $rel ]] || die "bad manifest line: $source"
+    [[ -n $root && -n $rel && -z $extra ]] || die "bad manifest line: $source"
     [[ -e $REPO/$source ]] || die "repo path missing: $REPO/$source"
     local live
     live=$(root_dir "$root")/$rel
     SOURCES+=("$REPO/$source")
     LIVES+=("$live")
-    ACTIONS+=("$(classify "$REPO/$source" "$live")")
+    # A tool's own root (claude, codex) is linked only where that tool is
+    # installed: the line's root must already exist, as must the root named in
+    # its optional fourth field. The shared roots (workspace, agents) are created.
+    local needed=${only_if:-}
+    [[ -z $needed && ($root == claude || $root == codex) ]] && needed=$root
+    if [[ -n $needed && ! -d $(root_dir "$needed") ]]; then
+      ACTIONS+=(skip)
+      SKIP_REASONS+=("$(root_dir "$needed") does not exist")
+    else
+      ACTIONS+=("$(classify "$REPO/$source" "$live")")
+      SKIP_REASONS+=("")
+    fi
   done <"$MANIFEST"
 }
 
@@ -84,6 +102,7 @@ describe() {
     backup) echo "backup     ${LIVES[i]} (identical copy; moved to $BACKUP_ROOT), then link" ;;
     wronglink) echo "WRONG LINK ${LIVES[i]} -> $(readlink -- "${LIVES[i]}") (expected ${SOURCES[i]})" ;;
     drift) echo "DRIFT      ${LIVES[i]} differs from ${SOURCES[i]}" ;;
+    skip) echo "skip       ${LIVES[i]} (${SKIP_REASONS[i]})" ;;
     *) die "unknown action ${ACTIONS[i]}" ;;
   esac
 }
@@ -112,11 +131,11 @@ has_action() {
   return 1
 }
 
-# True when every live path is already the right symlink.
+# True when every live path that applies here is already the right symlink.
 all_ok() {
   local action
   for action in "${ACTIONS[@]}"; do
-    [[ $action == ok ]] || return 1
+    [[ $action == ok || $action == skip ]] || return 1
   done
 }
 
@@ -134,7 +153,7 @@ apply() {
   stamp=$(date -u +%Y%m%dT%H%M%SZ)
   for i in "${!ACTIONS[@]}"; do
     case ${ACTIONS[i]} in
-      ok) continue ;;
+      ok | skip) continue ;;
       backup) backup "${LIVES[i]}" "$stamp" ;;
       link) ;;
       *) die "cannot apply action ${ACTIONS[i]}" ;; # wronglink/drift never reach apply

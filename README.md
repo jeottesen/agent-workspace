@@ -1,15 +1,42 @@
-# Claude workspace files
+# agent-workspace
 
-The project-agnostic Claude Code files for the owner's devbox: the instructions and skills every session loads, whatever repository it works in. Nothing here is specific to one project.
+Skills and workspace instructions for AI coding agents, and a starter kit for running a small team of agents on a longer project. Everything is plain Markdown in the open [Agent Skills](https://agentskills.io/specification) format (a folder with a `SKILL.md`), so it works with any agent that reads skills, such as OpenCode, Codex and Claude Code.
 
-| file | live path | what |
-|---|---|---|
-| `workspace-CLAUDE.md` | `/home/claude/workspace/CLAUDE.md` | workspace instructions: repos and worktrees, tools, the heavy-job gate, sharing, owner preferences |
-| `skills/<name>/` | `~/.claude/skills/<name>/` | personal skills: `claude-docs`, `code-quality`, `existing-code`, `planned-clear`, `project-setup`, `supervising`, `testing` |
-| `starter-kit/` | its four skills link to `~/.claude/skills/` | the starter kit: a public-ready kit for an agent team on a longer project with several parts, the reader as product owner; code (machine setup, a repo with tests and checks) or Google Docs; the team's setup and its day-to-day loop. Publish this folder on its own, not this repo's history |
+These are the files my own agents load every session, whatever repository they work in. Take what helps.
 
-Not here: `/etc/claude-code/CLAUDE.md` (the devbox admin's rules, the owner's), `~/.claude/settings.json` (permissions), `~/.claude/skills/synced/` (synced from claude.ai), and session memory.
+## What's here
 
-**Who changes what:** the CTO and HR own these files, as they own the team documents (owner, 2026-12-11). How they run it (the team's process): every change goes through a PR, one of them writes it, the other reviews it, the team's reviewer also reviews any change to how code is written, and the CTO merges. The owner merges nothing he hasn't asked to. The repo was started on 2026-12-07 with the files as they were live that day; the live files are still the originals, not linked to this repo yet.
+| path | what |
+|---|---|
+| `starter-kit/` | **Start here if you're new.** Skills that get a computer ready, set up a code project with tests and checks, and set up and run a small agent team with you as product owner. Its own [README](starter-kit/README.md) walks you through it. |
+| `skills/` | Coding standards as skills: `code-quality` (including "look for a library before writing an algorithm"), `existing-code`, `testing`, `project-setup`, `supervising` (running agents cheaply), `planned-clear` (clearing a long session on purpose), and `claude-docs` (Claude apps only). |
+| `workspace-AGENTS.md` | The instructions my agents load on my own dev VM: worktrees, installing tools, a run gate for heavy jobs on a shared CPU and GPU, sharing results, my preferences. An example to adapt, not to use as is: it assumes podman, mise and that machine. |
+| `scripts/link.sh`, `links.manifest` | Symlink each live file to a checkout of this repo, so an edit goes through a pull request instead of drifting on one machine. |
 
-**Setup:** `mise run doctor --fix` installs the tools and git hooks; `mise run link` symlinks the live paths to this checkout (`--dry-run` shows the plan first; the mapping is `links.manifest`).
+## Using the skills
+
+Copy a skill's folder (for example `skills/testing/`) into a folder your agent reads skills from, or link this checkout as below. Where each agent looks, from its docs in December 2026:
+
+| agent | your skills (all projects) | one project's skills | instructions file |
+|---|---|---|---|
+| OpenCode | `~/.config/opencode/skills`, `~/.agents/skills`, `~/.claude/skills` | `.opencode/skills`, `.agents/skills`, `.claude/skills` | `AGENTS.md` (falls back to `CLAUDE.md`) |
+| Codex | `~/.agents/skills` | `.agents/skills` | `~/.codex/AGENTS.md`, then `AGENTS.md` in the repo's own folders |
+| Claude Code | `~/.claude/skills` | `.claude/skills` | `CLAUDE.md`; reads `AGENTS.md` only where there is no `CLAUDE.md` |
+
+`~/.agents/skills` covers OpenCode and Codex. Claude Code still needs its own skills folder and file name, and Codex reads no instructions above the repo, so the link script adds those where each tool is installed.
+
+## Linking a checkout
+
+```sh
+scripts/link.sh --dry-run   # show the plan, change nothing
+scripts/link.sh             # link
+scripts/link.sh --check     # exit 1 unless every link is in place
+```
+
+With [mise](https://mise.jdx.dev), `mise run link` does the same. The script links the workspace instructions to `~/workspace/AGENTS.md` and each skill to `~/.agents/skills/<name>`; where `~/.claude` exists it also links `~/workspace/CLAUDE.md` and `~/.claude/skills/<name>`, and where `~/.codex` exists, `~/.codex/AGENTS.md`. Set `AGENT_WORKSPACE_DIR`, `AGENTS_HOME`, `CLAUDE_HOME` or `CODEX_HOME` to use other folders. It never overwrites: a live file that differs from the repo stops the whole run and shows the difference, and an identical copy is moved to `~/.local/state/agent-workspace/backups/` before it is replaced by a link.
+
+## Working on this repo
+
+`mise run doctor --fix` installs the tools (bats, shellcheck, shfmt, markdownlint, gitleaks) and sets the git hooks. `mise run check` formats, lints and runs the tests; the pre-commit hook also runs the secret scan (`mise run audit`).
+
+Changes go through pull requests. My agent team maintains these files: its CTO and HR agents write and review each change, its reviewer checks anything about how code is written, and I decide what merges.

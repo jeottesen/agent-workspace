@@ -1,4 +1,4 @@
-<!-- Managed in jeottesen/claude-workspace: change it by PR, not here. -->
+<!-- Change this file where it came from (its repository), not in an installed copy. -->
 
 # Test pyramid: levels, data and dependencies
 

@@ -3,7 +3,7 @@ name: existing-code
 description: Use when working in code you did not write or that predates the standards (legacy modules, other people's or agents' code), especially when it is messy, untested or inconsistent.
 ---
 
-<!-- Managed in jeottesen/claude-workspace: change it by PR, not here. -->
+<!-- Change this file where it came from (its repository), not in an installed copy. -->
 
 # Working in existing code
 

@@ -3,7 +3,7 @@ name: project-setup
 description: Use when starting a new project, adding missing tooling to an existing one (formatter, linter, type checker, tests, coverage, docs, audit, hooks, mise tasks), or setting up containers or CI for a repo.
 ---
 
-<!-- Managed in jeottesen/claude-workspace: change it by PR, not here. -->
+<!-- Change this file where it came from (its repository), not in an installed copy. -->
 
 # Project setup
 
@@ -14,13 +14,13 @@ Separate the generic starter kit (below) from the repo's own problem space. Copy
 - Pin runtimes and tools in `mise.toml`; dependencies in the ecosystem's manifest with a lockfile.
 - Formatter; linter enforcing type safety, naming and complexity (cyclomatic/cognitive, function length, nesting); type checker at its strictest practical setting (e.g. pyright strict, C# nullable + warnings as errors); test runner with coverage; doc generator to gitignored `docs/api/`; dependency audit and secret scanning.
 - mise tasks (the hooks' contract): `fmt [paths]`, `lint [paths]` (operate on the given files, all if none; exit 0 on files they don't handle), `check` (fmt, lint, types, tests; fast, offline), `test`, `docs`, `audit` (network; pre-commit, not check).
-- One setup command: `mise run doctor --fix` checks and repairs tools, environments, hooks, images. README and CLAUDE.md say only that; no step lists. Task help lives in the task files (`#USAGE`, `mise run <task> --help`).
+- One setup command: `mise run doctor --fix` checks and repairs tools, environments, hooks, images. README and AGENTS.md say only that; no step lists. Task help lives in the task files (`#USAGE`, `mise run <task> --help`).
 - Local CI: `.githooks/pre-commit` runs check + audit (`mise run hooks` once per clone). Real CI, if any, runs the same tasks, inside the toolchain image rather than nesting podman.
 
 ## Existing projects with gaps
 
 - Suggest the missing pieces with their payoff; don't retrofit unasked.
-- Warning-first: new rules go in a separate config (e.g. `ruff.debt.toml`, `pyrightconfig.strict.json`); a `debt` task prints their counts (so CLAUDE.md carries no numbers that rot); promote a rule when its count reaches 0. Never raise a threshold to make a count go down.
+- Warning-first: new rules go in a separate config (e.g. `ruff.debt.toml`, `pyrightconfig.strict.json`); a `debt` task prints their counts (so AGENTS.md carries no numbers that rot); promote a rule when its count reaches 0. Never raise a threshold to make a count go down.
 
 ## Environments
 

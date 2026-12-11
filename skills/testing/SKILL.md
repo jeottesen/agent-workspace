@@ -3,7 +3,7 @@ name: testing
 description: Use when adding or changing behaviour, fixing a bug, writing or reviewing tests, or deciding what tests a change needs, at which pyramid level, and with what test data and dependencies.
 ---
 
-<!-- Managed in jeottesen/claude-workspace: change it by PR, not here. -->
+<!-- Change this file where it came from (its repository), not in an installed copy. -->
 
 # Testing
 
