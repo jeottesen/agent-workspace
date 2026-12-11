@@ -37,5 +37,6 @@ You plan, brief, review and decide; agents do the work. The owner wants the chat
 
 - Read diffs and the agent's report, not whole files; spot-check numbers against their source.
 - Verify claims with git (`git status`, `git diff --stat`, `git ls-tree -r HEAD | wc -l`) before relaying them; reports have been wrong (a "deleted" folder that was intact).
+- **Library-first check** on every code review (`code-quality`): a non-trivial algorithm (the list in `code-quality`) without a "Libraries considered" record goes back, and a prototype's result without one isn't accepted as evidence. In a brief that asks for such code, name the libraries to try first where you know them.
 - Fix small things with one asserting edit; send larger fixes back to the same agent (`SendMessage`) with specific instructions.
 - Commits go through the repo's `committing` skill where a repo has one. The owner's general preferences (tone, credit, asking first) are in the workspace CLAUDE.md.
