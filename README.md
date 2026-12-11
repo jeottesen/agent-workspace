@@ -9,6 +9,6 @@ The project-agnostic Claude Code files for the owner's devbox: the instructions 
 
 Not here: `/etc/claude-code/CLAUDE.md` (the devbox admin's rules, the owner's), `~/.claude/settings.json` (permissions), `~/.claude/skills/synced/` (synced from claude.ai), and session memory.
 
-**Who changes what:** the CTO and HR own these files, as they own the team documents (owner, 2026-12-11). Every change goes through a PR: one of them writes it, the other reviews it, the owl (the team's reviewer) also reviews any change to how code is written, and the CTO merges. The owner merges nothing he hasn't asked to. The repo was started on 2026-12-07 with the files as they were live that day; the live files are still the originals, not linked to this repo yet.
+**Who changes what:** the CTO and HR own these files, as they own the team documents (owner, 2026-12-11). How they run it (the team's process): every change goes through a PR, one of them writes it, the other reviews it, the team's reviewer also reviews any change to how code is written, and the CTO merges. The owner merges nothing he hasn't asked to. The repo was started on 2026-12-07 with the files as they were live that day; the live files are still the originals, not linked to this repo yet.
 
 **Setup:** `mise run doctor --fix` installs the tools and git hooks; `mise run link` symlinks the live paths to this checkout (`--dry-run` shows the plan first; the mapping is `links.manifest`).

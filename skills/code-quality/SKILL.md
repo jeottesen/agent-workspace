@@ -38,6 +38,8 @@ Plumbing (parsing, dates, retries, HTTP, CLI args, validation, config, serializa
 - **Search before you code.** The language's package index and the field's standard tools, starting with what the project already depends on. Five minutes of search beats a week of debugging your own solver.
 - **Record it in the PR** under "Libraries considered": each library you looked at and why it doesn't fit (missing feature, licence, too slow on a stated case, can't express the constraint). "Avoids a dependency" is not a reason on its own: adding a well-known library is cheap; maintaining your own numerical code isn't. Put the one-line reason in a comment at the code too.
 - **No record, no merge.** A reviewer who finds a home-made algorithm without that record sends it back, however good the code is.
-- **Prototypes too.** Throwaway code copies into the real thing more often than anyone plans, and a prototype that answers a question with a home-made method answers a different question.
+- **Prototypes too.** A prototype that won't be merged records it in its draft PR or, with no PR, in its task notes, and its result isn't accepted as evidence until the record is there. Throwaway code copies into the real thing more often than anyone plans, and a prototype that answers a question with a home-made method answers a different question.
+
+This list is the one place the trigger lives; other files say "a non-trivial algorithm (`code-quality`)" and point here.
 
 Why: one project wrote its own lattice-Boltzmann airflow solver and optimiser before switching to OpenLB and Optuna. The home-made solver wasn't very good, and nobody had asked whether a library did the job.
