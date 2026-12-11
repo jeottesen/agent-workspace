@@ -3,11 +3,11 @@ name: animal-company-setup
 description: Use when someone wants to start an "animal company" (a team of AI agents where each member is an animal with a role and a voice) or a new project for one, when adding a member to such a team, or when its roles, rules or review chain need sorting out. Walks the person through it as a guided conversation, one question at a time, and sets up a git repository with tests and a small pipeline.
 ---
 
-<!-- Managed in its source repository: change it there by PR, not in the live copy. -->
+<!-- Change this file where it came from (its repository), not in an installed copy. -->
 
 # Setting up an animal company: the guided setup
 
-An animal company is a team of AI agents that works for one person, the **owner** (also called the product owner, or PO). Each member has a role, an animal, a name and a voice. The animals are for fun and for memory: "ask the owl" is easier to remember than "ask the reviewer agent", and a member revived in a new session sounds like itself. Underneath it is an ordinary small software team: clear roles, written rules, a reviewer who sees everything, tested code, and an owner who decides what to build and leaves how to the team.
+An animal company is a team of AI agents that works for one person, the **owner** (also called the product owner, or PO). Each member has a role, an animal, a name and a voice. The animals are for fun and for memory: a member's own name is easier to remember than "the reviewer agent", and a member revived in a new session sounds like itself. Underneath it is an ordinary small software team: clear roles, written rules, a reviewer who sees everything, tested code, and an owner who decides what to build and leaves how to the team.
 
 This skill is the first of two. It sets up the team and the project. Day-to-day work afterwards is the `animal-company-work` skill.
 
@@ -29,7 +29,7 @@ The owner may never have used git or written a test. Run the setup as a conversa
 
 ### 1. What are we building? (the owner's decisions)
 
-Ask, one at a time. After the first answer, make the project folder (ask where; default: a folder named after the project in their home folder) and write the answers in its `team/rules.md` (from the rule card in `templates.md`) as **owner decisions**, in the owner's own words:
+Ask, one at a time. After the first answer, set up the project folder (default: the folder you were started in, if it's empty; otherwise ask where) and write the answers in its `team/rules.md` (from the rule card in `templates.md`) as **owner decisions**, in the owner's own words:
 
 1. **The project**, in a sentence or two, and what a good result looks like.
 2. **What the owner decides** and what they want to hear about. Default: the owner decides what to build, says "Go" on each plan, and decides what is finished; the team decides how.
@@ -61,7 +61,7 @@ Use `pipeline.md` (next to this file): the jobs, how to pick a tool for each, th
 
 For a Python project where mise installs, `examples/python-mise-uv/` already does all of this: offer it as the default, and copy it as the starting point.
 
-### 4. Make the project folder and its git repository
+### 4. Turn the project folder into a git repository
 
 Explain git in plain words before the first command:
 
@@ -70,7 +70,7 @@ Explain git in plain words before the first command:
 - A **branch** is a separate line of work. The `main` branch is the version that works; each change is made on its own branch, then merged in.
 - A **pull request** (PR) asks to merge a branch. It shows the changes, runs the checks, and is where the reviewer says yes or no.
 
-Then, in the project folder, `git init` (and set git's name and email if they are missing), add the jobs, a `doctor` and the git hook (`.githooks/pre-commit`, turned on with `git config core.hooksPath .githooks`), and run `doctor --fix`. Explain that `doctor` checks the setup and `--fix` sets up what is missing: it's the one command to run whenever something seems broken.
+Then, in the project folder, `git init -b main` (and set git's name and email if they are missing), add the jobs, a `doctor` and the git hook (`.githooks/pre-commit`, turned on with `git config core.hooksPath .githooks`), and run `doctor --fix`. Explain that `doctor` checks the setup and `--fix` sets up what is missing: it's the one command to run whenever something seems broken.
 
 ### 5. Tests, and the checks at work
 
@@ -124,11 +124,11 @@ Show the owner each new member as it arrives. Later hires pick the same way.
 
 ### 9. Write the team documents and the first plan
 
-In the project's `team/` folder, from `templates.md`: the team page with its role table (`team/README.md`), one card per member (`team/members/`), the rule card (`team/rules.md`, started in step 1) and the tools file (`team/tools.md`, from step 3). Add an `AGENTS.md` at the top of the project pointing at `team/rules.md` (`templates.md` has it), and, for agents that read a different file, a one-line pointer to it (for example a `CLAUDE.md` containing `@AGENTS.md`).
+In the project's `team/` folder, from `templates.md`: the team page with its role table (`team/README.md`), one card per member (`team/members/`), the rule card (`team/rules.md`, started in step 1), the tools file (`team/tools.md`, from step 3) and, if there is no code host, a `team/tasks/` folder for task issues. Add an `AGENTS.md` at the top of the project pointing at `team/rules.md` (`templates.md` has it), and, for agents that read a different file, a one-line pointer to it (for example a `CLAUDE.md` containing `@AGENTS.md`).
 
 Commit them on a branch, open the first pull request (or, with no code host, ask the reviewer to review the branch), and let the reviewer review it: the team's first PR is its own setup, which shows the owner the whole loop once.
 
-Finally the lead writes the first small plan, the reviewer passes it, and the owner says "Go". From here, use `animal-company-work`. Point the owner at `po-guide.md` in this kit: a one-page guide to their side of the work.
+Finally the lead writes the first small plan, the reviewer passes it, and the owner says "Go". From here, use `animal-company-work`. Point the owner at `po-guide.md` in the kit's top folder: a one-page guide to their side of the work.
 
 ## The team's rules (put these in the rule card)
 
@@ -136,7 +136,7 @@ Keep the rule card under about 600 words: numbered rules are hard, everything el
 
 - **Ownership.** The owner decides what to build, says Go on plans, and decides what is finished. The lead owns the project files and the log. The CTO and HR own the team documents and standards (the lead until they exist).
 - **The reviewer sees everything first.** Every code change, design, plan and result goes past the reviewer before it reaches the owner. Nothing is reported as "passing" or "all checks pass" to the owner until the reviewer has re-checked it. The owner is asked for a decision only after the reviewer has passed the plan.
-- **Libraries before own code.** Before writing a non-trivial algorithm (a solver, optimiser or search, a mesher, a geometry or distance kernel, a path finder, interpolation or another numerical method, a parser, a scheduler or queue), look for a library: what the project already uses, then the field's standard tools. Record the libraries considered, and why each doesn't fit, in the pull request ("avoids a dependency" is not a reason by itself). Prototypes record it in their draft PR or task. The reviewer sends back a home-made algorithm without that record. Agents happily write their own solver, and it is usually worse than the library they didn't look for.
+- **Libraries before own code.** Before writing a non-trivial algorithm (a solver, optimiser or search, a mesher, a geometry or distance kernel, a path finder, interpolation or another numerical method, a parser, a scheduler or queue), look for a library: what the project already uses, then the field's standard tools. Record the libraries considered, and why each doesn't fit, in the pull request ("avoids a dependency" is not a reason by itself). Prototypes record it in their draft PR or task issue. The reviewer sends back a home-made algorithm without that record. Agents happily write their own solver, and it is usually worse than the library they didn't look for.
 - **Tests with every change**, and the pipeline green before every merge.
 - **Prototypes are throwaway.** A prototype answers one question; keep the answer and its evidence, not the code.
 - **Passing remarks are input.** Something the owner mentions in passing is input for whoever owns that topic, not a requirement. A requirement is what the owner calls one.

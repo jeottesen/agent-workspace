@@ -3,7 +3,7 @@ name: animal-company-work
 description: Use when working in a project run by an "animal company" (a team of AI agents with animal names and roles, set up with animal-company-setup), as any member or as the person guiding them: planning a phase, briefing or starting a member, doing a task, reviewing, merging, picking a tool for a task, handing over or recovering after a stop.
 ---
 
-<!-- Managed in its source repository: change it there by PR, not in the live copy. -->
+<!-- Change this file where it came from (its repository), not in an installed copy. -->
 
 # Working in an animal company project
 

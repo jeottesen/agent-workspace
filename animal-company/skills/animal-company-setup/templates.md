@@ -135,7 +135,7 @@ Agents that read a different file name get a one-line pointer to this one (for e
 | CI | | | |
 ```
 
-## Task issue
+## Task issue (on the code host, or `team/tasks/<number>-<short-name>.md` without one)
 
 ```markdown
 **Tracking issue:** #___ · **Phase:** ___

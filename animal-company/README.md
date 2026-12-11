@@ -17,16 +17,18 @@ You don't need to know git or testing first. The setup explains both as it goes,
 
 That's it. You don't install anything else up front: the setup checks what your computer has and asks before installing anything.
 
-## Install the kit
+## Get the kit
+
+Download it to your computer: on the kit's page on GitHub, press **Code**, then **Download ZIP**, and unzip it somewhere you'll find again (or, if you have git, `git clone` it). Everything the kit needs is in this folder.
 
 The kit's skills are the two folders in `skills/`. A skill is a set of instructions your agent loads when it needs them.
 
-- **If your agent supports skills** (folders with a `SKILL.md` file), copy both folders into its skills folder. For example, Claude Code reads skills from `~/.claude/skills/` (your home folder, then `.claude/skills/`).
-- **If it doesn't,** keep this kit folder somewhere on your computer, and tell the agent where it is when you start (see the next step).
+- **If your agent supports skills** (folders with a `SKILL.md` file), copy both folders into its skills folder, or simply ask your agent: "copy the two folders in `<path to this kit>/skills` into your skills folder". For example, Claude Code reads skills from the `.claude/skills/` folder in your home folder (it's a hidden folder, which is why asking the agent is easier).
+- **If it doesn't,** leave the kit where it is, and tell the agent where it is when you start (see the next step).
 
 ## Start the guided setup
 
-Open your agent in an empty folder and say:
+Make an empty folder for your project, open your agent in it, and say:
 
 > Use the animal-company-setup skill to set up a new animal company with me.
 

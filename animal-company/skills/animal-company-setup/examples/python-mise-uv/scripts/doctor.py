@@ -23,7 +23,11 @@ class Step:
 
 
 STEPS = (
-    Step("this folder is a git repository", ["git", "rev-parse", "--git-dir"], ["git", "init"]),
+    Step(
+        "this folder is a git repository",
+        ["git", "rev-parse", "--git-dir"],
+        ["git", "init", "-b", "main"],
+    ),
     # `mise ls --missing` succeeds either way and lists what is missing, so expect no output.
     Step(
         "the tools in mise.toml are installed", ["mise", "ls", "--missing"], ["mise", "install"], ""

@@ -8,7 +8,7 @@ Every project has these, under these names, whatever tools run them. Agents' ins
 
 | job | what it does | run when |
 |---|---|---|
-| `fmt [files]` | rewrites files into the language's standard layout (all files if none are named; other file types are left alone) | after each edit |
+| `fmt [files]` | rewrites files into the language's standard layout (all files if none are named; files it doesn't handle are skipped, not errors, because agents call it on every file they edit) | after each edit |
 | `lint [files]` | finds likely mistakes without running the code (same rules for files) | after each edit |
 | `test` | runs the tests, and fails if coverage is under the project's floor | after each change |
 | `check` | the fast gate: format check (no rewriting), lint, test; no network | before each commit (the git hook) and in CI |
@@ -58,7 +58,7 @@ Common, well-supported choices, not the only ones. Most languages ship their own
 
 Some machines run these jobs by themselves, for example an agent setup whose own hooks format and lint each edited file and run `check` when the agent stops. On such a machine:
 
-- **Keep the job names it calls** (for example `fmt <file>`, `lint <file>`, `check`), so its hooks keep working with the project.
+- **Keep the job names it calls and the runner it calls them with** (for example `mise run fmt <file>`, `mise run lint <file>`, `mise run check`), so its hooks keep working with the project. If the project would rather use another runner (npm scripts, make), add a thin config for the machine's runner that maps the same names onto it.
 - **Don't add agent hooks to the project** that run the same jobs again: every edit would be checked twice. Agent hooks are optional anyway; the git hook and CI are the gates.
 - **The git hook stays**, because it runs at commit time, which the agent's hooks don't cover.
 

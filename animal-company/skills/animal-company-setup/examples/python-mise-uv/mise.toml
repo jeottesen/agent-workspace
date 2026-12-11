@@ -8,12 +8,12 @@ uv = "0.11.32"
 gitleaks = "8.30.1"
 
 [tasks.fmt]
-description = "Format files (all if none given); other file types are left alone"
-run = "uv run ruff format"
+description = "Format files (all if none given); files that aren't Python are skipped"
+run = "uv run python scripts/on_python_files.py ruff format --"
 
 [tasks.lint]
-description = "Lint files (all if none given); other file types are left alone"
-run = "uv run ruff check"
+description = "Lint files (all if none given); files that aren't Python are skipped"
+run = "uv run python scripts/on_python_files.py ruff check --"
 
 [tasks.test]
 description = "Run the tests, with the coverage floor from pyproject.toml"
@@ -32,4 +32,5 @@ run = [
 
 [tasks.doctor]
 description = "Check the setup; with --fix, install what is missing"
-run = "uv run python scripts/doctor.py"
+# --no-project: doctor uses only Python's standard library, so it runs before the packages exist.
+run = "uv run --no-project python scripts/doctor.py"

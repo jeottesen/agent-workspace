@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# The local CI: check and audit must both pass. Never skip with --no-verify.
+# The local CI: check, audit and the kit examples must all pass. Never skip with --no-verify.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 mise run check
 mise run audit
+mise run examples
