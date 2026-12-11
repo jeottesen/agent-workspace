@@ -76,22 +76,22 @@ Say: "Next I'll turn this folder into a git repository, so every version of ever
 
 1. `git init -b main`, and set git's name and email if they are missing.
 2. Write a `.gitignore` that contains `/team/` and `/.team-setup/`, so the team's documents never land on `main`.
-3. Add the jobs, a `doctor` and the git hook (`.githooks/pre-commit`), and make the first commit on `main`.
-4. Run `doctor --fix`, which turns the hook on (`git config core.hooksPath .githooks`). Turning it on after the first commit means the first commit doesn't need tests that don't exist yet.
+3. Add the jobs, a `doctor` and the git hooks (in `.githooks/`), and make the first commit on `main`.
+4. Run `doctor --fix`, which turns the hooks on (`git config core.hooksPath .githooks`) and sets `git config merge.ff false` and `git config pull.ff only`. Turning them on after the first commit means the first commit doesn't need tests that don't exist yet.
 
 Tell them in one line that `doctor --fix` is the command to run whenever something seems broken.
 
-Then give the team's documents their own branch, as "Where the team's documents live" below describes, and tell the owner where things are now in two lines: "Your code lives on the `main` branch. The team's notes (rules, members, log) live on their own branch called `team`, which you see as the `team/` folder." Offer to explain why.
+Then give the team's documents their own branch, as "Where the team's documents live" below describes, and tell the owner where things are now in two lines: "Your code lives on the `main` branch. The team's notes (rules, members, state) live on their own branch called `team`, which you see as the `team/` folder." Offer to explain why.
 
 ### 5. Tests, and the checks at work
 
-Say: "Now a tiny piece of code with tests, so you can see the checks catch a mistake." Offer to explain tests and the checks. Set the checks to run at three moments: after each edit the agent runs `fmt <file>` and `lint <file>`; before each commit git runs `check` and `audit`, and a failure stops the commit; on each pull request the code host runs the same checks.
+Say: "Now a tiny piece of code with tests, so you can see the checks catch a mistake." Offer to explain tests and the checks. Set the checks to run at three moments: after each edit the agent runs `fmt <file>` and `lint <file>`; before each commit git runs `check` and `audit`, and a failure stops the commit; before each merge into `main` git runs them again; on each pull request the code host runs the same checks. The `pre-commit` hook also refuses commits made straight on `main`, so every change goes on a branch first (`pipeline.md` has the details).
 
-Write one small piece of example code with its tests, run `check` with the owner watching, and show the green result. Then break a test on purpose, show it fail, and put it back: seeing a red check once makes the rest make sense.
+Write one small piece of example code with its tests on a branch (`git switch -c first-code`), run `check` with the owner watching, and show the green result. Then break a test on purpose, show it fail, and put it back: seeing a red check once makes the rest make sense. Commit, then merge it into `main` (`git switch main`, `git merge --no-edit first-code`, `git branch -d first-code`) so the owner sees the checks run again.
 
 ### 6. Put it online (if the owner wants a code host)
 
-Ask whether they'd like the project online on a code host such as GitHub, and offer to explain what that gives them. If yes, help the owner create an account if they want one (they sign up themselves), create an empty repository (private is a fine default), connect it, push both branches (`git push -u origin main` and `git -C team push -u origin team`), and add the CI workflow for the chosen jobs. Show the check running there. Optional, and the owner's call: make the check required, so nothing can merge while it is red. Without a code host the git hook is the gate, and the team works on local branches.
+Ask whether they'd like the project online on a code host such as GitHub, and offer to explain what that gives them. If yes, help the owner create an account if they want one (they sign up themselves), create an empty repository (private is a fine default), connect it, push both branches (`git push -u origin main` and `git -C team push -u origin team`), and add the CI workflow for the chosen jobs on a branch, with the project's first pull request. Show the check running there, then merge it. Optional, and the owner's call: make the check required, so nothing can merge while it is red. Without a code host the git hooks are the gate, and the team works on local branches.
 
 ### 7. Pick the team
 
@@ -99,7 +99,7 @@ Recommend a small start from the roles below, show them the table if they'd like
 
 | role | does | writes code? |
 |---|---|---|
-| **Lead** (supervisor, project manager) | plans the work, writes task briefs, reviews what comes back, keeps the log, talks to the owner | no: its time goes to planning and review |
+| **Lead** (supervisor, project manager) | plans the work, writes task briefs, reviews what comes back, keeps the state file, talks to the owner | no: its time goes to planning and review |
 | **Developer** | the code, its tests, tools and environment | yes |
 | **Reviewer** | reviews every change, plan and result before the owner sees it; decides what is ready to merge | never, so the review stays independent |
 | **CTO** | the team's rules and coding standards | no |
@@ -125,19 +125,19 @@ For each member, one at a time:
 4. **Then compare.** You (the agent running this setup) check the pick against the members already named; HR does this once it exists. Emoji and names must be unique. On a clash, the newer member picks again, shown only the taken emoji, not the names.
 5. **Record the pick as made** on its card. Nobody renames a member but the member itself.
 
-Show the owner each new member as it arrives. Later hires pick the same way.
+Show the owner each new member as it arrives. If you couldn't start fresh agents and named the members yourself, say so, because the names weren't picked independently. Later hires pick the same way.
 
 ### 9. Write the team documents and the first plan
 
-In the project's `team/` folder, from `templates.md`: the team page with its role table (`team/README.md`), one card per member (`team/members/`), the rule card (`team/rules.md`, started in step 1), the tools file (`team/tools.md`, from step 3) and, if there is no code host, a `team/tasks/` folder for task issues. Add an `AGENTS.md` at the top of the project pointing at `team/rules.md` and at the `animal-company-work` skill, with the kit's path if the skills aren't installed (`templates.md` has it), and, for agents that read a different file, a one-line pointer to it (for example a `CLAUDE.md` containing `@AGENTS.md`).
+In the project's `team/` folder, from `templates.md`: the team page with its role table (`team/README.md`), one card per member (`team/members/`), the rule card (`team/rules.md`, started in step 1), the tools file (`team/tools.md`, from step 3), the state file (`team/state.md`), a `team/plans/` folder for plans and, if there is no code host, a `team/tasks/` folder for task issues. Copy the kit's `templates.md` to `team/templates.md`, so the team has its own templates and can change them. Add an `AGENTS.md` at the top of the project pointing at `team/rules.md` and at the `animal-company-work` skill, with the kit's path if the skills aren't installed (`templates.md` has it), and, for agents that read a different file, a one-line pointer to it (for example a `CLAUDE.md` containing `@AGENTS.md`).
 
-Until now, setup has written the team's documents straight to `team`. Commit the rest on two branches: the team documents on a branch off `team` (commit the setup progress to `team` first, then from inside `team/`: `git switch -c team-setup`), and `AGENTS.md` (and `CLAUDE.md`) on a branch off `main`. Open a pull request for each, against `team` and against `main` (or, with no code host, ask the reviewer to review both branches), and let the reviewer review them. The reviewer also reads in full what setup already put on `team` (the rule card, the tools file and the cards from step 8), and any fixes go on `team-setup`: the team's first pull requests are its own setup, which shows the owner the whole loop once.
+Until now, setup has written the team's documents straight to `team`. Commit the rest on two branches: the team documents on a branch off `team` (commit the setup progress to `team` first, then from inside `team/`: `git switch -c team-setup`), and `AGENTS.md` (and `CLAUDE.md`) on a branch off `main`. Open a pull request for each, against `team` and against `main` (or, with no code host, ask the reviewer to review both branches), and let the reviewer review them. The reviewer also reads in full what setup already put on `team` (the rule card, the tools file and the cards from step 8), and any fixes go on `team-setup`: the team's first reviewed pull requests are its own setup, which shows the owner the whole loop once.
 
-Finally the lead writes the first small plan, the reviewer passes it, and the owner says "Go". Before they answer, offer a PO tip on reading a plan. From here, use `animal-company-work`. Tell the owner in one line that they can ask the team anything, any time, including "how should I answer this as the PO?".
+Finally the lead writes the first small plan in `team/plans/`, headed by the pre-Go checklist from `templates.md`, the reviewer passes it, and the owner says "Go". Before they answer, offer a PO tip on reading a plan. From here, use `animal-company-work`. Tell the owner in one line that they can ask the team anything, any time, including "how should I answer this as the PO?".
 
 ## Where the team's documents live
 
-The team's documents (`team/`: rules, cards, tools, log, tasks, setup progress) live on their own branch, `team`, which shares no history with `main`. It is checked out as the `team/` folder inside the project (a git worktree), and `main` ignores that folder. So the code's history stays about the code, the team's notes can change without touching it, and every path in this kit (`team/rules.md` and so on) still works.
+The team's documents (`team/`: rules, cards, tools, templates, state, plans, handover notes, setup progress) live on their own branch, `team`, which shares no history with `main`. It is checked out as the `team/` folder inside the project (a git worktree), and `main` ignores that folder. So the code's history stays about the code, the team's notes can change without touching it, and every path in this kit (`team/rules.md` and so on) still works.
 
 Set it up in step 4, after the first commit on `main` (whose `.gitignore` already ignores `/team/`), from the project folder:
 
@@ -155,11 +155,11 @@ git -C team add -A && git -C team commit -m "Start the team's documents"
 After that:
 
 - **Commit team documents from inside `team/`** (or with `git -C team ...`): those commits go to the `team` branch.
-- **Working notes go straight on:** the log, a task's Status section and the setup progress are committed and pushed directly to `team`.
-- **Rules, cards, the team page and the tools file go past the reviewer** like any change: on a branch off `team`, with a pull request against `team` when there's a code host.
-- **No checks run there.** The git hook and CI belong to `main`, and the `team` branch holds only documents. Never put a password or key in a team document.
+- **Working notes go straight on:** the state file, handover notes, a task's Status section and the setup progress are committed and pushed directly to `team`.
+- **Rules, cards, the team page, the tools file, the templates and each plan go past the reviewer** like any change: on a branch off `team`, with a pull request against `team` when there's a code host.
+- **No checks run there.** The git hooks and CI belong to `main`, and the `team` branch holds only documents. Never put a password or key in a team document.
 - **A new copy of the project** (cloned on another computer) gets the folder back with `git fetch origin team` and `git worktree add team team`. `AGENTS.md` on `main` says so.
-- **If the owner would rather keep it simple**, `team/` can live on `main` instead: skip the branch, drop `/team/` from `.gitignore`, and commit it with the code.
+- **If the owner would rather keep it simple**, `team/` can live on `main` instead: skip the branch, drop `/team/` from `.gitignore`, and commit it with the code. Then the working notes go on a branch and get merged like everything else, because the hooks keep commits off `main`.
 
 Tell the owner where they are whenever it matters ("I've saved that to the team's notes, on the `team` branch"), so the two branches never surprise them.
 
@@ -177,7 +177,7 @@ Use these only when the owner says yes to an explanation, in your own words, two
 - **Coverage:** the share of the code the tests run. The project fails below a floor (80 % is a good start), so new code comes with tests.
 - **Format and lint:** formatting makes the code look the same everywhere; linting spots likely mistakes without running the code.
 - **Secret scan:** stops passwords and keys from being saved into the project.
-- **The git hook:** git runs the checks before each commit, and a failing check stops the commit.
+- **The git hooks:** git runs the checks before each commit and each merge into `main`, and a failing check stops it. They also keep work off `main` until it's merged.
 - **Code host and CI:** a code host such as GitHub keeps the project online, shows pull requests, and runs the checks on its own machines on every pull request (continuous integration). That's the gate nobody can skip.
 - **The `team` branch:** a separate line of history just for the team's notes, shown as the `team/` folder, so the code's history stays about the code.
 - **doctor:** checks the setup; `doctor --fix` sets up whatever is missing. The one command to run when something seems broken.
@@ -186,7 +186,7 @@ Use these only when the owner says yes to an explanation, in your own words, two
 
 Keep the rule card under about 600 words: numbered rules are hard, everything else goes in reference files the card points to. Tag every number with where it came from: `[owner decision]`, `[measured: source]` or `[starting guess]`, so a guess never hardens into a gate. The team owns its rules, tools and pipeline and changes them as it learns, like any software team; the owner's decisions stay as the owner wrote them.
 
-- **Ownership.** The owner decides what to build, says Go on plans, and decides what is finished. The lead owns the project files and the log. The CTO and HR own the team documents and standards (the lead until they exist).
+- **Ownership.** The owner decides what to build, says Go on plans, and decides what is finished. The lead owns the project files and the state file. The CTO and HR own the team documents and standards (the lead until they exist).
 - **The reviewer sees everything first.** Every code change, design, plan and result goes past the reviewer before it reaches the owner. Nothing is reported as "passing" or "all checks pass" to the owner until the reviewer has re-checked it. The owner is asked for a decision only after the reviewer has passed the plan.
 - **Libraries before own code.** Before writing a non-trivial algorithm (a solver, optimiser or search, a mesher, a geometry or distance kernel, a path finder, interpolation or another numerical method, a parser, a scheduler or queue), look for a library: what the project already uses, then the field's standard tools. Record the libraries considered, and why each doesn't fit, in the pull request ("avoids a dependency" is not a reason by itself). Prototypes record it in their draft PR or task issue. The reviewer sends back a home-made algorithm without that record. Agents happily write their own solver, and it is usually worse than the library they didn't look for.
 - **Tests with every change**, and the pipeline green before every merge.

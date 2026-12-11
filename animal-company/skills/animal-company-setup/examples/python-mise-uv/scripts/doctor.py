@@ -43,6 +43,20 @@ STEPS = (
         ["git", "config", "core.hooksPath", ".githooks"],
         ".githooks",
     ),
+    # Git runs the pre-merge-commit hook only for real merge commits, so never fast-forward.
+    Step(
+        "merges into main make a merge commit, so git checks them",
+        ["git", "config", "--get", "merge.ff"],
+        ["git", "config", "merge.ff", "false"],
+        "false",
+    ),
+    # With merge.ff false, a plain `git pull` would make merge commits too; this keeps it simple.
+    Step(
+        "pulling only catches up, never merges",
+        ["git", "config", "--get", "pull.ff"],
+        ["git", "config", "pull.ff", "only"],
+        "only",
+    ),
 )
 
 

@@ -1,4 +1,4 @@
-# CI: the same checks as the git hook, on GitHub's machines, for every pull request and every
+# CI: the same checks as the git hooks, on GitHub's machines, for every pull request and every
 # push to main. Nobody can skip it, so it's the gate that counts.
 name: check
 

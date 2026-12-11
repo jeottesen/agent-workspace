@@ -1,0 +1,6 @@
+#!/bin/sh
+# Git runs this before every merge commit (into main or any branch), so merges are checked too.
+# It only runs for real merge commits: keep `git config merge.ff false` (doctor sets it).
+set -e
+cd "$(git rev-parse --show-toplevel)"
+exec sh .githooks/run-checks

@@ -1,31 +1,15 @@
 #!/bin/sh
-# The local gate: git runs this before every commit, and the commit only happens if it passes.
-# Never skip it with `git commit --no-verify`: fix what it reports instead.
+# Git runs this before every commit, and the commit only happens if it passes.
 set -e
 cd "$(git rev-parse --show-toplevel)"
 
-if command -v mise >/dev/null 2>&1; then
-  mise run check
-  mise run audit
-  exit 0
-fi
-
-if [ "${ALLOW_NO_MISE:-}" != 1 ]; then
-  echo "pre-commit: mise is not installed, so the checks can't run and the commit is stopped."
-  echo "Install mise (see the README), then run: mise run doctor --fix"
-  echo "Can't install it here? Run with ALLOW_NO_MISE=1 for a DEGRADED check (CI stays the real gate)."
+# Work happens on a branch, then merges into main. The very first commit, and finishing
+# a merge, are fine on main.
+branch="$(git symbolic-ref --short -q HEAD || true)"
+if [ "$branch" = main ] && git rev-parse -q --verify HEAD >/dev/null &&
+  ! git rev-parse -q --verify MERGE_HEAD >/dev/null; then
+  echo "pre-commit: this commit is straight on main. Make a branch first: git switch -c <name>"
   exit 1
 fi
 
-# Fallback, only when asked for. These are the same commands as [tasks.check] in mise.toml
-# (a test keeps them in step), run with uv directly.
-echo "DEGRADED: mise is missing, so the checks run with uv only."
-uv run ruff format --check
-uv run ruff check
-uv run pytest
-if command -v gitleaks >/dev/null 2>&1; then
-  gitleaks git --pre-commit --staged --no-banner --redact .
-  gitleaks git --no-banner --redact .
-else
-  echo "DEGRADED: gitleaks is missing, so the secret scan was skipped. CI must pass before merging."
-fi
+exec sh .githooks/run-checks

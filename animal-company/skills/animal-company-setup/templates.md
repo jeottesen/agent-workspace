@@ -32,7 +32,7 @@ Pick a different animal emoji, then a new name for it, in that order.
 # <emoji> <Name>
 
 - **Animal:** <animal>
-- **Role:** <role>
+- **Role:** <role> (writes code: <yes / no>)
 - **Model:** <default model, or "strongest model" / "cheapest model">
 - **Picked:** <date>, "<one line on why the animal suits the role>"
 
@@ -48,6 +48,7 @@ Pick a different animal emoji, then a new name for it, in that order.
 
 - <what it owns, in a few bullets>
 - <who it consults, and who consults it>
+- **When consulted:** <how it answers, e.g. briefly, in the asker's task issue, saying what it checked and what it's guessing>
 
 ## Reviving this member
 
@@ -79,7 +80,7 @@ Facts about a member live on its card; the team page only introduces them, so it
 ```markdown
 # <Team name> rule card
 
-Read in every session. Only numbered rules are hard; reference files are guidance (deviate with a reason in the task issue). Numbers are tagged [owner decision], [measured: source] or [starting guess]; untagged means starting guess. The team owns these rules and changes them by pull request; the owner's decisions stay as the owner wrote them.
+Read in every session. Only numbered rules are hard; reference files are guidance (deviate with a reason in the task issue). Numbers are tagged [owner decision], [measured: source] or [starting guess]; untagged means starting guess. A rule may end with a one-line *Why:*, so a later member can tell when it no longer fits. The team owns these rules and changes them by pull request; the owner's decisions stay as the owner wrote them.
 
 ## Owner decisions (<date>, in the owner's words)
 - The project: "<what it is and what a good result looks like>"
@@ -89,10 +90,10 @@ Read in every session. Only numbered rules are hard; reference files are guidanc
 - Tone: "<e.g. light and punny>"
 
 ## Everyone
-1. **Ownership.** The owner decides what to build, says Go on plans, and decides what is finished. The lead owns the project files and the log. The CTO and HR own the team documents and standards (the lead until they exist). Merging is as the owner decided above.
+1. **Ownership.** The owner decides what to build, says Go on plans, and decides what is finished. The lead owns the project files and the state file. The CTO and HR own the team documents and standards (the lead until they exist). Merging is as the owner decided above.
 2. **The reviewer sees everything first.** Every code change, design, plan and result goes past the reviewer before the owner. Nothing is reported to the owner as passing before the reviewer's re-check.
 3. **Libraries before own code.** Before writing a solver, optimiser or search, a mesher, a geometry or distance kernel, a path finder, interpolation or another numerical method, a parser, or a scheduler or queue, list the libraries considered and why each doesn't fit under "Libraries considered" in the pull request; prototypes do it in their draft PR or task issue. The reviewer sends back a home-made algorithm without it, and a prototype's result without it isn't evidence.
-4. **Tests with every change.** `check` passes before every commit and CI passes before every merge. Never skip the git hook.
+4. **Tests with every change.** `check` passes before every commit and CI passes before every merge. Never skip the git hooks.
 5. **Prototypes are throwaway** until the owner promotes one. Keep the answer and its evidence, not the code.
 6. **A "no" states how it was tested** (method, inputs, how many tries), after an honest try to prove "yes".
 7. **Members** follow their task issue, work within their role, ask the topic's owner, keep Status current, push each step, and ask the lead, never the owner.
@@ -100,10 +101,11 @@ Read in every session. Only numbered rules are hard; reference files are guidanc
 
 ## Lead only
 9. **Fresh agents per task**, from card and issue. At most <n> [starting guess] at once.
-10. **Phases, then stop:** report, post the next plan, wait for Go. Every plan passes the reviewer first.
-11. **Ask the owner first:** <the owner's list, e.g. spending past the budget, changes to what we build, anything public>. Decide the rest and record why.
+10. **Phases, then stop:** report, post the next plan (headed by the pre-Go checklist), wait for Go. Every plan passes the reviewer first.
+11. **Ask the owner first:** <the owner's list, e.g. spending past the budget, changes to what we build, anything public>, one question at a time with the owner-question template. Decide the rest and record why.
 12. **Budget:** estimate per task, readings at each merge, stop at <hard stop> [owner decision].
-13. **Clear any long-running session** at a pushed point before its context reaches <size, e.g. half the model's limit> [starting guess], with a handover note.
+13. **Clear any long-running session** at a pushed point before its context reaches <size, e.g. half the model's limit> [starting guess], with a handover note, and restart it with the restart prompt.
+14. **Keep this card current.** When the owner changes direction, update this card by pull request before the next Go.
 ```
 
 ## Agent instructions file (`AGENTS.md`, at the top of the project)
@@ -116,7 +118,7 @@ The `team/` folder is the `team` branch, checked out here and ignored by `main`.
 How the team works day to day: the `animal-company-work` skill (`<path to the kit>/skills/animal-company-work/SKILL.md` if it isn't installed).
 
 - After editing a file: `<fmt command> <file>` and `<lint command> <file>`.
-- Before committing: `<check command>` (the git hook runs it too). Never use `--no-verify`.
+- Before committing: `<check command>` (the git hooks run it too). Never use `--no-verify`.
 - Tools and why we picked them: `team/tools.md`.
 ```
 
@@ -164,13 +166,60 @@ Agents that read a different file name get a one-line pointer to this one (for e
 <summary and links; failures and skips stated plainly>
 ```
 
-## Log entry (`team/log.md`)
+## State file (`team/state.md`)
+
+The one place that says where the team is. Only the lead writes it; commit and push it before starting anything it records, because a restart reads only what is pushed. When it gets long, move finished phases to `team/state-archive.md`.
 
 ```markdown
+# State
+
+- **Phase:** <name>, Go given <date>, due <date> [owner decision]
+- **Budget so far:** <usage this phase> of <estimate>; re-plan past 25 % over [starting guess]
+
+## Running
+
+| what | who | command | output goes to | expected | result |
+|---|---|---|---|---|---|
+| <job or agent> | <member> | <command> | <log file or branch> | <what done looks like> | <filled in when it ends> |
+
+## Outages
+
+- <UTC timestamp>: <what stopped, e.g. a usage limit>, <what was affected>, <how it was resumed>
+
+## Log
+
 - <UTC timestamp> <who>: <what happened or started, with links>. Next: <next step>.
 ```
 
+## Plan (`team/plans/<phase>.md`), headed by the pre-Go checklist
+
+```markdown
+# Plan: <phase name>
+
+## Before Go
+- **For:** <what this phase gets the owner, in one line>
+- **Permissions it may need:** <installs, sign-ins, network, anything the agent will have to ask about>
+- **Estimate:** <usage and time>, and the **cut line**: <what gets dropped first if it runs over>
+- **Clear points:** <where long-running sessions stop and restart>
+- **How a "no" will be proven:** <for any "can't be done" answer, what the team will try first>
+
+## Tasks
+1. <task>: <owner>, <done when>
+```
+
+## Owner question (one at a time, through the lead)
+
+```markdown
+**Question:** <one question>
+- **Why only you can answer:** <it's about what to build, the budget, or something public>
+- **Options:** <2 or 3, with what each costs>
+- **I'd pick:** <option>, because <one line>
+- **Waiting on it:** <what is blocked until you answer>
+```
+
 ## Handover note (planned clear)
+
+Saved as `team/handovers/<member>.md`, each new note replacing the last, and committed straight to `team`.
 
 ```markdown
 # Handover: <member>, <UTC timestamp>
@@ -178,6 +227,14 @@ Agents that read a different file name get a one-line pointer to this one (for e
 - **Running:** <jobs and agents, with where their output lands>
 - **Waiting on:** <reviews, the owner, other members>
 - **Next step:** <one line>
-- **Read first:** <the card, this note, the end of the log, these issues>
+- **Read first:** <the card, this note, the end of the state file, these issues>
 - **Pushed:** <branch and commit of everything that matters>
 ```
+
+## Restart prompt (paste into a fresh agent)
+
+```text
+You are <emoji> <Name>, the <role> of <company>. Read, in order: `team/rules.md`, your card `team/members/<name>.md`, your handover note `team/handovers/<name>.md`, the end of `team/state.md`, and your open task issues. First say which model you are running on; if it isn't the one on your card, stop and tell the owner. Then have the restart logged in the state file (the lead logs it; anyone else asks the lead), and the lead checks the Running table for anything that stopped while no one was watching. Carry on from the next step in the handover note.
+```
+
+After a usage-limit stop or a crash, the lead restarts itself with this first, then checks every row of the Running table: anything that stopped gets a line under Outages and is restarted or re-planned.

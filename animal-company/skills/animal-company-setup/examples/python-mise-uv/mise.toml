@@ -1,5 +1,5 @@
 # The project's tools and tasks. `mise run <task>` works the same on Linux, macOS and Windows.
-# Task names are a contract: agents, the git hook and CI all call these names, so keep the
+# Task names are a contract: agents, the git hooks and CI all call these names, so keep the
 # names and change the commands inside them when your project needs to.
 
 [tools]

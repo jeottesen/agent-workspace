@@ -1,0 +1,2 @@
+# The hooks are shell scripts: keep Unix line endings on every system, or sh can't read them.
+.githooks/* text eol=lf

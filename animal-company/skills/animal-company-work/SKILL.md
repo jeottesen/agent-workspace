@@ -21,11 +21,11 @@ Code lives on `main`, and each change on its own branch. The team's documents li
 
 ## The loop, for one piece of work
 
-1. **The owner says what they want.** The lead turns it into a plan: small tasks, each with one owner, its own branch and its own files where possible, and what "done" means.
+1. **The owner says what they want.** The lead turns it into a plan in `team/plans/`, headed by the pre-Go checklist (what it's for, permissions it may need, an estimate with a cut line, clear points, how a "no" will be proven): small tasks, each with one owner, its own branch and its own files where possible, and what "done" means.
 2. **The reviewer passes the plan,** then the owner says "Go". The owner is asked only after the reviewer has passed it.
-3. **Each task gets a task issue** (on the code host, or a file in `team/tasks/` without one): goal, brief, budget, done-when, outputs, and a Status section the member keeps current. The issue is the member's brief and memory. Template: `templates.md` in the setup skill.
+3. **Each task gets a task issue** (on the code host, or a file in `team/tasks/` without one): goal, brief, budget, done-when, outputs, and a Status section the member keeps current. The issue is the member's brief and memory. Templates for this and everything else: `team/templates.md`.
 4. **The member is started fresh** from its card and the task issue, and works on its own branch (`git switch -c <short-task-name>`).
-5. **Code and tests together.** Every change in behaviour gets a test; every bug fix gets a test that fails before the fix. After each edit, run `fmt <file>` and `lint <file>`. Commit small steps with a message saying what and why; the git hook runs `check` and `audit`, and a failure is fixed, never skipped (`--no-verify` is off-limits).
+5. **Code and tests together.** Every change in behaviour gets a test; every bug fix gets a test that fails before the fix. After each edit, run `fmt <file>` and `lint <file>`. Commit small steps with a message saying what and why; the git hooks run `check` and `audit` (and refuse commits straight on `main`), and a failure is fixed, never skipped (`--no-verify` is off-limits).
 6. **Push and open a pull request,** with what changed, why, how it was tested and, for any non-trivial algorithm, the libraries considered (below).
 7. **The reviewer reviews it,** with CI green. Findings come back most serious first; the same member fixes them, and the reviewer re-checks. Nothing reaches the owner as "passing" before that re-check.
 8. **Merge** as the owner decided at setup (by default the lead, once the reviewer approves), then delete the branch.
@@ -35,8 +35,8 @@ Code lives on `main`, and each change on its own branch. The team's documents li
 
 - **Libraries before own code.** Before writing a solver, optimiser or search, a mesher, a geometry or distance kernel, a path finder, interpolation or another numerical method, a parser, or a scheduler or queue, look for a library: what the project already uses, then the field's standard tools, and ask the topic's researcher. Record each library considered and why it doesn't fit under "Libraries considered" in the pull request ("avoids a dependency" is not a reason by itself); prototypes record it in their draft PR or task issue. The reviewer sends back a home-made algorithm without that record, and a prototype's result without it isn't accepted as evidence. A few lines of textbook formula isn't an algorithm; a loop that iterates to an answer is.
 - **The reviewer sees everything first:** every code change, design, plan and result, before the owner.
-- **Ask the topic's owner, don't guess.** A member about to rely on something outside its role asks one short question of the member who owns it (started fresh from its card) and records the question and answer in the task issue. A question is a consult; real work becomes a task.
-- **Ask the lead, not the owner.** Members bring questions to the lead; the lead takes to the owner only what the owner decides.
+- **Ask the topic's owner, don't guess.** A member about to rely on something outside its role asks one short question of the member who owns it (started fresh from its card) and records the question and answer in the task issue; the member answers the way its card's *When consulted* line says. A question is a consult; real work becomes a task.
+- **Ask the lead, not the owner.** Members bring questions to the lead; the lead takes to the owner only what the owner decides, one question at a time, using the owner-question template (the question, why only they can answer, options, a pick, what waits on it).
 - **Passing remarks are input.** Something the owner mentions in passing goes to whoever owns that topic, who decides. A requirement is what the owner calls one.
 - **Report plainly.** Failures, skipped checks and decisions made without the owner are reported as plainly as successes.
 - **Every result can be reproduced.** The command or script that produced a number lives in the repository, not in a temporary folder.
@@ -50,7 +50,7 @@ The tools chosen at setup are a start, written in `team/tools.md`. When a task n
 3. Ask the owner before installing anything on their machine. Adding a package to the project's own dependencies goes through the pull request like any change.
 4. Record the choice and its reason in `team/tools.md` and in the pull request.
 
-If a tool can't be installed here, the git hook fails closed and says so. A fallback that skips a check must be asked for and prints DEGRADED, and CI must still pass before merging.
+If a tool can't be installed here, the git hooks fail closed and say so. A fallback that skips a check must be asked for and prints DEGRADED, and CI must still pass before merging.
 
 ## Running the team (the lead)
 
@@ -62,9 +62,10 @@ If a tool can't be installed here, the git hook fails closed and says so. A fall
 
 ## Keep the state, hand over, recover
 
-- **The log** is one file (`team/log.md`), written only by the lead: the current phase, its deadline, what is running, and short timestamped entries. Commit and push it (from inside `team/`) before starting the job an entry records, because a restart reads only what is pushed. Move finished phases to an archive file at each stop.
-- **Planned clear.** When a long-running session's context grows large (well before the model's limit, for example half of it), it writes a handover note (what is running, what waits, the next step, what to read first; template in `templates.md`), pushes everything, and is restarted fresh from its card, the note and the end of the log. Two long-running members (say the lead and the CTO) can restart each other.
-- **Recovery.** After a crash or a usage-limit stop, the restarted lead reads the end of the log, the open task issues' Status sections and what is still running, and resumes from the last pushed point. Nothing lives only in a session's head.
+- **The state file** (`team/state.md`), written only by the lead: the current phase and its deadline, the budget so far, a Running table (what, who, command, where the output goes, what done looks like, the result), outages, and short timestamped log entries. Commit and push it (from inside `team/`) before starting anything it records, because a restart reads only what is pushed. Move finished phases to `team/state-archive.md` at each stop.
+- **Keep the rules current.** When the owner changes direction, the rule card is updated by pull request before the next Go, so a passing change of mind doesn't get lost or harden by accident.
+- **Planned clear.** When a long-running session's context grows large (well before the model's limit, for example half of it), it writes a handover note (what is running, what waits, the next step, what to read first; template in `team/templates.md`, saved as `team/handovers/<member>.md`), pushes everything, and is restarted fresh with the restart prompt from `team/templates.md`: it reads its card, the note and the end of the state file, says which model it's on, and has the restart logged (the lead logs it; anyone else asks the lead). Two long-running members (say the lead and the CTO) can restart each other.
+- **Recovery.** After a crash or a usage-limit stop, the lead restarts itself with the restart prompt, reads the end of the state file and the open task issues' Status sections, checks every row of the Running table for work that stopped (each gets a line under Outages and is restarted or re-planned), and resumes from the last pushed point. Nothing lives only in a session's head.
 
 ## Git, the few commands a member needs
 
@@ -74,6 +75,7 @@ If a tool can't be installed here, the git hook fails closed and says so. A fall
 | see what changed | `git status`, `git diff` |
 | save a step | `git add <files>`, `git commit -m "<what and why>"` |
 | share the branch | `git push -u origin <name>` |
-| catch up with `main` during a long task | `git switch main`, `git pull`, `git switch <name>`, `git merge main` |
+| catch up with `main` during a long task | `git switch main`, `git pull`, `git switch <name>`, `git merge --no-edit main` |
+| merge a finished branch, with no code host | `git switch main`, `git merge --no-edit <name>`, `git branch -d <name>` |
 
 Never rewrite history that is already pushed (no `git push --force` on a shared branch), never delete a lock file git left behind while another git command may be running, and ask the lead before anything destructive.
