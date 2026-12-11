@@ -5,6 +5,7 @@ markdownlint-cli2 = "0.24.2"
 node = "26.13.1"
 shellcheck = "0.11.0"
 shfmt = "3.14.1"
+uv = "0.11.32"
 
 [task_config]
 dir = "{{config_root}}"

@@ -1,0 +1,31 @@
+#!/bin/sh
+# The local checks, shared by the pre-commit and pre-merge-commit hooks.
+# Never skip the hooks with `--no-verify`: fix what they report instead.
+set -e
+cd "$(git rev-parse --show-toplevel)"
+
+if command -v mise >/dev/null 2>&1; then
+  mise run check
+  mise run audit
+  exit 0
+fi
+
+if [ "${ALLOW_NO_MISE:-}" != 1 ]; then
+  echo "checks: mise is not installed, so the checks can't run and the commit or merge is stopped."
+  echo "Install mise (see the README), then run: mise run doctor --fix"
+  echo "Can't install it here? Run with ALLOW_NO_MISE=1 for a DEGRADED check (CI stays the real gate)."
+  exit 1
+fi
+
+# Fallback, only when asked for. These are the same commands as [tasks.check] in mise.toml
+# (a test keeps them in step), run with uv directly.
+echo "DEGRADED: mise is missing, so the checks run with uv only."
+uv run ruff format --check
+uv run ruff check
+uv run pytest
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --pre-commit --staged --no-banner --redact .
+  gitleaks git --no-banner --redact .
+else
+  echo "DEGRADED: gitleaks is missing, so the secret scan was skipped. CI must pass before merging."
+fi

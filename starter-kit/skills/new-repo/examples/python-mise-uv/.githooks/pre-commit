@@ -1,0 +1,15 @@
+#!/bin/sh
+# Git runs this before every commit, and the commit only happens if it passes.
+set -e
+cd "$(git rev-parse --show-toplevel)"
+
+# Work happens on a branch, then merges into main. The very first commit, and finishing
+# a merge, are fine on main.
+branch="$(git symbolic-ref --short -q HEAD || true)"
+if [ "$branch" = main ] && git rev-parse -q --verify HEAD >/dev/null &&
+  ! git rev-parse -q --verify MERGE_HEAD >/dev/null; then
+  echo "pre-commit: this commit is straight on main. Make a branch first: git switch -c <name>"
+  exit 1
+fi
+
+exec sh .githooks/run-checks

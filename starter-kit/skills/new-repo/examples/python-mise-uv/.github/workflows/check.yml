@@ -1,0 +1,19 @@
+# CI: the same checks as the git hooks, on GitHub's machines, for every pull request and every
+# push to main. Nobody can skip it, so it's the gate that counts.
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the whole history, so the secret scan can read it
+      - uses: jdx/mise-action@v2 # installs the tools pinned in mise.toml
+      - run: mise run check
+      - run: mise run audit

@@ -16,7 +16,7 @@ classify_files() {
     case $file in
       *.md) MD_FILES+=("$file") ;;
       *.sh | *.bats) SH_FILES+=("$file") ;;
-      .githooks/* | mise-tasks/*) SH_FILES+=("$file") ;;
+      .githooks/* | */.githooks/* | mise-tasks/*) SH_FILES+=("$file") ;;
       *) ;; # other file types are not ours to format or lint
     esac
   done
