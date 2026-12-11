@@ -1,6 +1,6 @@
 ---
 name: new-repo
-description: Use when someone wants a new code project set up properly, or an existing folder of code turned into one, with git, tests and automatic checks (format, lint, tests with coverage, secret scan), picked to suit their machine and language, and optionally put on a code host such as GitHub with CI.
+description: Use when someone wants a new code project set up properly, or existing code (their own, or a kit's or board's sketches) turned into one, with git, tests and automatic checks (format, lint, tests with coverage, secret scan), picked to suit their machine and language, and optionally put on a code host such as GitHub with CI.
 ---
 
 <!-- Change this file where it came from (its repository), not in an installed copy. -->
@@ -11,21 +11,21 @@ Guide the owner as `../start-here/guiding.md` says. This needs git and a languag
 
 Files next to this one: `pipeline.md` (the checks as jobs, how to pick a tool for each, common options per language, and how they fit a machine that already runs checks of its own) and `examples/python-mise-uv/` (one complete, tested example).
 
-If you don't know yet, ask what the project is for, in a line (it heads `AGENTS.md`), and its language (default: one the machine has). There are five steps. Say where you are as you go ("step 3 of 5: tests").
+If you don't know yet, ask what the project is for, in a line (it heads `AGENTS.md`), and its language (default: what their code is in, or one the machine has). The sections below are what to cover, not a script.
 
-## 1. Pick the tools for each check
+## Pick the tools for each check
 
 Say: "Every project gets a few automatic checks that catch mistakes. I'll pick programs for them that suit your computer." Offer to explain the checks.
 
 Use `pipeline.md`. For each job, propose one tool with one plain sentence on why, and list what it would install. Ask for one yes to the whole list, install, and write the choices in `TOOLS.md` at the top of the project (the template is in `pipeline.md`). If something can't be installed, say so plainly and pick another option; `pipeline.md` says how a fallback must behave.
 
-For a Python project where mise installs, `examples/python-mise-uv/` already does all of this: offer it as the default, copy it as the starting point, then add its `TOOLS.md` and `AGENTS.md` (step 2).
+For a Python project where mise installs, `examples/python-mise-uv/` already does all of this: offer it as the default, copy it as the starting point, then add its `TOOLS.md` and `AGENTS.md` (below).
 
-## 2. Turn the folder into a git repository
+## Turn the folder into a git repository
 
-Say: "Next I'll turn this folder into a git repository, so every version of every file is kept." Offer to explain git. Use the folder you were started in if it's empty or holds the owner's code (or a `team/` folder from an agent team's plan-only start: add `/team/` and `/.team-setup/` to `.gitignore` so the team's notes stay out of `main`); otherwise ask where. Then:
+Say: "Next I'll turn this folder into a git repository, so every version of every file is kept." Offer to explain git. Use the folder you were started in if it's empty or holds the owner's code (or a `team/` folder from an agent team that started in documents: add `/team/` and `/.team-setup/` to `.gitignore` so the team's notes stay out of `main`); otherwise ask where. If their code lives somewhere else (a kit's download, an IDE's sketch folder), copy it in and leave the original alone. Then:
 
-1. `git init -b main`, and set git's name and email if they are missing.
+1. `git init -b main`, and set git's name and email if they are missing (any name and email work locally; before the first push to a code host, offer the host's private no-reply address).
 2. Write a `.gitignore` for the language.
 3. Add the jobs, a `doctor`, the git hooks (in `.githooks/`), `TOOLS.md` and an `AGENTS.md` (below), and make the first commit on `main`.
 4. Run `doctor --fix`, which turns the hooks on (`git config core.hooksPath .githooks`) and sets `git config merge.ff false` and `git config pull.ff only`. Turning them on after the first commit means the first commit doesn't need tests that don't exist yet.
@@ -45,19 +45,19 @@ Tell them in one line that `doctor --fix` is the command to run whenever somethi
 - Tools and why we picked them: `TOOLS.md`. Something broken? `<doctor command> --fix`.
 ```
 
-## 3. Tests, and the checks at work
+## Tests, and the checks at work
 
 Say: "Now a tiny piece of code with tests, so you can see the checks catch a mistake." Offer to explain tests and the checks. The checks run at four moments: after each edit the agent runs `fmt <file>` and `lint <file>`; before each commit git runs `check` and `audit`, and a failure stops the commit; before each merge into `main` git runs them again; and on each pull request the code host runs the same checks. The `pre-commit` hook also refuses commits made straight on `main`, so every change goes on a branch first (`pipeline.md` has the details).
 
-Write one small piece of code with its tests on a branch (`git switch -c first-code`): the owner's own first piece if it's small, or a stand-in. Run `check` with the owner watching, and show the green result. Then, unless they already know tests, break one on purpose, show it fail, and put it back: seeing a red check once makes the rest make sense. Commit, then merge it into `main` (`git switch main`, `git merge --no-edit first-code`, `git branch -d first-code`) so the owner sees the checks run again.
+Write one small piece of code with its tests on a branch (`git switch -c first-code`): a small piece of the owner's own, or a stand-in. For board code, test logic that runs on the computer (`pipeline.md`). Run `check` with the owner watching, and show the green result. Then, unless they already know tests, break one on purpose, show it fail, and put it back: seeing a red check once makes the rest make sense. Commit, then merge it into `main` (`git switch main`, `git merge --no-edit first-code`, `git branch -d first-code`) so the owner sees the checks run again.
 
-## 4. Put it online, if the owner wants a code host
+## Put it online, if the owner wants a code host
 
 Ask whether they'd like the project online on a code host such as GitHub (default: not yet), and offer to explain what that gives them. Ask even if they said to skip questions, because it creates something in their account. If yes: they create an account themselves if they need one; you create an empty repository (private is a fine default), connect it, push `main`, and add the CI workflow for the chosen jobs on a branch, as the project's first pull request. Show the check running there, then merge it. Optional, and the owner's call: make the check required, so nothing can merge while it is red. Without a code host, the git hooks are the gate and work stays on local branches.
 
-## 5. Day to day
+## Day to day
 
-Tell the owner, in two or three lines, how a change goes from here: a branch, small commits with tests, the checks, a merge into `main` (with a pull request, if there's a code host). If they want help working on it later, open an agent in the folder and say what they'd like; `AGENTS.md` tells it how. If the work grows into several parts that run for weeks, `../agent-team/SKILL.md` adds a team to this project.
+Tell the owner, in two or three lines, how a change goes from here: a branch, small commits with tests, the checks, a merge into `main` (with a pull request, if there's a code host). If they want help working on it later, open an agent in the folder and say what they'd like; `AGENTS.md` tells it how. If it grows into several parts that run for weeks, `../agent-team/SKILL.md` can add a team.
 
 ## Git, the few commands that matter
 

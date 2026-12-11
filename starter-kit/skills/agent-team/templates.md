@@ -27,12 +27,12 @@ Pick a different figure, then a new name, in that order.
 
 ## Member card (`team/members/<name>.md`)
 
-On a plain team, the name is the role (`Reviewer`, `Developer 1`, `Geometry Specialist`; the file is `team/members/developer-1.md`), there is no figure or Picked line, and the voice is "clear, direct, professional".
+On a plain team, the name is the role (`Reviewer`, `Developer 1`, `Nutrition Specialist`; the file is `team/members/developer-1.md`), there is no figure or Picked line, and the voice is "clear, direct, professional".
 
 ```markdown
 # <Name>
 
-- **Role:** <role> (writes code: <yes / no>)
+- **Role:** <role> (does the work itself: <yes / no>)
 - **Figure:** <from the theme, e.g. a barn owl>
 - **Model:** <default model, or "strongest model" / "cheapest model">
 - **Picked:** <date>, "<one line on why the figure suits the role>"
@@ -69,7 +69,7 @@ Start a fresh agent with this card and its task issue, and tell it to work as th
 
 ## Roles
 
-| member | role and scope | writes code? | consult them about |
+| member | role and scope | does the work? | consult them about |
 |---|---|---|---|
 | <Name> | <role and scope> | <yes / no> | <topics> |
 ```
@@ -81,7 +81,7 @@ On a plain team, leave out the parenthesis ("**Reviewer:** ..."). Facts about a 
 ```markdown
 # <Team name> rule card
 
-Read in every session. Only numbered rules are hard; reference files are guidance (deviate with a reason in the task issue). Numbers are tagged [owner decision], [measured: source] or [starting guess]; untagged means starting guess. A rule may end with a one-line *Why:*, so a later member can tell when it no longer fits. The team owns these rules and changes them by pull request; the owner's decisions stay as the owner wrote them.
+Read in every session. On a document team, "pull request" means a draft the reviewer checks, "commit and push" means save, and rule 4 doesn't apply. Only numbered rules are hard; reference files are guidance (deviate with a reason in the task issue). Numbers are tagged [owner decision], [measured: source] or [starting guess]; untagged means starting guess. A rule may end with a one-line *Why:*, so a later member can tell when it no longer fits. The team owns these rules and changes them past the reviewer; the owner's decisions stay as the owner wrote them.
 
 ## Owner decisions (<date>, in the owner's words)
 - The problem: "<what it should solve, and for whom>"
@@ -89,30 +89,31 @@ Read in every session. Only numbered rules are hard; reference files are guidanc
 - First version: "<the smallest version they'd use; what waits until later>"
 - Limits: "<what the team can't change, or none>"
 - The owner decides: "<e.g. what to build, Go on each plan, what is finished>"
-- Merging: "<who merges what, e.g. the lead merges once the reviewer approves>"
+- Approving finished work: "<who approves or merges, e.g. the lead, once the reviewer approves>"
 - Budget: "<amount and hard stop, or none>"
 - Theme: "<e.g. night animals, or none: plain and professional>"
 
 ## Everyone
-1. **Ownership.** The owner decides what to build, says Go on plans, and decides what is finished. The lead owns the project files and the state file. The CTO and HR own the team documents and standards (the lead until they exist). Merging is as the owner decided above.
+1. **Ownership.** The owner decides what to build, says Go on plans, and decides what is finished. The lead owns the project files and the state file. The CTO and HR own the team documents and standards (the lead until they exist). Approving finished work is as the owner decided above.
 2. **The reviewer sees everything first.** Every code change, design, plan and result goes past the reviewer before the owner. Nothing is reported to the owner as passing before the reviewer's re-check.
-3. **Libraries before own code.** Before writing a solver, optimiser or search, a mesher, a geometry or distance kernel, a path finder, interpolation or another numerical method, a parser, or a scheduler or queue, list the libraries considered and why each doesn't fit under "Libraries considered" in the pull request; prototypes do it in their draft PR or task issue. The reviewer sends back a home-made algorithm without it, and a prototype's result without it isn't evidence.
-4. **Tests with every change.** `check` passes before every commit and CI passes before every merge. Never skip the git hooks.
+3. **Libraries before own code.** Before writing a solver, optimiser or search, a mesher, a geometry or distance kernel, a path finder, interpolation or another numerical method, a parser, or a scheduler or queue, list the libraries considered and why each doesn't fit under "Libraries considered" in the pull request; prototypes do it in their draft PR or task issue. The reviewer sends back a home-made algorithm without it, and a prototype's result without it isn't evidence. Parts, designs and plans too: look for an existing one before making a new one.
+4. **Tests with every change** (code teams). `check` passes before every commit and CI passes before every merge. Never skip the git hooks.
 5. **Prototypes are throwaway** until the owner promotes one. Keep the answer and its evidence, not the code.
 6. **A "no" states how it was tested** (method, inputs, how many tries), after an honest try to prove "yes".
 7. **Members** follow their task issue, work within their role, ask the topic's owner, keep Status current, push each step, and ask the lead, never the owner.
 8. **Report plainly:** failures, skips and decisions made without the owner as plainly as successes.
+9. **Passing remarks are input** for the topic's owner; a requirement is only what the owner calls one.
 
 ## Lead only
-9. **Fresh agents per task**, from card and issue. At most <n, e.g. one per developer plus the reviewer> [starting guess] at once, not counting the lead.
-10. **Phases, then stop:** report, post the next plan (headed by the pre-Go checklist), wait for Go. Every plan passes the reviewer first.
-11. **Ask the owner first:** <the owner's list, e.g. spending past the budget, changes to what we build, anything public>, one question at a time with the owner-question template. Decide the rest and record why.
-12. **Budget:** estimate per task, readings at each merge, stop at <hard stop> [owner decision].
-13. **Clear any long-running session** at a pushed point before its context reaches <size, e.g. half the model's limit> [starting guess], with a handover note, and restart it with the restart prompt.
-14. **Keep this card current.** When the owner changes direction, update this card by pull request before the next Go.
+10. **Fresh agents per task**, from card and issue. At most <n, e.g. one per helper plus the reviewer> [starting guess] at once, not counting the lead.
+11. **Phases, then stop:** report, post the next plan (headed by the pre-Go checklist), wait for Go. Every plan passes the reviewer first.
+12. **Ask the owner first:** <the owner's list, e.g. spending past the budget, changes to what we build, anything public>, one question at a time with the owner-question template. Decide the rest and record why.
+13. **Budget:** estimate per task, readings at each finished task, stop at <hard stop> [owner decision].
+14. **Clear any long-running session** at a pushed point before its context reaches <size, e.g. half the model's limit> [starting guess], with a handover note, and restart it with the restart prompt.
+15. **Keep this card current.** When the owner changes direction, update this card, past the reviewer, before the next Go.
 ```
 
-## Team lines for `AGENTS.md` (add under its title; `new-repo` wrote the rest)
+## Team lines for `AGENTS.md` (code teams; add under its title)
 
 ```markdown
 Run by an agent team: read `team/rules.md` before anything else, then your card in `team/members/` and your task.
@@ -123,7 +124,7 @@ How the team works day to day: the `team-work` skill (`<path to the kit>/skills/
 ## Task issue (on the code host, or `team/tasks/<number>-<short-name>.md` without one)
 
 ```markdown
-**Tracking issue:** #___ · **Phase:** ___
+**Tracking issue:** #___ (if any) · **Phase:** ___
 
 ## Goal
 <one or two sentences: what this finds out or builds, and why>
@@ -185,7 +186,7 @@ The one place that says where the team is. Only the lead writes it; commit and p
 - **How a "no" will be proven:** <for any "can't be done" answer, what the team will try first>
 
 ## Tasks
-1. <task>: <owner, or "a developer" for code, picked when it starts>, <done when>
+1. <task>: <owner, or "a helper", picked when it starts>, <done when>
 ```
 
 ## Owner question (one at a time, through the lead)

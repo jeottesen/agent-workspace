@@ -1,52 +1,65 @@
 ---
 name: start-here
-description: Use when someone wants help getting something done with software or code but hasn't decided what to build or how, or asks where to start, such as "I want an app for my business", "can you help me make...", "I want to do something with code". Asks what they're trying to do, offers what fits, easiest first, and sets up only the one they pick. Not for work inside an existing codebase, or for someone who has already named the setup they want, such as a repo with checks or an agent team; use machine-setup, new-repo or agent-team directly.
+description: Use when someone brings a problem or goal and hasn't decided what to build or how, or asks where to start, such as "I want a workout plan I'll stick to", "I can't keep track of my dog walks", "I have an Arduino kit and don't know where to begin", "I want an app for my business". Talks it through, looks at what they already have, offers what fits, easiest first, and sets up only what they pick. Not for work inside an existing codebase, or when the person has already named exactly what they want (a repo with checks, an agent team); use that skill directly.
 ---
 
 <!-- Change this file where it came from (its repository), not in an installed copy. -->
 
-# Start here: find out what they need, then the easiest thing that does it
+# Start here: talk it through, then the easiest thing that works
 
-People often ask for more than they need. Someone who says "I want an app for my dog-walking business" may need a shared list and a calendar, not an app, a repository or a team. So find out what they're trying to do, offer what fits, easiest first, and build only the one they pick.
+People come with a problem, not a spec: "I want a workout plan I'll actually stick to", "I can't keep track of which dogs I've walked", "I have no idea what this robot car kit is doing". They often ask for more than they need. Talk it through like a helpful friend who knows the tools, find what they already have, offer what fits, easiest first, and build only what they pick.
 
-Guide them as `guiding.md`, next to this file, says: one question at a time, a default with each, offer to explain, never talk down. The person is the **owner** of the work.
+Guide them as `guiding.md`, next to this file, says. The person is the **owner** of the work. If they've already said exactly what they want, skip the talk and do it. If `team/setup-progress.md` exists, an agent team's setup was paused: carry on with `../agent-team/SKILL.md`.
 
-**If they've already said what they want set up** ("a Python repo with checks and a two-developer agent team"), skip the questions: go to step 3. Each part asks only what it needs. If `team/setup-progress.md` exists, an agent team's setup was paused: go straight to `../machine-setup/SKILL.md` and `../new-repo/SKILL.md` if there's no git repository yet, then `../agent-team/SKILL.md`, which carries on from that file.
+## Talk it through
 
-## 1. Ask what they're trying to do
+React to what they said before you ask anything. Then ask only what their message hasn't answered, one question at a time, each with a default. Listen for:
 
-Ask only what their first message hasn't answered, one question at a time (or batched, if they ask for that):
+- **Something you don't know.** If they name a method, product or term you don't recognise, or that could mean several things, say so and ask what they read, or look it up. Don't guess. Ask this before anything else, and if nobody can pin it down, work from what they mean by it and say so.
+- **Several goals in one message.** "Stay in shape, lose what I gained last year, and stick to it" is three. Name them back, and ask which matters most, or whether they belong together.
+- **What they had in mind, and what they've tried.** "What were you thinking?" and "What have you tried, and where did it break down?" What broke ("I can't keep up with entering it in different places") is often the real problem, and the answer has to beat it.
+- **How they'll know it worked,** when that isn't plain: something they can check (three workouts a week for a month, no dog missed, the car drives a square). If they aren't sure, propose one from their words. Build the check into what you make: a tick box, a log, a test.
+- **A workflow or a tool.** When it isn't clear, ask: "Do you want a better routine with apps you already use, or something built that does the work for you?"
 
-1. **"What are you trying to do, and for whom?"** Then: **"How do you handle it today?"** Today's way shows what the result has to beat, and is often most of the answer.
-2. **"How will you know it worked?"**, when that isn't plain already. Aim for something they can check: a task done, a number, a screen. If they aren't sure, propose one from their words and read it back. If it hangs on a word that could mean two things (what counts as "late"), ask what they mean.
+When an answer is a solution ("an app that..."), ask once what it would let them do that they can't now. When they have nothing in mind ("something cool with code"), ask once what they're into, or what dull thing they do by hand, and offer a few small ideas they could finish in a sitting; if they shrug, pick one and start.
 
-Each question is about the problem and the result, not a solution. When an answer is a solution ("an app that..."), ask once what it would let them do that they can't now. Read the problem and the result back in two lines. If the options depend on what they have (a phone, apps they use), ask; look at the machine (`../machine-setup/SKILL.md`) only when a pick needs it.
+Read the problem and the result back in two lines before you offer anything.
 
-**When they have nothing particular in mind** ("idk, something cool with code"), don't keep asking. Ask once what they're into, or what dull thing they do by hand. Then offer a few concrete ideas from that, each small enough to finish in a sitting ("a script that sorts your downloads folder by type"), and let them pick or change one. If they shrug again, pick one, say why, and start: something that works is the result.
+Keep advice general where health, money or safety is involved, and suggest a professional for anything personal (a new training plan with an injury or health condition). For anything that moves, launches or heats up near people or pets, agree a safe limit with them first.
 
-## 2. Offer the options that fit, easiest first
+## Use what they already have
 
-Offer only the options that really fit their answer, ranked by how hard each is and how long it takes. There's no set number. When one is clearly right, recommend it alone, say why in a sentence, and name the next step up in one line. Otherwise give each option one line: what it gets them, how hard it is, how long it takes and what it needs. Then recommend one, and let them pick.
+Before you suggest anything new, look at what's there:
 
-The kinds of option, easiest first; a guide to what to consider, not a menu to recite:
+- **The integrations your agent can see:** connectors or tools for their documents, calendar, mail, notes or tasks. If one fits, say so ("you've got a docs tool connected; the plan could live there"). Ask before reading or changing anything in it.
+- **Apps they already use,** on their phone or computer.
+- **What they own:** hardware (a kit, a board, a 3D printer), code, instructions or docs. Ask what it is and which model, then where the code and docs are.
+- **Their computer,** only when an option needs it (`../machine-setup/SKILL.md`).
 
-| option | when it fits | rough effort |
+## Offer what fits, easiest first
+
+Offer only the options that really fit, easiest first. When one is clearly right, recommend it alone, say why in a sentence, and name the next step up in a line. Otherwise give each one line (what it gets them, effort, what it needs), recommend one, and let them pick. A guide, not a menu to recite:
+
+| option | when it fits | rough effort (say any money cost too) |
 |---|---|---|
-| **Just an answer** | they need to know something or decide something: advice, an explanation, a comparison | minutes, nothing built |
-| **An app they already have, or a common one** | a list, notes, calendar, booking page, spreadsheet, form, reminder or the computer's own bulk rename already does it | minutes, maybe an account |
-| **An app plus a small automation** | the app nearly does it, but something repeats: a reminder, a shortcut, a spreadsheet formula, a calendar rule | under an hour |
-| **A small script** | a task on their own computer: rename files, tidy data, fetch something | an hour or an afternoon; often the machine's own shell will do |
-| **A project with tests** | something they'll keep changing, or that others will use | an hour or two to set up; needs git |
-| **A project with an agent team** | work with several parts that runs for weeks, where planning and review pay off | an afternoon to set up; runs as long as the work does |
+| **Just an answer** | they need to know or decide something: advice, an explanation, a plan written out | minutes |
+| **What they already have** | a connected doc or calendar, an app they use, or a common one does it | minutes |
+| **An app plus a small automation** | the app nearly does it, but something repeats: a reminder, a form that fills a sheet, a formula | under an hour |
+| **A small script** | a task on their own computer: rename files, tidy data | an hour or an afternoon |
+| **A project with tests** | code they'll keep changing or share, including code for a board | an hour or two; needs git (more for a board) |
+| **An agent team** | several goals or parts, work that runs for weeks; in documents or in code | an afternoon to set up |
 
-Prefer what they already use over something new, and a well-known tool over building one. Say plainly when building something is more than they need: "a shared calendar does this today; an app would take weeks and do the same thing." If what they need can't be done safely or well by any option, say so.
+Prefer what they already use over something new, and a well-known tool or an existing design over building one. Say plainly when building is more than they need: "a shared sheet on your phone does this today; an app would take weeks to do the same." If no option can do it safely or well, say so.
 
-## 3. Do the one they pick
+**Offer a team only when it helps,** never by default, and say why and what it costs, in their terms: "You've named three goals: getting fit, losing the weight and sticking with it. I could set up a small team of AI agents for that: one plans the workouts, one tracks the weight goal at your weekly check-in when you open it, and a reviewer checks their work before you see it. They only work when you ask them to, but it's more setup than just me, and a team uses several times the agent usage of one chat. Want that, or start simple?" Use only the goals they named.
 
-- **Just an answer:** give it, plainly.
-- **An app, or an app plus a small automation:** say which app and why, help them set it up step by step, and write any formula, shortcut or rule for them. Don't build what the app already does.
-- **A small script:** use the machine's own shell or a language it already has (`../machine-setup/SKILL.md` looks, and installs one only if needed, with their yes). Write it with a comment at the top saying how to run it, run it with them, and show the result. If it changes, moves or deletes their files, have it show what it would do first, and try it on a copy before the real thing. Offer to keep it in a repository (`../new-repo/SKILL.md`) only if they'll keep changing it.
+## Do the one they pick
+
+- **Just an answer:** give it plainly. If it's a plan they'll keep, offer to put it in a connected doc tool or a file.
+- **What they have, or an app plus a small automation:** say which and why, set it up with them, and write any formula, form or rule for them. Where a piece isn't connected to your agent, give them short steps to do on their own device, then try it once together (one test entry) and check it arrived. Don't build what the app already does.
+- **A small script:** the machine's own shell or a language it has (`../machine-setup/SKILL.md` looks). Put how to run it in a comment at the top, run it with them, and show the result. If it changes, moves or deletes files, have it show what it would do first, and try it on a copy.
+- **Code or hardware they already have:** if they'd like, explain what the existing code does, part by part, before changing anything. Then `../machine-setup/SKILL.md` and `../new-repo/SKILL.md` put their code in a project with checks (copied in, original kept); for someone who just wants to tinker, git and a compile check may be enough to start. For a part to build or print, search for existing designs first (open model libraries, the kit maker's add-ons), and adapt one before designing new.
 - **A project with tests:** `../machine-setup/SKILL.md`, then `../new-repo/SKILL.md`.
-- **A project with an agent team:** `../machine-setup/SKILL.md`, then `../new-repo/SKILL.md`, then `../agent-team/SKILL.md`. Carry their answers from step 1 over: they become the team's first owner decisions, so no part asks them again. If git can't be installed now, go straight to the plan-only start in `../agent-team/SKILL.md`.
+- **An agent team:** `../agent-team/SKILL.md`, carrying over what they've told you, so nothing is asked twice.
 
-Before a multi-part pick, say the parts in one line ("first your computer, then the project, then the team"), and say where you are as you go. When they're done, say in one line what they'd do if they outgrow it.
+When they're done, say in a line what they'd do if they outgrow it.
