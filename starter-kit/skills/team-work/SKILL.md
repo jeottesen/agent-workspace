@@ -19,7 +19,7 @@ Code lives on `main`, each change on its own branch. The team's notes live on th
 
 ## The loop, for one piece of work
 
-1. **The owner says what they want.** The lead turns it into a plan in `team/plans/`, headed by the pre-Go checklist (what it's for, permissions it may need, an estimate with a cut line, clear points, how a "no" will be proven): small tasks, each with one owner, its own branch and its own files where possible, and what "done" means.
+1. **The owner says what they want.** The lead turns it into a plan in `team/plans/`, headed by the pre-Go checklist (what it's for, permissions it may need, an estimate with a cut line, clear points, how a "no" will be proven): small tasks, each done by one member, its own branch and its own files where possible, and what "done" means.
 2. **The reviewer passes the plan,** then the owner says "Go". The owner is asked only after the reviewer has passed it.
 3. **Each task gets a task issue** (on the code host, a file in `team/tasks/` without one, or a doc in the `tasks` folder on a Docs team): goal, brief, budget, done-when, outputs, and a Status section the member keeps current. The issue is the member's brief and memory. Templates for this and everything else: `team/templates.md`.
 4. **The member is started fresh** from its card and the task issue, and works on its own branch (`git switch -c <short-task-name>`). Tasks go to whichever developer is free, in any area; the brief names the specialists to ask, or the lead if the team has none for that field.
@@ -35,9 +35,9 @@ Code lives on `main`, each change on its own branch. The team's notes live on th
 
 - **Libraries before own code** (rule 3 on the rule card, which a Docs team words for methods). Look at what the project already uses, then the field's standard tools, and ask the field's specialist (or the lead). "Avoids a dependency" is not a reason by itself. A few lines of textbook formula isn't an algorithm; a loop that iterates to an answer is.
 - **The reviewer sees everything first:** every change, plan and result, before the owner.
-- **Ask the topic's owner, don't guess.** A member about to rely on something outside its role asks one short question of the member who owns it (started fresh from its card) and records the question and answer in the task issue; the member answers the way its card's *When consulted* line says. A question is a consult; real work becomes a task.
+- **Ask the member who owns the topic, don't guess.** A member about to rely on something outside its role asks one short question of the member who owns it (started fresh from its card) and records the question and answer in the task issue; the member answers the way its card's *When consulted* line says. A question is a consult; real work becomes a task.
 - **Ask the lead, not the owner.** Members bring questions to the lead; the lead takes to the owner only what the owner decides, one question at a time, using the owner-question template (the question, why only they can answer, options, a pick, what waits on it).
-- **Passing remarks are input.** Something the owner mentions in passing goes to whoever owns that topic, who decides. A requirement is what the owner calls one.
+- **Passing remarks are input.** Something the owner mentions in passing goes to the member who owns that topic, who decides. A requirement is what the owner calls one.
 - **Report plainly.** Failures, skipped checks and decisions made without the owner are reported as plainly as successes.
 - **Every result can be reproduced.** The command or script that produced a number lives in the repository, not in a temporary folder; on a Docs team, its sheet or source is in the folder.
 
@@ -50,7 +50,7 @@ A Docs team's tools are Docs and Sheets; ask the owner before using anything els
 3. Ask the owner before installing anything on their machine or using a new app or connector. Adding a package to the project's own dependencies goes through the pull request like any change.
 4. Record the choice and its reason in `TOOLS.md` and in the pull request.
 
-If a tool can't be installed here, the git hooks fail closed and say so. A fallback that skips a check must be asked for and prints DEGRADED, and CI must still pass before merging.
+If a tool can't be installed, follow "When a tool can't be installed" in `../new-repo/pipeline.md`.
 
 ## Running the team (the lead)
 
@@ -64,5 +64,5 @@ If a tool can't be installed here, the git hooks fail closed and say so. A fallb
 
 - **The state file** (`team/state.md`), written only by the lead: the current phase and its deadline, the budget so far, a Running table (what, who, command, where the output goes, what done looks like, the result), outages, and short timestamped log entries. Commit and push it (from inside `team/`) before starting anything it records, because a restart reads only what is pushed. Move finished phases to `team/state-archive.md` at each stop.
 - **Keep the rules current.** When the owner changes direction, the rule card is updated past the reviewer before the next Go, so a passing change of mind doesn't get lost or harden by accident.
-- **Planned clear.** When a long-running session's context grows large (well before the model's limit, for example half of it), it writes a handover note (what is running, what waits, the next step, what to read first; template in `team/templates.md`, saved as `team/handovers/<member>.md`), pushes everything, and is restarted fresh with the restart prompt from `team/templates.md`: it reads its card, the note and the end of the state file, says which model it's on, and has the restart logged (the lead logs it; anyone else asks the lead). Two long-running members (say the lead and the CTO) can restart each other.
+- **Planned clear.** When a long-running session's context grows large (well before the model's limit, for example half of it), it writes a handover note (what is running, what waits, the next step, what to read first; template in `team/templates.md`, saved as `team/handovers/<member>.md`), pushes everything, and is restarted fresh with the restart prompt from `team/templates.md`: it reads its card, the note and the end of the state file, says which model it's on, and has the restart logged (the lead logs it; anyone else asks the lead). Two long-running members (say the lead and the reviewer) can restart each other.
 - **Recovery.** After a crash or a usage-limit stop, the lead restarts itself with the restart prompt, reads the end of the state file and the open task issues' Status sections, checks every row of the Running table for work that stopped (each gets a line under Outages and is restarted or re-planned), and resumes from the last pushed point. Nothing lives only in a session's head.

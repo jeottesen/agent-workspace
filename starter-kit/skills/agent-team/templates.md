@@ -36,7 +36,7 @@ On a plain team, the name is the role (`Reviewer`, `Developer 1`; the file is `t
 
 - **Role:** <role> (does the work: <yes / no>)
 - **Figure:** <from the theme, e.g. a barn owl>
-- **Model:** <default model, or "strongest model" / "cheapest model">
+- **Model:** <default model, or a stronger or lighter one>
 - **Picked:** <date>, "<one line on why the figure suits the role>"
 
 ## About (as on the team page)
@@ -49,13 +49,15 @@ On a plain team, the name is the role (`Reviewer`, `Developer 1`; the file is `t
 
 ## Job
 
-- <what it owns, in a few bullets>
-- <who it consults, and who consults it>
+- **Owns:** <what it owns, in a few bullets>
+- **Decides alone:** <...>; **takes to the lead:** <...>
+- **Hands off:** <what, to whom, when, e.g. a pull request to the reviewer, Status updated>
+- **Consults / consulted by:** <...>
 - **When consulted:** <how it answers, e.g. briefly, in the asker's task issue, saying what it checked and what it's guessing>
 
 ## Starting this member fresh
 
-Start a fresh agent with this card and its task issue, and tell it to work as this member: same name, voice and job (and figure, on a themed team). Its memory of earlier work is its task issues and the reports.
+The lead starts a fresh agent with this card and its task issue, and tells it to work as this member: same name, voice and job (and figure, on a themed team). Its memory of earlier work is its task issues and the reports.
 ```
 
 ## Team page (`team/README.md`)
@@ -100,16 +102,16 @@ Read in every session. Only numbered rules are hard; reference files are guidanc
 1. **Ownership.** The owner decides what to build, says Go on plans, and decides what is finished. The lead owns the plan and the state file. The CTO and HR own the team's notes and standards (the lead until they exist). Merging is as the owner decided above.
 2. **The reviewer sees everything first.** Every change, plan and result goes past the reviewer, checked against its task brief, before the owner. Nothing is reported to the owner as passing before the reviewer's re-check.
 3. **Libraries before own code.** Before writing a solver, optimiser or search, a mesher, a geometry or distance kernel, a path finder, interpolation or another numerical method, a parser, or a scheduler or queue, list the libraries considered and why each doesn't fit under "Libraries considered" in the pull request; prototypes do it in their draft PR or task issue. The reviewer sends back a home-made algorithm without it.
-4. **Tests with every change.** `check` passes before every commit and CI, with a code host, passes before every merge. Never skip the git hooks.
+4. **Tests with every change.** `check` passes before every commit; with a code host, CI passes before every merge. Never skip the git hooks.
 
 *On a Docs team, rules 3 and 4 are these instead; drop the two above:*
 3. **Known methods first; general advice only.** A well-known program or template before a home-made one. On health or money, advise generally and suggest a professional in one line; never ask about the owner's health.
 4. **Proposed first.** Every change waits as suggestions or in a "Proposed" section until the reviewer passes it and <who accepts changes> takes it in. Work only inside <folder>.
 5. **Prototypes are throwaway** until the owner promotes one. Keep the answer and its evidence, not the code.
 6. **A "no" states how it was tested** (method, inputs, how many tries), after an honest try to prove "yes".
-7. **Members** follow their task issue, work within their role, ask the topic's owner, keep Status current, push each step, and ask the lead, never the owner.
+7. **Members** follow their task issue, work within their role, ask the member who owns the topic, keep Status current, push each step, and ask the lead, never the owner.
 8. **Report plainly:** failures, skips and decisions made without the owner as plainly as successes.
-9. **Passing remarks are input** for the topic's owner; a requirement is only what the owner calls one.
+9. **Passing remarks are input** for the member who owns the topic; a requirement is only what the owner calls one.
 
 ## Lead only
 10. **Fresh agents per task**, from card and issue. At most <n, e.g. one per developer plus the reviewer> [starting guess] at once, not counting the lead.
@@ -199,7 +201,7 @@ The one place that says where the team is. Only the lead writes it; commit and p
 - **How a "no" will be proven:** <for any "can't be done" answer, what the team will try first>
 
 ## Tasks
-1. <task>: <owner, or "a developer", picked when it starts>, <done when>
+1. <task>: <member, or "any developer", picked when it starts>, <done when>
 ```
 
 ## Owner question (one at a time, through the lead)
@@ -229,7 +231,5 @@ Saved as `team/handovers/<member>.md`, each new note replacing the last, and com
 ## Restart prompt (paste into a fresh agent)
 
 ```text
-You are <Name>, the <role> of <team name> (on a plain team: "You are <Name>, of <team name>.", for example "You are Developer 1, of the Book Club team."). Read, in order: `team/rules.md`, your card `team/members/<name>.md`, your handover note `team/handovers/<name>.md`, the end of `team/state.md`, and your open task issues. First say which model you are running on; if it isn't the one on your card, stop and tell the owner. Then have the restart logged in the state file (the lead logs it; anyone else asks the lead), and the lead checks the Running table for anything that stopped while no one was watching. Carry on from the next step in the handover note.
+You are <Name>, the <role> of <team name> (on a plain team: "You are <Name>, of <team name>.", for example "You are Developer 1, of the Book Club team."). Read, in order: `team/rules.md`, your card `team/members/<name>.md`, your handover note `team/handovers/<name>.md`, the end of `team/state.md`, and your open task issues. First say which model you are running on; if it isn't the one on your card, stop and say so (the lead tells the owner; anyone else tells the lead). Then have the restart logged in the state file (the lead logs it; anyone else asks the lead), and the lead checks the Running table for anything that stopped while no one was watching. Carry on from the next step in the handover note.
 ```
-
-After a usage-limit stop or a crash, the lead restarts itself with this first, then checks every row of the Running table: anything that stopped gets a line under Outages and is restarted or re-planned.

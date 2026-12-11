@@ -1,6 +1,6 @@
 # The pipeline: jobs, not one fixed set of tools
 
-A pipeline is the few automatic checks that keep a project's code tidy, tested and free of leaked passwords. Which programs do each job depends on the machine and the language, so they're picked at setup, by looking at what the machine already has, and picks again whenever a task needs something new or a tool won't work on that machine. What stays the same everywhere is the **jobs** and their **names**.
+A pipeline is the few automatic checks that keep a project's code tidy, tested and free of leaked passwords. Which programs do each job depends on the machine and the language, so they're picked at setup, by looking at what the machine already has, and picked again whenever a task needs something new or a tool won't work on that machine. What stays the same everywhere is the **jobs** and their **names**.
 
 ## The jobs
 
