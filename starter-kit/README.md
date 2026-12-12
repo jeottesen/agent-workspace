@@ -6,7 +6,7 @@ Skills that set up a small team of AI agents for a longer project with several p
 
 ## Start
 
-1. **Get the kit.** On the kit's GitHub page, press **Code**, then **Download ZIP**, and unzip it somewhere you'll keep it.
+1. **Get the kit.** On the repository's GitHub page, press **Code**, then **Download ZIP**, and unzip it somewhere you'll keep it. The kit is the `starter-kit` folder inside.
 2. **Open your agent** in your project's folder, or an empty one (any agent that can read and write files and run commands; for Google Docs, one with a Google Drive connector).
 3. **Say:**
 

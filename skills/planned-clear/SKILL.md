@@ -3,7 +3,7 @@ name: planned-clear
 description: Use when a long-lived session should be cleared on purpose (context past about 300k tokens, a phase or task stop, or the owner asks), when reviving a session after such a clear, or when a fresh session finds a logged planned clear or handover note.
 ---
 
-<!-- Managed in jeottesen/claude-workspace: change it by PR, not here. -->
+<!-- Change this file where it came from (its repository), not in an installed copy. -->
 
 # Planned clear: hand over, clear, revive
 
@@ -12,7 +12,7 @@ A planned clear resets a session on purpose so its context stops growing. It is 
 
 ## When
 
-- Context past about 300k tokens (`get_session`, `external_metadata.context_usage.used_tokens`), at the next pushed point. This skill is the one place that number lives.
+- Context past about 300k tokens (read it from your tool's session info where it shows one, for example `get_session`'s `external_metadata.context_usage.used_tokens` in Claude Code remote sessions), at the next pushed point. This skill is the one place that number lives.
 - A phase or task stop, before a long pause, or when the owner asks.
 - Subagents: a new task gets a fresh agent, and one that passes the limit mid-task is replaced by a fresh one at a pushed point (`supervising` skill).
 
@@ -46,10 +46,10 @@ Expected model: [model]. Confirm your model before anything else.
 
 ## 3. After the revive (the revived session)
 
-1. **Model check:** `get_session` with no id; `configured_model`, `session_context.model` and `external_metadata.last_served_model` should match the expected model. If they differ, or no model was named, tell the owner which model you're on before working.
+1. **Model check:** read the model you run on from your tool's session info (for example `get_session` with no id in Claude Code remote sessions: `configured_model`, `session_context.model` and `external_metadata.last_served_model`); it should match the expected model. If they differ, or no model was named, tell the owner which model you're on before working.
 2. Read in the given order and check the notes against `git log` and the issues before relying on them.
 3. Log the revive (time, model) where the handover was written.
 
 ## Usage
 
-Claude can't read the usage meter. Estimate work in % of the week and ask the owner for a reading at milestones and before long work. Note each reading next to the work it covers, so later estimates use measured numbers instead of guesses.
+Agents often can't read the usage meter. Estimate work in % of the week and ask the owner for a reading at milestones and before long work. Note each reading next to the work it covers, so later estimates use measured numbers instead of guesses.
