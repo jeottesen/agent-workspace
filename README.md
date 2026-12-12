@@ -11,7 +11,7 @@ These are the files my own agents load every session, whatever repository they w
 | `starter-kit/` | **Start here if you're new.** Skills that get a computer ready, set up a code project with tests and checks, and set up and run a small agent team with you as product owner. Its own [README](starter-kit/README.md) walks you through it. |
 | `skills/` | Coding standards as skills: `code-quality` (including "look for a library before writing an algorithm"), `existing-code`, `testing`, `project-setup`, `supervising` (running agents cheaply), `planned-clear` (clearing a long session on purpose), and `claude-docs` (Claude apps only). |
 | `workspace-AGENTS.md` | The instructions my agents load on my own dev VM: worktrees, installing tools, a run gate for heavy jobs on a shared CPU and GPU, sharing results, my preferences. An example to adapt, not to use as is: it assumes podman, mise and that machine. |
-| `.claude-plugin/marketplace.json` | Claude only: lists all the skills as one plugin, so Claude apps and Claude Code can install them from this repository. |
+| `.claude-plugin/` | Claude only: the plugin (`plugin.json`) and its marketplace (`marketplace.json`). The plugin loads every skill in `skills/` and `starter-kit/skills/`, so Claude apps and Claude Code can install them from this repository. |
 | `scripts/link.sh`, `links.manifest` | Symlink each live file to a checkout of this repo, so an edit goes through a pull request instead of drifting on one machine. |
 
 ## Using the skills
@@ -53,7 +53,7 @@ If you also run the link script for another agent, keep it out of Claude's folde
 
 ## Working on this repo
 
-`mise run doctor --fix` installs the tools (bats, jq, shellcheck, shfmt, markdownlint, gitleaks) and sets the git hooks. `mise run check` formats, lints and runs the tests; the pre-commit hook also runs the secret scan (`mise run audit`).
+`mise run doctor --fix` installs the tools (bats, jq, shellcheck, shfmt, markdownlint, gitleaks) and sets the git hooks. `mise run check` formats, lints and runs the tests, which also check every skill's front matter against the Agent Skills rules and the slips that strict YAML parsers reject; the pre-commit hook also runs the secret scan (`mise run audit`).
 
 Changes go through pull requests. My agent team maintains these files: its CTO and HR agents write and review each change, its reviewer checks anything about how code is written, and I decide what merges.
 

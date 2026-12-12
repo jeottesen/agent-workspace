@@ -1,6 +1,6 @@
 ---
 name: team-work
-description: Use when working with an agent team on a longer project, code or kept in Google Docs (a team of AI agents with roles, plain or themed, set up with the agent-team skill), as any member or as the person guiding them: planning a phase, briefing or starting a member, doing a task, reviewing, merging, picking a tool for a task, handing over or recovering after a stop.
+description: Use when working with an agent team on a longer project, code or kept in Google Docs (a team of AI agents with roles, plain or themed, set up with the agent-team skill), as any member or as the person guiding them. Covers planning a phase, briefing or starting a member, doing a task, reviewing, merging, picking a tool for a task, handing over or recovering after a stop.
 ---
 
 <!-- Change this file where it came from (its repository), not in an installed copy. -->
