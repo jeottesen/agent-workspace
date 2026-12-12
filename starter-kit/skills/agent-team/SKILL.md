@@ -1,6 +1,6 @@
 ---
 name: agent-team
-description: Use when someone wants a team of AI agents (plain or themed) for a longer project with several parts, with them as product owner, when adding a member to such a team, or when its roles, rules or review chain need sorting out. Works for a code project (a tested repository first, then the team) or one kept in Google Docs. Not for one quick need: help with that directly.
+description: Use when someone wants a team of AI agents (plain or themed) for a longer project with several parts, with them as product owner, when adding a member to such a team, or when its roles, rules or review chain need sorting out. Works for a code project (a tested repository first, then the team) or one kept in Google Docs. Not for one quick need; help with that directly.
 ---
 
 <!-- Change this file where it came from (its repository), not in an installed copy. -->

@@ -1,0 +1,8 @@
+{
+  "name": "agent-workspace",
+  "description": "Coding standards and a starter kit for running a small team of agents on a longer project.",
+  "author": { "name": "Jeremy Ottesen" },
+  "license": "MIT",
+  "repository": "https://github.com/jeottesen/agent-workspace",
+  "skills": ["./starter-kit/skills/"]
+}
