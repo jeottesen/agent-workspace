@@ -44,3 +44,7 @@ The script never overwrites: a live file that differs from the repo, or a link t
 `mise run doctor --fix` installs the tools (bats, shellcheck, shfmt, markdownlint, gitleaks) and sets the git hooks. `mise run check` formats, lints and runs the tests; the pre-commit hook also runs the secret scan (`mise run audit`).
 
 Changes go through pull requests. My agent team maintains these files: its CTO and HR agents write and review each change, its reviewer checks anything about how code is written, and I decide what merges.
+
+## License
+
+[MIT](LICENSE): use, copy and change anything here, as long as the license notice stays with it.
