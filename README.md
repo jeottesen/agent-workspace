@@ -11,12 +11,12 @@ These are the files my own agents load every session, whatever repository they w
 | `starter-kit/` | **Start here if you're new.** Skills that get a computer ready, set up a code project with tests and checks, and set up and run a small agent team with you as product owner. Its own [README](starter-kit/README.md) walks you through it. |
 | `skills/` | Coding standards as skills: `code-quality` (including "look for a library before writing an algorithm"), `existing-code`, `testing`, `project-setup`, `supervising` (running agents cheaply), `planned-clear` (clearing a long session on purpose), and `claude-docs` (Claude apps only). |
 | `workspace-AGENTS.md` | The instructions my agents load on my own dev VM: worktrees, installing tools, a run gate for heavy jobs on a shared CPU and GPU, sharing results, my preferences. An example to adapt, not to use as is: it assumes podman, mise and that machine. |
-| `.claude-plugin/marketplace.json` | Lists all the skills as one plugin, so Claude apps and Claude Code can install them by this repository's name. |
+| `.claude-plugin/marketplace.json` | Claude only: lists all the skills as one plugin, so Claude apps and Claude Code can install them from this repository. |
 | `scripts/link.sh`, `links.manifest` | Symlink each live file to a checkout of this repo, so an edit goes through a pull request instead of drifting on one machine. |
 
 ## Using the skills
 
-Copy a skill's folder (for example `skills/testing/`) into a folder your agent reads skills from, link this checkout as below, or, in Claude, install them as a plugin. Where each agent looks, from its docs in December 2026:
+Copy a skill's folder (for example `skills/testing/`) into a folder your agent reads skills from, link this checkout as below, or, in Claude, install them as a plugin (also below). Where each agent looks, from its docs in December 2026:
 
 | agent | your skills (all projects) | one project's skills | instructions file |
 |---|---|---|---|
@@ -25,15 +25,6 @@ Copy a skill's folder (for example `skills/testing/`) into a folder your agent r
 | Claude Code | `~/.claude/skills` | `.claude/skills` | `CLAUDE.md`; reads `AGENTS.md` only where there is no `CLAUDE.md` |
 
 `~/.agents/skills` covers OpenCode and Codex. Claude Code still needs its own skills folder and file name, and Codex reads no instructions above the repo, so the link script adds those where each tool is installed.
-
-## Installing in Claude as a plugin
-
-This repository is its own plugin marketplace with one plugin, `agent-workspace`, that holds every skill here. It isn't in Anthropic's public plugin directory: you add it by the repository's name.
-
-- **Claude apps (Cowork and Claude Code in the desktop app):** open Customize, then Plugins, choose Add marketplace and enter `jeottesen/agent-workspace`. Then install `agent-workspace` from it.
-- **Claude Code in a terminal:** run `claude plugin marketplace add jeottesen/agent-workspace`, then `claude plugin install agent-workspace@agent-workspace`.
-
-The skills then show as `agent-workspace:testing` and so on, and they update when this repository does. Use either the plugin or the link script for Claude, not both, or Claude sees every skill twice.
 
 ## Linking a checkout
 
@@ -49,9 +40,20 @@ With [mise](https://mise.jdx.dev), `mise run link` does the same. The script lin
 
 The script never overwrites: a live file that differs from the repo, or a link that points somewhere else, stops the whole run and shows why, and an identical copy is moved to `~/.local/state/agent-workspace/backups/` before it is replaced by a link.
 
+## Installing in Claude as a plugin
+
+This repository is its own plugin marketplace with one plugin, `agent-workspace`, that holds every skill here. It isn't in Anthropic's public plugin directory: you add it by the repository's name. From Anthropic's docs, December 2026:
+
+- **Claude apps (Cowork and Claude Code in the desktop app):** open Customize, then Plugins, choose Add marketplace and enter `jeottesen/agent-workspace`. Then install `agent-workspace` from it.
+- **Claude Code in a terminal:** run `claude plugin marketplace add jeottesen/agent-workspace`, then `claude plugin install agent-workspace@agent-workspace`.
+
+The skills then show as `agent-workspace:testing` and so on. Claude Code doesn't update a marketplace like this one by itself: run `claude plugin marketplace update agent-workspace` to get changes, or turn on auto-update for it under `/plugin`, then Marketplaces.
+
+If you also run the link script for another agent, keep it out of Claude's folders, or Claude loads every skill twice: `CLAUDE_HOME=/nonexistent scripts/link.sh` skips everything it would link for Claude.
+
 ## Working on this repo
 
-`mise run doctor --fix` installs the tools (bats, shellcheck, shfmt, markdownlint, gitleaks) and sets the git hooks. `mise run check` formats, lints and runs the tests; the pre-commit hook also runs the secret scan (`mise run audit`).
+`mise run doctor --fix` installs the tools (bats, jq, shellcheck, shfmt, markdownlint, gitleaks) and sets the git hooks. `mise run check` formats, lints and runs the tests; the pre-commit hook also runs the secret scan (`mise run audit`).
 
 Changes go through pull requests. My agent team maintains these files: its CTO and HR agents write and review each change, its reviewer checks anything about how code is written, and I decide what merges.
 

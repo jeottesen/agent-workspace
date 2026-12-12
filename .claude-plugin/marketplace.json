@@ -10,6 +10,7 @@
       "source": "./",
       "description": "Coding standards and a starter kit for running a small team of agents on a longer project.",
       "license": "MIT",
+      "repository": "https://github.com/jeottesen/agent-workspace",
       "skills": [
         "./skills/claude-docs",
         "./skills/code-quality",

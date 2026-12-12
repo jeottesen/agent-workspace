@@ -14,7 +14,7 @@ Skills that set up a small team of AI agents for a longer project with several p
 
    Or: "...I want to plan our kitchen renovation in Google Docs." For just a code project with tests, no team, point it at `skills/new-repo/SKILL.md` instead.
 
-If your agent supports skills (folders with a `SKILL.md`), copy the folders in `skills/` into its skills folder, and it finds them on its own. In Claude, you can install them all as a plugin instead: the [main README](../README.md#installing-in-claude-as-a-plugin) shows how.
+If your agent supports skills (folders with a `SKILL.md`), copy the folders in `skills/` into its skills folder, and it finds them on its own. If you use Claude, you can instead install these and the repository's coding standards in one go, as a plugin: the [main README](../README.md#installing-in-claude-as-a-plugin) shows how.
 
 Later, open your agent and say what you'd like. The project's `AGENTS.md`, or the team page in the Docs folder, tells it how to work there.
 

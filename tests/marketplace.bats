@@ -8,7 +8,7 @@ REPO="$BATS_TEST_DIRNAME/.."
 MARKETPLACE="$REPO/.claude-plugin/marketplace.json"
 
 listed_skills() { # the "./…" skill paths in the marketplace, without "./"
-  grep -o '"\./[^"]*skills/[^"]*"' "$MARKETPLACE" | tr -d '"' | sed 's|^\./||' | sort
+  jq -r '.plugins[0].skills[] | ltrimstr("./")' "$MARKETPLACE" | sort
 }
 
 repo_skills() { # every folder in the repo that holds a SKILL.md
@@ -22,5 +22,5 @@ repo_skills() { # every folder in the repo that holds a SKILL.md
 }
 
 @test "the marketplace and its plugin are named agent-workspace" {
-  [ "$(grep -c '"name": "agent-workspace"' "$MARKETPLACE")" -eq 2 ]
+  jq -e '.name == "agent-workspace" and .plugins[0].name == "agent-workspace"' "$MARKETPLACE"
 }
