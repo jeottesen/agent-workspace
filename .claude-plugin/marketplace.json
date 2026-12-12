@@ -1,0 +1,29 @@
+{
+  "name": "agent-workspace",
+  "description": "Skills from the agent-workspace repository, for Claude apps and Claude Code.",
+  "owner": {
+    "name": "Jeremy Ottesen"
+  },
+  "plugins": [
+    {
+      "name": "agent-workspace",
+      "source": "./",
+      "description": "Coding standards and a starter kit for running a small team of agents on a longer project.",
+      "license": "MIT",
+      "repository": "https://github.com/jeottesen/agent-workspace",
+      "skills": [
+        "./skills/claude-docs",
+        "./skills/code-quality",
+        "./skills/existing-code",
+        "./skills/planned-clear",
+        "./skills/project-setup",
+        "./skills/supervising",
+        "./skills/testing",
+        "./starter-kit/skills/agent-team",
+        "./starter-kit/skills/machine-setup",
+        "./starter-kit/skills/new-repo",
+        "./starter-kit/skills/team-work"
+      ]
+    }
+  ]
+}
