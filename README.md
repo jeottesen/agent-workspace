@@ -53,7 +53,7 @@ If you also run the link script for another agent, keep it out of Claude's folde
 
 ## Working on this repo
 
-`mise run doctor --fix` installs the tools (bats, jq, shellcheck, shfmt, markdownlint, gitleaks) and sets the git hooks. `mise run check` formats, lints and runs the tests, which also check every skill's front matter against the Agent Skills rules and strict YAML; the pre-commit hook also runs the secret scan (`mise run audit`).
+`mise run doctor --fix` installs the tools (bats, jq, shellcheck, shfmt, markdownlint, gitleaks) and sets the git hooks. `mise run check` formats, lints and runs the tests, which also check every skill's front matter against the Agent Skills rules and the slips that strict YAML parsers reject; the pre-commit hook also runs the secret scan (`mise run audit`).
 
 Changes go through pull requests. My agent team maintains these files: its CTO and HR agents write and review each change, its reviewer checks anything about how code is written, and I decide what merges.
 

@@ -1,9 +1,11 @@
 #!/usr/bin/env bats
 # Checks every SKILL.md's front matter against the Agent Skills rules, and
 # against the YAML slips that make strict parsers (the Claude apps among
-# them) reject a skill. Each key must be one "key: value" line; a value
-# that holds ": " or " #", or starts with a YAML symbol, must be quoted.
-# Reads files only.
+# them) reject a skill. This is a pattern check, not a YAML parser, so it
+# asks for a simple form: each key once, on one "key: value" line (nested
+# keys such as metadata aren't supported). A value that holds ": " or " #",
+# ends in ":" or starts with a YAML symbol must be quoted, with no quote
+# or backslash inside the quotes. Reads files only.
 # shellcheck disable=SC2154 # BATS_* variables are provided by bats
 
 REPO="$BATS_TEST_DIRNAME/.."
@@ -18,12 +20,12 @@ front_matter() { # the lines between the opening and closing "---"
        inside' "$1"
 }
 
-value_of() { # value_of FILE KEY: the key's value, quotes left on
-  front_matter "$1" | sed -n "s/^$2: //p"
+value_of() { # value_of FILE KEY: the key's value, without surrounding quotes
+  front_matter "$1" | sed -n "s/^$2: //p" | sed -E "s/^\"(.*)\"$/\\1/; s/^'(.*)'$/\\1/"
 }
 
 check_skill() { # prints one line per problem in one SKILL.md
-  local file="$1" dir name desc line key value
+  local file="$1" dir name desc line key value inner seen=" "
   dir=$(basename "$(dirname "$file")")
   [ "$(head -1 "$REPO/$file")" = "---" ] || echo "$file: does not start with ---"
   [ "$(grep -c '^---$' "$REPO/$file")" -ge 2 ] || echo "$file: front matter is not closed with ---"
@@ -37,13 +39,21 @@ check_skill() { # prints one line per problem in one SKILL.md
         continue
         ;;
     esac
-    case "$key" in
-      name | description | license | allowed-tools | metadata | compatibility) ;;
-      *) echo "$file: key not in the Agent Skills spec: $key" ;;
+    case "$seen" in
+      *" $key "*) echo "$file: $key appears twice" ;;
+      *) seen+="$key " ;;
     esac
+    case "$key" in
+      name | description | license | allowed-tools | compatibility) ;;
+      *) echo "$file: key not supported here: $key" ;;
+    esac
+    inner=${value#?}
+    inner=${inner%?}
     case "$value" in
-      \"*\" | \'*\') ;;
-      *": "* | *" #"* | [\[\]\{\}\>\|\*\&\!%\@\`\#,?:-]*)
+      \"?*\") case "$inner" in *[\"\\]*) echo "$file: $key has a quote or backslash inside its quotes" ;; *) ;; esac ;;
+      \'?*\') case "$inner" in *\'*) echo "$file: $key has a quote inside its quotes" ;; *) ;; esac ;;
+      \"* | \'*) echo "$file: $key opens a quote it doesn't close" ;;
+      *": "* | *" #"* | *: | [\[\]\{\}\>\|\*\&\!%\@\`\#,?:-]*)
         echo "$file: $key needs quotes for strict YAML"
         ;;
       *) ;;
