@@ -18,7 +18,7 @@ A planned clear resets a session on purpose so its context stops growing. It is 
 
 ## 1. Hand over (the session being cleared)
 
-1. Reach a pushed point: branches pushed, worktrees clean or a pushed WIP commit, every running job recorded with its `podman wait` trigger.
+1. Reach a pushed point: branches pushed, worktrees clean or a pushed WIP commit, every running job recorded with where its output goes and how its end is noticed.
 2. Write handover notes where the reviver will look first: the project's state file or tracking issue if it has one, else your memory's handover entry. Include the resume point, open work, what is running, what not to wake, who you are (name, role, card path if any) and the model you run on.
 3. Log the clear as **planned** in the same place (time, why, who revives), so a fresh session doesn't mistake it for an outage.
 4. Write the **kickoff message**, ready to paste into the cleared session (the format is in step 2), and save it next to the handover notes so it survives the clear.
