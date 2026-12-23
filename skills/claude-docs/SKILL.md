@@ -8,7 +8,7 @@ compatibility: Claude apps with the Claude Docs connector only; other agents can
 
 # Claude Docs in this workspace
 
-Build the doc with the Docs tools; their own instructions and `guide` cover how. Whether a document should be a Claude Doc at all, and what is not available here (Projects, `SendUserFile`, attachments), is in the workspace instructions ("Sharing with the user"). This skill adds only what is easy to get wrong.
+Build the doc with the Docs tools; their own instructions and `guide` cover how. Whether a document should be a Claude Doc at all is in the workspace instructions ("Sharing with the user"). This skill adds only what is easy to get wrong.
 
 - **Images work**, but a doc takes only images uploaded to it. An image from a web address is refused (`unsupported_construct`); that refusal doesn't mean images aren't supported. Add them last, once every section has its text and no pending block is left. Read `guide(items=["topic.uploads"])` first, then:
   1. Upload the local files with the `Artifact` tool (`action: "upload_asset"`, `url` = the doc's link, `file_paths` = absolute paths). It returns an asset id (32 hex, not the url).
